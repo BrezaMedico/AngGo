@@ -1,0 +1,125 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@theme {
+  /* Strict 4-color AngGo palette */
+  --color-cream: #fff8ea;
+  --color-rose: #9e7676;
+  --color-terracotta: #815b5b;
+  --color-espresso: #594545;
+
+  /* Typography */
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Fixed modular type scale */
+  --text-micro: 0.6875rem;
+  --text-micro--line-height: 1rem;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.1rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.3rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.55rem;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.8rem;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 2.15rem;
+
+  /* Spacing & sizing tokens */
+  --spacing-touch: 2.75rem;
+  --spacing-panel: 26.25rem;
+
+  /* Radii */
+  --radius-chip: 9999px;
+  --radius-input: 0.875rem;
+  --radius-card: 1.125rem;
+  --radius-sheet: 1.5rem;
+
+  /* Elevation shadows in espresso tint */
+  --shadow-sm: 0 2px 8px -2px rgb(89 69 69 / 0.12);
+  --shadow-md: 0 8px 24px -6px rgb(89 69 69 / 0.18);
+  --shadow-sheet: 0 -8px 32px -8px rgb(89 69 69 / 0.22);
+}
+
+:root {
+  color-scheme: light;
+  background-color: #fff8ea;
+  color: #594545;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #fff8ea;
+  color: #594545;
+  font-family: var(--font-sans);
+  overscroll-behavior: contain;
+  -webkit-tap-highlight-color: rgb(129 91 91 / 0.18);
+}
+
+::selection {
+  background-color: #815b5b;
+  color: #fff8ea;
+}
+
+input,
+textarea {
+  caret-color: #815b5b;
+}
+
+button,
+a,
+input,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid #594545;
+  outline-offset: 2px;
+}
+
+/* Subtle themed scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(158 118 118 / 0.55) transparent;
+}
+
+/* Toast Top-Layer support & animation */
+[popover].anggo-toast {
+  inset: auto;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* MapLibre attribution aligned cleanly with AngGo palette */
+.maplibregl-ctrl-attrib {
+  background-color: rgb(255 248 234 / 0.88) !important;
+  color: #594545 !important;
+  font-size: 11px !important;
+  border-radius: 9999px !important;
+  padding: 2px 8px !important;
+  margin: 6px !important;
+}
+
+.maplibregl-ctrl-attrib a {
+  color: #815b5b !important;
+}

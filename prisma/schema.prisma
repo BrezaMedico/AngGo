@@ -1,0 +1,90 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum RouteDirection {
+  OUTBOUND
+  INBOUND
+}
+
+enum PositionSource {
+  SIMULATION
+  GPS
+}
+
+model Route {
+  id             String          @id
+  code           String
+  name           String
+  area           String
+  direction      RouteDirection
+  directionLabel String
+  originName     String
+  destName       String
+  fareIdr        Int             @default(0)
+  totalLengthM   Float
+  polyline       Json
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+
+  waypoints RouteWaypoint[]
+  vehicles  Vehicle[]
+
+  @@unique([code, direction])
+  @@index([code])
+}
+
+model RouteWaypoint {
+  id             String  @id
+  routeId        String
+  sequence       Int
+  name           String
+  lat            Float
+  lng            Float
+  distanceAlongM Float
+  isTransferHub  Boolean @default(false)
+
+  route Route @relation(fields: [routeId], references: [id], onDelete: Cascade)
+
+  @@unique([routeId, sequence])
+  @@index([routeId, distanceAlongM])
+}
+
+model Vehicle {
+  id             String   @id
+  routeId        String
+  code           String
+  plateNumber    String
+  initialOffsetM Float    @default(0)
+  speedMps       Float    @default(5.8)
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  route     Route             @relation(fields: [routeId], references: [id], onDelete: Cascade)
+  positions VehiclePosition[]
+
+  @@index([routeId, isActive])
+}
+
+model VehiclePosition {
+  id             String         @id @default(cuid())
+  vehicleId      String
+  lat            Float
+  lng            Float
+  heading        Float
+  speedMps       Float
+  distanceAlongM Float
+  source         PositionSource @default(SIMULATION)
+  recordedAt     DateTime       @default(now())
+
+  vehicle Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+
+  @@index([vehicleId, recordedAt(sort: Desc)])
+}
+
