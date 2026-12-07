@@ -1,13 +1,12 @@
 "use client";
 
-import { CircleNotch } from "@phosphor-icons/react";
 import React from "react";
+import { Spinner } from "./Spinner";
 
 export type ButtonVariant = "primary" | "secondary" | "ghost";
 export type ButtonSize = "md" | "sm" | "icon";
 
-export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   size?: ButtonSize;
   loading?: boolean;
@@ -16,18 +15,15 @@ export interface ButtonProps
 }
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  primary:
-    "bg-terracotta text-cream hover:bg-espresso active:bg-espresso active:scale-[0.98] shadow-sm",
-  secondary:
-    "bg-cream text-espresso border border-rose hover:bg-rose/15 active:bg-rose/25",
-  ghost:
-    "bg-transparent text-espresso hover:bg-rose/15 active:bg-rose/25",
+  primary: "bg-primary text-surface hover:bg-ink active:bg-ink shadow-sm",
+  secondary: "bg-surface text-ink border border-accent hover:bg-accent/40 active:bg-accent/60",
+  ghost: "bg-transparent text-ink hover:bg-accent/35 active:bg-accent/55",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  md: "min-h-touch px-4 py-2.5 text-sm font-semibold rounded-input",
-  sm: "min-h-touch px-3 py-2 text-xs font-semibold rounded-input",
-  icon: "min-h-touch min-w-touch p-2.5 rounded-input",
+  md: "min-h-touch px-4 py-2.5 text-sm font-bold rounded-md",
+  sm: "min-h-touch px-3.5 py-2 text-xs font-bold rounded-md",
+  icon: "min-h-touch min-w-touch p-2.5 rounded-md",
 };
 
 export function Button({
@@ -51,27 +47,18 @@ export function Button({
       aria-busy={loading || undefined}
       data-active={active || undefined}
       className={[
-        "inline-flex cursor-pointer items-center justify-center gap-2 transition-[background-color,border-color,transform,opacity] duration-150",
+        "inline-flex cursor-pointer items-center justify-center gap-2 transition-colors duration-200",
         "disabled:cursor-not-allowed disabled:opacity-50",
         VARIANT_CLASSES[variant],
         SIZE_CLASSES[size],
-        active && variant === "secondary" ? "border-terracotta bg-rose/20" : "",
+        active && variant === "secondary" ? "border-primary bg-accent/50" : "",
         className,
       ]
         .filter(Boolean)
         .join(" ")}
       {...rest}
     >
-      {loading ? (
-        <CircleNotch
-          size={18}
-          weight="bold"
-          className="animate-spin"
-          aria-hidden="true"
-        />
-      ) : (
-        leftIcon
-      )}
+      {loading ? <Spinner size={18} /> : leftIcon}
       {children}
     </button>
   );

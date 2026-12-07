@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { getAngGoConfig } from "@/lib/config";
-import { getAllRoutes, getLiveVehicles } from "@/lib/repository";
-import { matchItineraries } from "@/lib/route-matching";
-import { buildTripSteps } from "@/lib/transit-detection";
-import { getWalkingRoute } from "@/lib/walking-route";
+import { getAngGoConfig } from "@/constants/routes";
+import { getAllRoutes } from "@/services/transitRepoService";
+import { getLiveVehicles } from "@/services/vehiclePositionService";
+import { getWalkingRoute } from "@/services/walkRouteService";
+import { findNearestBoardingSuggestion, matchItineraries } from "@/utils/routeMatcher";
+import { buildTripSteps } from "@/utils/transitSteps";
 
 export const dynamic = "force-dynamic";
 
@@ -19,6 +20,7 @@ const matchRequestSchema = z.object({
   destination: latLngSchema,
   transferRadiusM: z.number().finite().min(50).max(1000).optional(),
   walkThresholdM: z.number().finite().min(50).max(600).optional(),
+  searahOnly: z.boolean().optional(),
 });
 
 export async function POST(request: Request) {
@@ -26,19 +28,13 @@ export async function POST(request: Request) {
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json(
-      { error: "Body JSON tidak valid." },
-      { status: 400 }
-    );
+    return NextResponse.json({ error: "Body JSON tidak valid." }, { status: 400 });
   }
 
   const parsed = matchRequestSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
-      {
-        error: "Koordinat asal atau tujuan di luar jangkauan Jabodetabek.",
-        issues: parsed.error.issues,
-      },
+      { error: "Koordinat asal atau tujuan di luar jangkauan Jabodetabek.", issues: parsed.error.issues },
       { status: 400 }
     );
   }
@@ -50,43 +46,34 @@ export async function POST(request: Request) {
     walkThresholdM: parsed.data.walkThresholdM ?? baseConfig.walkThresholdM,
   };
 
-  const [routes, vehicles] = await Promise.all([
-    getAllRoutes(),
-    getLiveVehicles(),
-  ]);
-
+  const [routes, vehicles] = await Promise.all([getAllRoutes(), getLiveVehicles()]);
   const itineraries = matchItineraries({
     origin: parsed.data.origin,
     destination: parsed.data.destination,
     routes,
     vehicles,
     config,
+    includeTransfersWhenDirectExists: true,
+    searahOnly: parsed.data.searahOnly,
   });
 
-  // Enrich itineraries that require walking > walkThresholdM with pedestrian geometry
   const enriched = await Promise.all(
     itineraries.map(async (item, index) => {
       const firstLeg = item.legs[0];
-      if (!item.needsWalkingToBoard || !firstLeg || index > 2) {
-        return item;
-      }
-      const walk = await getWalkingRoute(
-        parsed.data.origin,
-        firstLeg.boardingPoint
-      );
-      const updated = {
-        ...item,
-        walkToBoard: walk,
-        walkToBoardDistanceM: walk.distanceM,
-        walkToBoardDurationSeconds: walk.durationSeconds,
-      };
+      if (!item.needsWalkingToBoard || !firstLeg || index > 2) return item;
+      const walk = await getWalkingRoute(parsed.data.origin, firstLeg.boardingPoint);
+      const updated = { ...item, walkToBoard: walk, walkToBoardDistanceM: walk.distanceM, walkToBoardDurationSeconds: walk.durationSeconds };
       updated.steps = buildTripSteps(updated);
       return updated;
     })
   );
 
+  const nearestBoardingSuggestion =
+    enriched.length === 0 ? findNearestBoardingSuggestion(parsed.data.origin, routes) : null;
+
   return NextResponse.json({
     itineraries: enriched,
+    nearestBoardingSuggestion,
     config: {
       transferRadiusM: config.transferRadiusM,
       walkThresholdM: config.walkThresholdM,
@@ -94,4 +81,3 @@ export async function POST(request: Request) {
     },
   });
 }
-

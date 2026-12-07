@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { getWalkingRoute } from "@/lib/walking-route";
+import { getWalkingRoute } from "@/services/walkRouteService";
 
 export const dynamic = "force-dynamic";
 
@@ -31,7 +31,5 @@ export async function GET(request: Request) {
     { lat: parsed.data.fromLat, lng: parsed.data.fromLng },
     { lat: parsed.data.toLat, lng: parsed.data.toLng }
   );
-
   return NextResponse.json({ walk });
 }
-

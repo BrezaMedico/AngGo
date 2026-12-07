@@ -1,25 +1,45 @@
 import { NextResponse } from "next/server";
-import { getAllRoutes } from "@/lib/repository";
+import { z } from "zod";
+import {
+  getExcludedRoutesReport,
+  getPendingGeometryRoutes,
+  getRegionsManifest,
+  getRoutesByRegions,
+} from "@/services/transitRepoService";
 
 export const dynamic = "force-dynamic";
 
-export async function GET() {
-  const routes = await getAllRoutes();
+const querySchema = z.object({
+  regions: z.string().max(300).optional(),
+  category: z.enum(["PEMERINTAH", "SWASTA"]).optional(),
+});
+
+export async function GET(request: Request) {
+  const { searchParams } = new URL(request.url);
+  const parsed = querySchema.safeParse({
+    regions: searchParams.get("regions") ?? undefined,
+    category: searchParams.get("category") ?? undefined,
+  });
+
+  if (!parsed.success) {
+    return NextResponse.json({ error: "Parameter filter trayek tidak valid." }, { status: 400 });
+  }
+
+  const regionSlugs = parsed.data.regions
+    ? parsed.data.regions.split(",").map((s) => s.trim()).filter(Boolean)
+    : undefined;
+
+  const [routes, manifest, pendingGeometry, excludedRoutes] = await Promise.all([
+    getRoutesByRegions(regionSlugs, parsed.data.category),
+    Promise.resolve(getRegionsManifest()),
+    Promise.resolve(getPendingGeometryRoutes()),
+    Promise.resolve(getExcludedRoutesReport()),
+  ]);
+
   return NextResponse.json({
-    routes: routes.map((r) => ({
-      id: r.id,
-      code: r.code,
-      name: r.name,
-      area: r.area,
-      direction: r.direction,
-      directionLabel: r.directionLabel,
-      originName: r.originName,
-      destName: r.destName,
-      fareIdr: r.fareIdr,
-      totalLengthM: r.totalLengthM,
-      polyline: r.polyline,
-      waypoints: r.waypoints,
-    })),
+    routes,
+    manifest,
+    pendingGeometry,
+    excludedRoutes,
   });
 }
-

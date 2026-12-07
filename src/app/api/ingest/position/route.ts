@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { recordVehicleGpsPosition } from "@/lib/repository";
+import { recordVehicleGpsPosition } from "@/services/vehiclePositionService";
 
 export const dynamic = "force-dynamic";
 
@@ -26,45 +26,27 @@ function verifyBearerToken(authHeader: string | null, expectedSecret: string): b
 export async function POST(request: Request) {
   const expectedKey = process.env.INGEST_API_KEY;
   if (!expectedKey) {
-    return NextResponse.json(
-      { error: "INGEST_API_KEY belum dikonfigurasi di server." },
-      { status: 503 }
-    );
+    return NextResponse.json({ error: "INGEST_API_KEY belum dikonfigurasi di server." }, { status: 503 });
   }
-
   if (!verifyBearerToken(request.headers.get("authorization"), expectedKey)) {
-    return NextResponse.json(
-      { error: "Autentikasi Bearer token ditolak." },
-      { status: 401 }
-    );
+    return NextResponse.json({ error: "Autentikasi Bearer token ditolak." }, { status: 401 });
   }
 
   let body: unknown;
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json(
-      { error: "Body JSON tidak valid." },
-      { status: 400 }
-    );
+    return NextResponse.json({ error: "Body JSON tidak valid." }, { status: 400 });
   }
 
   const parsed = ingestSchema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json(
-      { error: "Data posisi GPS tidak valid.", issues: parsed.error.issues },
-      { status: 400 }
-    );
+    return NextResponse.json({ error: "Data posisi GPS tidak valid.", issues: parsed.error.issues }, { status: 400 });
   }
 
   const result = await recordVehicleGpsPosition(parsed.data);
   if (!result.ok) {
     return NextResponse.json({ error: result.error }, { status: 404 });
   }
-
-  return NextResponse.json(
-    { status: "accepted", vehicle: result.snapshot },
-    { status: 201 }
-  );
+  return NextResponse.json({ status: "accepted", vehicle: result.snapshot }, { status: 201 });
 }
-

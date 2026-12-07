@@ -1,0 +1,104 @@
+{
+  "routes": [
+    {
+      "code": "D01",
+      "name": "Terminal Depok - Depok I Dalam",
+      "region": "Kota Depok",
+      "fleetCategory": "SWASTA",
+      "fleetColorName": "Biru Muda",
+      "status": "pending_geometry",
+      "reason": "Trayek Perwal Depok terverifikasi; lintasan jalan di OSM belum lengkap.",
+      "sourceReference": "Peraturan Wali Kota Depok tentang Trayek Angkutan Kota"
+    },
+    {
+      "code": "D02",
+      "name": "Terminal Depok - Depok II Tengah/Timur",
+      "region": "Kota Depok",
+      "fleetCategory": "SWASTA",
+      "fleetColorName": "Biru Muda",
+      "status": "pending_geometry",
+      "reason": "Geometri terbuka jalan lingkungan Depok II belum tersedia di OSM/GTFS.",
+      "sourceReference": "Dishub Kota Depok"
+    },
+    {
+      "code": "D03",
+      "name": "Terminal Depok - Parung",
+      "region": "Kota Depok",
+      "fleetCategory": "SWASTA",
+      "fleetColorName": "Biru Muda",
+      "status": "pending_geometry",
+      "reason": "Relasi OSM resmi belum dipetakan penuh untuk D03 arah pergi-pulang.",
+      "sourceReference": "Dishub Kota Depok"
+    },
+    {
+      "code": "D04",
+      "name": "Terminal Depok - Kukusan (UI)",
+      "region": "Kota Depok",
+      "fleetCategory": "SWASTA",
+      "fleetColorName": "Biru Muda",
+      "status": "pending_geometry",
+      "reason": "Geometri track belum tersedia pada OSM Overpass.",
+      "sourceReference": "Dishub Kota Depok"
+    },
+    {
+      "code": "D11",
+      "name": "Terminal Depok - Pal / Kelapa Dua",
+      "region": "Kota Depok",
+      "fleetCategory": "SWASTA",
+      "fleetColorName": "Biru Muda",
+      "status": "pending_geometry",
+      "reason": "Lintasan jalan D11 belum memiliki relasi geometri terverifikasi di OSM.",
+      "sourceReference": "Dishub Kota Depok"
+    },
+    {
+      "code": "K01",
+      "name": "Perumnas III - Terminal Bekasi - Pulogadung",
+      "region": "Kota Bekasi",
+      "fleetCategory": "SWASTA",
+      "fleetColorName": "Biru KOASI",
+      "status": "pending_geometry",
+      "reason": "Relasi OSM K01 belum lengkap di sumber terbuka.",
+      "sourceReference": "Trayek KOASI Kota Bekasi"
+    },
+    {
+      "code": "K16",
+      "name": "Tambun - Cikarang",
+      "region": "Kabupaten Bekasi",
+      "fleetCategory": "SWASTA",
+      "fleetColorName": "Biru / Putih KOASI",
+      "status": "pending_geometry",
+      "reason": "Belum tersedia data shapefile/OSM publik Kab. Bekasi.",
+      "sourceReference": "Dishub Kabupaten Bekasi"
+    },
+    {
+      "code": "D08",
+      "name": "Ciputat - Jombang - Bintaro",
+      "region": "Kota Tangerang Selatan",
+      "fleetCategory": "SWASTA",
+      "fleetColorName": "Putih-Biru",
+      "status": "pending_geometry",
+      "reason": "Belum tersedia data track GTFS/OSM untuk D08 Tangsel.",
+      "sourceReference": "Dishub Kota Tangerang Selatan"
+    },
+    {
+      "code": "R03",
+      "name": "Serpong - Pasar Anyar Tangerang",
+      "region": "Kota Tangerang",
+      "fleetCategory": "SWASTA",
+      "fleetColorName": "Biru-Kuning",
+      "status": "pending_geometry",
+      "reason": "Belum tersedia relasi Overpass atau shapefile Dishub Tangerang.",
+      "sourceReference": "Dishub Kota Tangerang"
+    },
+    {
+      "code": "M01",
+      "name": "Terminal Senen - Kampung Melayu (Reguler)",
+      "region": "DKI Jakarta",
+      "fleetCategory": "SWASTA",
+      "fleetColorName": "Biru Telur Asin (Mikrolet)",
+      "status": "pending_geometry",
+      "reason": "Mikrolet reguler non-JakLingko tidak tercakup GTFS Transjakarta dan relasi OSM belum lengkap.",
+      "sourceReference": "Data Trayek Dishub DKI Jakarta"
+    }
+  ]
+}

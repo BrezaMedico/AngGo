@@ -3,8 +3,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../src/generated/prisma/client";
-import { samplePointAlongPolyline } from "../src/lib/geo";
-import type { RouteData } from "../src/lib/types";
+import { samplePointAlongPolyline } from "../src/utils/polylineSample";
+import type { RouteData } from "../src/types/transit";
 
 interface GtfsJson {
   routes: RouteData[];
@@ -20,7 +20,7 @@ async function main() {
 
   const filePath = path.resolve(
     process.cwd(),
-    "src/data/jabodetabek-routes.json"
+    "src/data/mock/jabodetabek-routes.json"
   );
   const raw = JSON.parse(fs.readFileSync(filePath, "utf8")) as GtfsJson;
 

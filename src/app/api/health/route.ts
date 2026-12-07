@@ -1,9 +1,6 @@
 import { NextResponse } from "next/server";
-import {
-  getAllRoutes,
-  getLiveVehicles,
-  getStorageMode,
-} from "@/lib/repository";
+import { getAllRoutes, getStorageMode } from "@/services/transitRepoService";
+import { getLiveVehicles } from "@/services/vehiclePositionService";
 
 export const dynamic = "force-dynamic";
 
@@ -22,4 +19,3 @@ export async function GET() {
     timestamp: new Date().toISOString(),
   });
 }
-

@@ -1,0 +1,72 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+@import "./tokens.css";
+
+:root {
+  color-scheme: light;
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  overscroll-behavior: contain;
+  -webkit-tap-highlight-color: rgb(57 91 100 / 0.16);
+}
+
+::selection {
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+}
+
+input,
+textarea {
+  caret-color: var(--color-primary);
+}
+
+button,
+a,
+input,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(57 91 100 / 0.35) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.maplibregl-ctrl-attrib {
+  background-color: rgb(231 246 242 / 0.92) !important;
+  color: var(--color-ink) !important;
+  font-size: 11px !important;
+  border-radius: 9999px !important;
+  padding: 2px 8px !important;
+  margin: 6px !important;
+}
+
+.maplibregl-ctrl-attrib a {
+  color: var(--color-primary) !important;
+}

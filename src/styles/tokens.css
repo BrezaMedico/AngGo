@@ -1,0 +1,41 @@
+@theme {
+  /* Strict 4-color AngGo palette + WCAG AA semantic status tokens */
+  --color-ink: #2c3333;
+  --color-primary: #395b64;
+  --color-accent: #a5c9ca;
+  --color-surface: #e7f6f2;
+  --color-status-ok: #146c43;
+  --color-status-warn: #9a3412;
+  --color-status-late: #b91c1c;
+
+  /* Single sans-serif font family with weights 500 and 700 */
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* 3 heading sizes + 1 body size (+ compact metadata) */
+  --text-h1: 2.25rem;
+  --text-h1--line-height: 2.6rem;
+  --text-h2: 1.5rem;
+  --text-h2--line-height: 1.9rem;
+  --text-h3: 1.125rem;
+  --text-h3--line-height: 1.45rem;
+  --text-body: 1rem;
+  --text-body--line-height: 1.55rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.3rem;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.1rem;
+
+  /* 4/8px spacing & sizing scale */
+  --spacing-touch: 2.75rem;
+  --spacing-panel: 26rem;
+
+  /* Consistent 8-16px radii + pill */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-pill: 9999px;
+
+  /* Subtle ink-tinted shadows */
+  --shadow-sm: 0 2px 8px -2px rgb(44 51 51 / 0.10);
+  --shadow-md: 0 8px 20px -6px rgb(44 51 51 / 0.14);
+}

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { getLiveVehicles } from "@/lib/repository";
+import { getLiveVehicles } from "@/services/vehiclePositionService";
 
 export const dynamic = "force-dynamic";
 
@@ -22,16 +22,9 @@ export async function GET(request: Request) {
   }
 
   const routeIds = parsed.data.routeIds
-    ? parsed.data.routeIds
-        .split(",")
-        .map((id) => id.trim())
-        .filter(Boolean)
+    ? parsed.data.routeIds.split(",").map((id) => id.trim()).filter(Boolean)
     : undefined;
 
   const vehicles = await getLiveVehicles(routeIds);
-  return NextResponse.json({
-    vehicles,
-    serverTime: new Date().toISOString(),
-  });
+  return NextResponse.json({ vehicles, serverTime: new Date().toISOString() });
 }
-

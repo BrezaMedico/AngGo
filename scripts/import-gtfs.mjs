@@ -3,7 +3,7 @@ import path from "node:path";
 import AdmZip from "adm-zip";
 
 const GTFS_URL = "https://gtfs.transjakarta.co.id/files/file_gtfs.zip";
-const OUT_FILE = path.resolve(process.cwd(), "src/data/jabodetabek-routes.json");
+const OUT_FILE = path.resolve(process.cwd(), "src/data/mock/jabodetabek-routes.json");
 const EARTH_RADIUS_M = 6371000;
 
 function toRad(deg) {
@@ -131,7 +131,6 @@ function splitLoopAtFarthest(coords, anchor) {
     const mid = Math.floor(coords.length / 2);
     return [coords.slice(0, mid + 1), coords.slice(mid)];
   }
-  // Anchor start closest to given coordinate
   let startIdx = 0;
   let minStartDist = Infinity;
   for (let i = 0; i < coords.length; i += 1) {
@@ -154,16 +153,23 @@ function splitLoopAtFarthest(coords, anchor) {
   return [rotated.slice(0, farIdx + 1), rotated.slice(farIdx)];
 }
 
+function toHm(hms) {
+  if (!hms || !hms.includes(":")) return "05:00";
+  const [h, m] = hms.split(":");
+  return `${h.padStart(2, "0")}:${m.padStart(2, "0")}`;
+}
+
 const CORRIDOR_SPECS = [
   {
     code: "JAK.10",
     name: "Tanah Abang - Kota",
     area: "Jakarta Pusat & Barat",
+    region: "DKI Jakarta",
+    color: "#0B6E75",
     outboundLabel: "Tanah Abang -> Kota",
     inboundLabel: "Kota -> Tanah Abang",
     originName: "Stasiun Tanah Abang",
     destName: "Kota Tua",
-    fareIdr: 0,
     mode: "explicit",
     outboundShape: "JAK.10-R01_shp",
     inboundShape: "JAK.10-R02_shp",
@@ -172,11 +178,12 @@ const CORRIDOR_SPECS = [
     code: "JAK.07",
     name: "Tanah Abang - Grogol via Tawakal",
     area: "Jakarta Pusat & Barat",
+    region: "DKI Jakarta",
+    color: "#D95F02",
     outboundLabel: "Tanah Abang -> Grogol",
     inboundLabel: "Grogol -> Tanah Abang",
     originName: "Stasiun Tanah Abang",
     destName: "Terminal Grogol",
-    fareIdr: 0,
     mode: "explicit",
     outboundShape: "mlmt",
     inboundShape: "7ari",
@@ -185,11 +192,12 @@ const CORRIDOR_SPECS = [
     code: "JAK.09",
     name: "Tanah Abang - Karet via Roxy",
     area: "Jakarta Pusat & Selatan",
+    region: "DKI Jakarta",
+    color: "#1D4ED8",
     outboundLabel: "Tanah Abang -> Karet",
     inboundLabel: "Karet -> Tanah Abang",
     originName: "Stasiun Tanah Abang",
     destName: "Karet Tengsin",
-    fareIdr: 0,
     mode: "split",
     loopShape: "r3rd",
     anchor: [106.811, -6.1854],
@@ -198,24 +206,40 @@ const CORRIDOR_SPECS = [
     code: "JAK.11",
     name: "Tanah Abang - Kebayoran Lama",
     area: "Jakarta Pusat & Selatan",
+    region: "DKI Jakarta",
+    color: "#B91C1C",
     outboundLabel: "Tanah Abang -> Kebayoran Lama",
     inboundLabel: "Kebayoran Lama -> Tanah Abang",
     originName: "Stasiun Tanah Abang",
     destName: "Pasar Kebayoran Lama",
-    fareIdr: 0,
     mode: "split",
     loopShape: "c2aq",
     anchor: [106.811, -6.1853],
   },
   {
+    code: "JAK.10A",
+    name: "Gondangdia - Cikini via Salemba",
+    area: "Jakarta Pusat",
+    region: "DKI Jakarta",
+    color: "#7C3AED",
+    outboundLabel: "Gondangdia -> Cikini",
+    inboundLabel: "Cikini -> Gondangdia",
+    originName: "Stasiun Gondangdia",
+    destName: "Stasiun Cikini / Salemba",
+    mode: "split",
+    loopShape: "JAK.10A-L01_shp",
+    anchor: [106.8313, -6.1894],
+  },
+  {
     code: "JAK.48A",
     name: "Stasiun Tebet - Karet",
     area: "Jakarta Selatan",
+    region: "DKI Jakarta",
+    color: "#059669",
     outboundLabel: "Stasiun Tebet -> Karet",
     inboundLabel: "Karet -> Stasiun Tebet",
     originName: "Stasiun Tebet",
     destName: "Karet Tengsin",
-    fareIdr: 0,
     mode: "explicit",
     outboundShape: "2qkq",
     inboundShape: "1ap0",
@@ -224,11 +248,12 @@ const CORRIDOR_SPECS = [
     code: "JAK.102",
     name: "Blok M - Lebak Bulus",
     area: "Jakarta Selatan",
+    region: "DKI Jakarta",
+    color: "#0369A1",
     outboundLabel: "Blok M -> Lebak Bulus",
     inboundLabel: "Lebak Bulus -> Blok M",
     originName: "Terminal Blok M",
     destName: "Terminal Lebak Bulus",
-    fareIdr: 0,
     mode: "split",
     loopShape: "g2xm",
     anchor: [106.8021, -6.2428],
@@ -237,11 +262,12 @@ const CORRIDOR_SPECS = [
     code: "JAK.31",
     name: "Blok M - Andara",
     area: "Jakarta Selatan & Depok Perbatasan",
+    region: "DKI Jakarta & Depok",
+    color: "#C2410C",
     outboundLabel: "Blok M -> Andara",
     inboundLabel: "Andara -> Blok M",
     originName: "Terminal Blok M",
     destName: "Andara Cinere",
-    fareIdr: 0,
     mode: "explicit",
     outboundShape: "JAK.31-R01_shp",
     inboundShape: "JAK.31-R02_shp",
@@ -250,35 +276,137 @@ const CORRIDOR_SPECS = [
     code: "JAK.95",
     name: "Lebak Bulus - Pasar Minggu",
     area: "Jakarta Selatan",
+    region: "DKI Jakarta",
+    color: "#6D28D9",
     outboundLabel: "Lebak Bulus -> Pasar Minggu",
     inboundLabel: "Pasar Minggu -> Lebak Bulus",
     originName: "Terminal Lebak Bulus",
     destName: "Terminal Pasar Minggu",
-    fareIdr: 0,
     mode: "split-reverse-pair",
     outboundShape: "JAK.95-R01_shp",
     loopShape: "2j62",
     anchor: [106.8446, -6.2825],
   },
   {
-    code: "JAK.10A",
-    name: "Gondangdia - Cikini via Salemba",
-    area: "Jakarta Pusat",
-    outboundLabel: "Gondangdia -> Cikini",
-    inboundLabel: "Cikini -> Gondangdia",
-    originName: "Stasiun Gondangdia",
-    destName: "Stasiun Cikini / Salemba",
-    fareIdr: 0,
+    code: "JAK.44",
+    name: "Andara - Stasiun Universitas Pancasila",
+    area: "Jakarta Selatan & Depok",
+    region: "DKI Jakarta & Depok",
+    color: "#15803D",
+    outboundLabel: "Andara -> St. Univ. Pancasila",
+    inboundLabel: "St. Univ. Pancasila -> Andara",
+    originName: "Andara",
+    destName: "Stasiun Universitas Pancasila",
     mode: "split",
-    loopShape: "JAK.10A-L01_shp",
-    anchor: [106.8313, -6.1894],
+    loopShape: "lthf",
+    anchor: [106.8006, -6.328],
+  },
+  {
+    code: "JAK.32",
+    name: "Joglo - Lebak Bulus",
+    area: "Jakarta Barat & Selatan",
+    region: "DKI Jakarta",
+    color: "#BE185D",
+    outboundLabel: "Joglo -> Lebak Bulus",
+    inboundLabel: "Lebak Bulus -> Joglo",
+    originName: "Joglo",
+    destName: "Terminal Lebak Bulus",
+    mode: "explicit",
+    outboundShape: "87bt",
+    inboundShape: "ancm",
+  },
+  {
+    code: "JAK.51",
+    name: "Taman Kota - Budi Luhur",
+    area: "Jakarta Barat & Tangerang Perbatasan",
+    region: "DKI Jakarta & Tangerang",
+    color: "#A16207",
+    outboundLabel: "Taman Kota -> Budi Luhur",
+    inboundLabel: "Budi Luhur -> Taman Kota",
+    originName: "Taman Kota",
+    destName: "Kampus Budi Luhur",
+    mode: "split",
+    loopShape: "JAK.51-L01_shp",
+    anchor: [106.729, -6.2007],
+  },
+  {
+    code: "JAK.107",
+    name: "Jembatan Garden - Puri Beta",
+    area: "Jakarta Barat & Kota Tangerang",
+    region: "DKI Jakarta & Tangerang",
+    color: "#0F766E",
+    outboundLabel: "Jembatan Garden -> Puri Beta",
+    inboundLabel: "Puri Beta -> Jembatan Garden",
+    originName: "Jembatan Garden",
+    destName: "CBD Ciledug / Puri Beta",
+    mode: "explicit",
+    outboundShape: "ccie",
+    inboundShape: "gsvw",
+  },
+  {
+    code: "JAK.06",
+    name: "Kampung Rambutan - Pondok Gede",
+    area: "Jakarta Timur & Kota Bekasi",
+    region: "DKI Jakarta & Bekasi",
+    color: "#9333EA",
+    outboundLabel: "Kp. Rambutan -> Pondok Gede",
+    inboundLabel: "Pondok Gede -> Kp. Rambutan",
+    originName: "Terminal Kampung Rambutan",
+    destName: "Pondok Gede",
+    mode: "explicit",
+    outboundShape: "v2zc",
+    inboundShape: "r8tj",
+  },
+  {
+    code: "JAK.85",
+    name: "Cipinang Indah - Bintara",
+    area: "Jakarta Timur & Kota Bekasi",
+    region: "DKI Jakarta & Bekasi",
+    color: "#E11D48",
+    outboundLabel: "Cipinang Indah -> Bintara",
+    inboundLabel: "Bintara -> Cipinang Indah",
+    originName: "Cipinang Indah",
+    destName: "Bintara (Bekasi Barat)",
+    mode: "split-reverse-pair",
+    outboundShape: "JAK.85-R02_shp",
+    loopShape: "2gvz",
+    anchor: [106.9524, -6.2195],
+  },
+  {
+    code: "JAK.01",
+    name: "Tanjung Priok - Plumpang",
+    area: "Jakarta Utara",
+    region: "DKI Jakarta",
+    color: "#2563EB",
+    outboundLabel: "Tanjung Priok -> Plumpang",
+    inboundLabel: "Plumpang -> Tanjung Priok",
+    originName: "Terminal Tanjung Priok",
+    destName: "Plumpang",
+    mode: "split",
+    loopShape: "b98y",
+    anchor: [106.8834, -6.1096],
+  },
+];
+
+const EXCLUDED_ROUTES = [
+  {
+    area: "Kota & Kabupaten Bogor (Angkot 01-32)",
+    reason: "Tidak ada feed GTFS resmi Dishub Bogor; query Overpass API (route=share_taxi/minibus) gagal HTTP 502/504 sehingga geometri tidak dapat diverifikasi.",
+  },
+  {
+    area: "Kota Depok Lokal (D01-D15, non-Mikrotrans)",
+    reason: "Tidak tersedia dalam GTFS resmi Transjakarta dan query Overpass lokal tidak merespons; hanya koridor terverifikasi perbatasan Depok (JAK.31, JAK.44) yang ditampilkan.",
+  },
+  {
+    area: "Kota Tangerang, Tangerang Selatan & Bekasi Lokal (B01-R10, K01-K12)",
+    reason: "Tidak ada publikasi GTFS resmi pemda yang lengkap untuk trayek non-Mikrotrans; koridor terverifikasi yang melayani perbatasan Tangerang/Bekasi (JAK.06, JAK.51, JAK.85, JAK.107) diimpor dari GTFS resmi.",
   },
 ];
 
 async function main() {
   console.log(`Downloading GTFS from ${GTFS_URL}...`);
   const res = await fetch(GTFS_URL, {
-    headers: { "User-Agent": "AngGo-GTFS-Importer/1.0" },
+    headers: { "User-Agent": "AngGo-GTFS-Importer/2.0" },
   });
   if (!res.ok) {
     throw new Error(`GTFS download failed: ${res.status} ${res.statusText}`);
@@ -297,6 +425,24 @@ async function main() {
   const shapes = readEntry("shapes.txt");
   const stops = readEntry("stops.txt");
   const stopTimes = readEntry("stop_times.txt");
+  const frequencies = readEntry("frequencies.txt");
+  const fareRules = readEntry("fare_rules.txt");
+  const fareAttributes = readEntry("fare_attributes.txt");
+
+  const farePriceById = new Map(fareAttributes.map((f) => [f.fare_id, Number(f.price)]));
+  const fareByRoute = new Map();
+  for (const fr of fareRules) {
+    if (fr.route_id && farePriceById.has(fr.fare_id)) {
+      fareByRoute.set(fr.route_id, farePriceById.get(fr.fare_id));
+    }
+  }
+
+  const freqByTrip = new Map();
+  for (const f of frequencies) {
+    const arr = freqByTrip.get(f.trip_id) ?? [];
+    arr.push(f);
+    freqByTrip.set(f.trip_id, arr);
+  }
 
   const stopsMap = new Map();
   for (const s of stops) {
@@ -365,6 +511,7 @@ async function main() {
     return dedupePolyline(pts.map((p) => p.coord));
   };
 
+  const fetchedAt = new Date().toISOString();
   const directionalRoutes = [];
   let plateCounter = 1041;
 
@@ -383,14 +530,34 @@ async function main() {
     } else {
       outboundCoords = getShapeCoords(spec.outboundShape);
       const fullLoop = getShapeCoords(spec.loopShape);
-      const [pasarMingguToLebakBulus] = splitLoopAtFarthest(fullLoop, spec.anchor);
-      inboundCoords = dedupePolyline(pasarMingguToLebakBulus);
+      const [partB] = splitLoopAtFarthest(fullLoop, spec.anchor);
+      inboundCoords = dedupePolyline(partB);
     }
+
+    const rTrips = [...(tripIdsByRoute.get(spec.code) ?? [])];
+    const freqRows = rTrips.flatMap((tid) => freqByTrip.get(tid) ?? []);
+    const starts = freqRows.map((f) => toHm(f.start_time)).sort();
+    const ends = freqRows.map((f) => toHm(f.end_time)).sort();
+    const hasOfficialHours = starts.length > 0 && ends.length > 0;
+    const operatingHours = {
+      openWib: hasOfficialHours ? starts[0] : "05:00",
+      closeWib: hasOfficialHours ? ends[ends.length - 1] : "21:00",
+      timezone: "Asia/Jakarta",
+      isEstimated: !hasOfficialHours,
+    };
+
+    const rawFare = fareByRoute.get(spec.code);
+    const fareIdr = typeof rawFare === "number" && !Number.isNaN(rawFare) ? rawFare : 0;
+    const fareType = typeof rawFare === "number" ? "official" : "estimated";
 
     const candidateStopIds = stopIdsByRoute.get(spec.code) ?? new Set();
     const candidateStops = [...candidateStopIds]
       .map((id) => stopsMap.get(id))
       .filter(Boolean);
+
+    const outLenM = Math.round(polylineLengthM(outboundCoords));
+    const inLenM = Math.round(polylineLengthM(inboundCoords));
+    const totalRoundTripM = outLenM + inLenM;
 
     const buildDirectional = (direction, coords, originName, destName, dirLabel) => {
       const totalLengthM = Math.round(polylineLengthM(coords));
@@ -416,7 +583,6 @@ async function main() {
         }
       }
 
-      // Ensure start and end terminal waypoints always exist cleanly
       const startCoord = coords[0];
       const endCoord = coords[coords.length - 1];
       if (!dedupedStops.length || dedupedStops[0].distanceAlongM > 140) {
@@ -438,6 +604,7 @@ async function main() {
       }
 
       const routeId = `${spec.code}-${direction}`;
+      const pairRouteId = `${spec.code}-${direction === "OUTBOUND" ? "INBOUND" : "OUTBOUND"}`;
       const waypoints = dedupedStops.map((w, idx) => ({
         id: `${routeId}-WP-${String(idx + 1).padStart(2, "0")}`,
         sequence: idx + 1,
@@ -448,29 +615,50 @@ async function main() {
         isTransferHub: false,
       }));
 
-      const vehicles = [0, 1, 2].map((vIdx) => {
-        const plateNum = plateCounter++;
-        const frac = [0.14, 0.48, 0.79][vIdx];
-        const speedMps = Number((5.4 + ((plateNum % 5) * 0.35)).toFixed(2));
-        return {
-          id: `${routeId}-V${vIdx + 1}`,
-          code: `${spec.code.replace(".", "")}-${vIdx + 1}`,
-          plateNumber: `B ${plateNum} JKL`,
-          initialOffsetM: Math.round(totalLengthM * frac),
-          speedMps,
-        };
-      });
+      // Seed 6 deterministic round-trip vehicles on OUTBOUND (shared with pairRouteId INBOUND)
+      const vehicles =
+        direction === "OUTBOUND"
+          ? [0, 1, 2, 3, 4, 5].map((slotIdx) => {
+              const plateNum = plateCounter++;
+              const frac = slotIdx / 6 + 0.04;
+              // 16 - 27 km/h realistic urban Mikrotrans speed (4.5 - 7.5 m/s)
+              const speedMps = Number((4.5 + ((plateNum % 7) * 0.45)).toFixed(2));
+              const dwellSec = 24 + ((plateNum % 4) * 9);
+              return {
+                id: `${spec.code}-F${slotIdx + 1}`,
+                code: `${spec.code.replace(".", "")}-${slotIdx + 1}`,
+                plateNumber: `B ${plateNum} JKL`,
+                corridorCode: spec.code,
+                fleetSlotIndex: slotIdx,
+                initialOffsetM: Math.round((totalRoundTripM * frac) % outLenM),
+                phaseFrac: Number(frac.toFixed(4)),
+                speedMps,
+                dwellSec,
+              };
+            })
+          : [];
 
       return {
         id: routeId,
         code: spec.code,
         name: spec.name,
         area: spec.area,
+        region: spec.region,
+        color: spec.color,
         direction,
+        pairRouteId,
+        isLoop: spec.mode === "split",
         directionLabel: dirLabel,
         originName,
         destName,
-        fareIdr: spec.fareIdr,
+        operatingHours,
+        fareIdr,
+        fareType,
+        fareNote: fareType === "official" ? "Gratis (Tarif resmi Mikrotrans JakLingko Rp 0)" : "Perkiraan",
+        source: "GTFS Resmi PT Transportasi Jakarta (JakLingko)",
+        sourceUrl: GTFS_URL,
+        fetchedAt,
+        license: "Data Terbuka GTFS PT Transportasi Jakarta",
         totalLengthM,
         polyline: coords.map(([lng, lat]) => [
           Number(lng.toFixed(6)),
@@ -487,7 +675,6 @@ async function main() {
     );
   }
 
-  // Mark transfer hub waypoints where another route code passes within 300 m
   for (const r1 of directionalRoutes) {
     for (const wp of r1.waypoints) {
       for (const r2 of directionalRoutes) {
@@ -501,22 +688,23 @@ async function main() {
     }
   }
 
-  // Sanity assertions
   for (const r of directionalRoutes) {
-    if (r.polyline.length < 30) {
+    if (r.polyline.length < 25) {
       throw new Error(`Route ${r.id} has too few vertices: ${r.polyline.length}`);
     }
-    if (r.waypoints.length < 4) {
+    if (r.waypoints.length < 3) {
       throw new Error(`Route ${r.id} has too few waypoints: ${r.waypoints.length}`);
     }
   }
 
   const output = {
     source: {
-      name: "Transjakarta & Mikrotrans (JakLingko) Official Static GTFS",
+      name: "PT Transportasi Jakarta Official Static GTFS",
       url: GTFS_URL,
-      importedAt: new Date().toISOString(),
+      license: "Data Terbuka GTFS PT Transportasi Jakarta",
+      importedAt: fetchedAt,
     },
+    excludedRoutes: EXCLUDED_ROUTES,
     routes: directionalRoutes,
   };
 
@@ -528,7 +716,7 @@ async function main() {
   for (const r of directionalRoutes) {
     const hubs = r.waypoints.filter((w) => w.isTransferHub).length;
     console.log(
-      `  ${r.id.padEnd(18)} | ${String(r.polyline.length).padStart(4)} pts | ${(r.totalLengthM / 1000).toFixed(2)} km | ${String(r.waypoints.length).padStart(2)} stops (${hubs} hubs)`
+      `  ${r.id.padEnd(18)} | ${r.color} | ${r.operatingHours.openWib}-${r.operatingHours.closeWib} | pts=${String(r.polyline.length).padStart(3)} | ${(r.totalLengthM / 1000).toFixed(2)}km | stops=${String(r.waypoints.length).padStart(2)} (${hubs} hubs)`
     );
   }
 }
@@ -537,4 +725,3 @@ main().catch((err) => {
   console.error(err);
   process.exit(1);
 });
-

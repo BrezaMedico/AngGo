@@ -11,6 +11,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "data:import": "node scripts/import-gtfs.mjs",
+    "data:jabodetabek": "node scripts/import-jabodetabek-all.mjs",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate deploy",
     "db:seed": "tsx prisma/seed.ts",
@@ -25,6 +26,7 @@
     "pg": "8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "three": "^0.187.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
@@ -34,6 +36,7 @@
     "@types/pg": "8.23.1",
     "@types/react": "19.1.8",
     "@types/react-dom": "19.1.6",
+    "@types/three": "^0.187.0",
     "adm-zip": "0.5.16",
     "dotenv": "16.5.0",
     "eslint": "9.28.0",
@@ -45,4 +48,3 @@
     "vitest": "5.1.2"
   }
 }
-

@@ -1,0 +1,126 @@
+{
+  "generatedAt": "2026-12-07T04:39:40.633Z",
+  "totalCorridors": 213,
+  "totalDirectionalRoutes": 426,
+  "regions": [
+    {
+      "slug": "dki-jakarta",
+      "region": "DKI Jakarta",
+      "file": "dki-jakarta.json",
+      "corridorCount": 100,
+      "directionalRouteCount": 200,
+      "pemerintahCount": 98,
+      "swastaCount": 2,
+      "crossBorderCount": 35
+    },
+    {
+      "slug": "kota-bogor",
+      "region": "Kota Bogor",
+      "file": "kota-bogor.json",
+      "corridorCount": 25,
+      "directionalRouteCount": 50,
+      "pemerintahCount": 0,
+      "swastaCount": 25,
+      "crossBorderCount": 3
+    },
+    {
+      "slug": "kab-bogor",
+      "region": "Kabupaten Bogor",
+      "file": "kab-bogor.json",
+      "corridorCount": 63,
+      "directionalRouteCount": 126,
+      "pemerintahCount": 0,
+      "swastaCount": 63,
+      "crossBorderCount": 36
+    },
+    {
+      "slug": "kota-depok",
+      "region": "Kota Depok",
+      "file": "kota-depok.json",
+      "corridorCount": 2,
+      "directionalRouteCount": 4,
+      "pemerintahCount": 1,
+      "swastaCount": 1,
+      "crossBorderCount": 2
+    },
+    {
+      "slug": "kota-tangerang",
+      "region": "Kota Tangerang",
+      "file": "kota-tangerang.json",
+      "corridorCount": 5,
+      "directionalRouteCount": 10,
+      "pemerintahCount": 0,
+      "swastaCount": 5,
+      "crossBorderCount": 4
+    },
+    {
+      "slug": "kab-tangerang",
+      "region": "Kabupaten Tangerang",
+      "file": "kab-tangerang.json",
+      "corridorCount": 7,
+      "directionalRouteCount": 14,
+      "pemerintahCount": 0,
+      "swastaCount": 7,
+      "crossBorderCount": 2
+    },
+    {
+      "slug": "kota-tangerang-selatan",
+      "region": "Kota Tangerang Selatan",
+      "file": "kota-tangerang-selatan.json",
+      "corridorCount": 4,
+      "directionalRouteCount": 8,
+      "pemerintahCount": 0,
+      "swastaCount": 4,
+      "crossBorderCount": 3
+    },
+    {
+      "slug": "kota-bekasi",
+      "region": "Kota Bekasi",
+      "file": "kota-bekasi.json",
+      "corridorCount": 5,
+      "directionalRouteCount": 10,
+      "pemerintahCount": 0,
+      "swastaCount": 5,
+      "crossBorderCount": 2
+    },
+    {
+      "slug": "kab-bekasi",
+      "region": "Kabupaten Bekasi",
+      "file": "kab-bekasi.json",
+      "corridorCount": 2,
+      "directionalRouteCount": 4,
+      "pemerintahCount": 0,
+      "swastaCount": 2,
+      "crossBorderCount": 0
+    }
+  ],
+  "excludedCount": 5,
+  "pendingGeometryCount": 10,
+  "excluded": [
+    {
+      "code": "osm-19355130",
+      "name": "Angkot Cianjur → Cipanas",
+      "reason": "Trayek di luar wilayah Jabodetabek"
+    },
+    {
+      "code": "osm-19355131",
+      "name": "Angkot Cipanas → Cianjur",
+      "reason": "Trayek di luar wilayah Jabodetabek"
+    },
+    {
+      "code": "KB-3",
+      "name": "Gn. Mas Cicurug - Ps. Sukasari",
+      "reason": "Melewati batas Jabodetabek (Cicurug/Sukabumi/Cianjur)"
+    },
+    {
+      "code": "KB-15",
+      "name": "St. Cicurug - Ps. Sukasari",
+      "reason": "Melewati batas Jabodetabek (Cicurug/Sukabumi/Cianjur)"
+    },
+    {
+      "code": "KB-42",
+      "name": "Trayek 44b  Pangkalan Citeureup - Pangkalan Cipanas",
+      "reason": "Melewati batas Jabodetabek (Cicurug/Sukabumi/Cianjur)"
+    }
+  ]
+}
