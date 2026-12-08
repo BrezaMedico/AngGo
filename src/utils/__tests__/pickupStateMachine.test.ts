@@ -169,5 +169,89 @@ describe("pickupStateMachine scenarios S1-S4", () => {
     const manual = applyManualBoarding(session, true, onStop, routes, pairs, 71);
     expect(manual.status).toBe("SUDAH_NAIK");
   });
+
+  it("auto-replans to the next approaching searah angkot when the tracked vehicle passes > 500m", () => {
+    const outLong = makeLinearRoute("J10L-OUT", "JAK.10", "OUTBOUND", [[106.8, -6.26], [106.8, -6.20]]);
+    const inLong = makeLinearRoute("J10L-IN", "JAK.10", "INBOUND", [[106.8, -6.20], [106.8, -6.26]]);
+    outLong.vehicles = [
+      { id: "JAK.10-V1", code: "V1", plateNumber: "B 1 ANG", fleetSlotIndex: 0, initialOffsetM: 0, phaseFrac: 0.16, speedMps: 6, dwellSec: 20 },
+      { id: "JAK.10-V2", code: "V2", plateNumber: "B 2 ANG", fleetSlotIndex: 1, initialOffsetM: 0, phaseFrac: 0.02, speedMps: 6, dwellSec: 20 },
+    ];
+    const localPairs = buildCorridorPairs([outLong, inLong]);
+    const stopPos = { lat: -6.245, lng: 106.8 }; // ~1.66km from start
+    const localDest = { lat: -6.205, lng: 106.8 };
+    const initFleet = evaluateFleetAtTime(localPairs, 0, wibMin);
+    const itin = matchItineraries({ origin: stopPos, destination: localDest, routes: [outLong, inLong], vehicles: initFleet, config: CONFIG })[0]!;
+
+    // Lock initially onto V1 (already past stop at t=100s -> distanceAlong ~2700m, > 500m past 1660m)
+    let sess = createInitialPickupSession({ itinerary: itin, passengerPos: stopPos, routes: [outLong, inLong], pairs: localPairs, simClockSec: 0, wibMinutes: wibMin });
+    sess = { ...sess, trackedVehicleId: "JAK.10-V1" };
+
+    let buf: Parameters<typeof stepPickupSession>[0]["smoothedBuffer"] = [];
+    for (let t = 1; t <= 20; t += 1) {
+      const simT = 100 + t;
+      const fleet = evaluateFleetAtTime(localPairs, simT, wibMin);
+      const res = stepPickupSession({
+        session: sess,
+        rawPassenger: { ...stopPos, accuracyM: 8, speedMps: 0, heading: 0, timestampMs: simT * 1000 },
+        smoothedBuffer: buf,
+        destination: localDest,
+        routes: [outLong, inLong],
+        pairs: localPairs,
+        vehicles: fleet,
+        simClockSec: simT,
+        wibMinutes: wibMin,
+        dtSec: 1,
+        isVirtualSource: true,
+      });
+      sess = res.session;
+      buf = res.smoothedBuffer;
+      if (sess.trackedVehicleId === "JAK.10-V2") break;
+    }
+
+    expect(sess.trackedVehicleId).toBe("JAK.10-V2");
+    expect(sess.trackedVehicleId).not.toBe("JAK.10-V1");
+    expect(sess.trackedVehicle?.routeId).toBe("J10L-OUT");
+  });
+
+  it("transitions cleanly to SELESAI with zero remaining distance and parked trackedVehicle upon arrival", () => {
+    const onStop = { lat: -6.235, lng: 106.8 };
+    const itin = planFrom(onStop);
+    const leg = itin.legs[0]!;
+    let session = createInitialPickupSession({ itinerary: itin, passengerPos: onStop, routes, pairs, simClockSec: 0, wibMinutes: wibMin });
+    session = applyManualBoarding(session, true, onStop, routes, pairs, 1);
+    expect(session.status).toBe("SUDAH_NAIK");
+
+    // Simulate riding until arrival <= 45m
+    let buf: Parameters<typeof stepPickupSession>[0]["smoothedBuffer"] = [];
+    for (let t = 2; t <= 420; t += 1) {
+      const fleet = evaluateFleetAtTime(pairs, t, wibMin + t / 60);
+      const res = stepPickupSession({
+        session,
+        rawPassenger: { ...onStop, accuracyM: 8, speedMps: 0, heading: 0, timestampMs: t * 1000 },
+        smoothedBuffer: buf,
+        destination: dest,
+        routes,
+        pairs,
+        vehicles: fleet,
+        simClockSec: t,
+        wibMinutes: wibMin + t / 60,
+        dtSec: 1,
+        isVirtualSource: true,
+      });
+      session = res.session;
+      buf = res.smoothedBuffer;
+      if (session.status === "SELESAI") break;
+    }
+
+    expect(session.status).toBe("SELESAI");
+    expect(session.distanceToAlightM).toBe(0);
+    expect(session.etaToAlightSeconds).toBe(0);
+    expect(session.approachGeometry).toEqual([]);
+    expect(session.trackedVehicle?.speedMps).toBe(0);
+    expect(session.trackedVehicle?.lat).toBe(leg.alightingPoint.lat);
+    expect(session.trackedVehicle?.lng).toBe(leg.alightingPoint.lng);
+    expect(session.notifications.some((n) => n.kind === "arrived")).toBe(true);
+  });
 });
 

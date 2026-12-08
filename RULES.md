@@ -33,7 +33,7 @@ AngGo/
     ├── app/                   # Next.js App Router: 3 halaman (/, /peta, 404) + API routes
     ├── features/              # kode per fitur, tiap folder punya index sebagai satu pintu
     │   ├── landing/           # HeroSection, HowItWorksSection, FeaturesSection, CtaSection
-    │   ├── map/               # MapView, AngkotCard, NearbyAngkotList, LastUpdatedBadge, MapPanelSheet, LocationSearchInput, MapWorkspace, MapWorkspaceOverlays, LocationIntroOverlay, PinPickerOverlay, OffscreenTrackerPill, RouteLegendDrawer, RegionFilterChips, PendingGeometrySection, TestModePanel
+    │   ├── map/               # MapView, AngkotCard, NearbyAngkotList, MapPanelSheet, LocationSearchInput, MapWorkspace, MapWorkspaceOverlays, LocationIntroOverlay, PinPickerOverlay, OffscreenTrackerPill, RouteLegendDrawer, RegionFilterChips, PendingGeometrySection, TripStatusBanner
     │   └── route/             # NextRoutePanel, PickupSessionPanel, RouteLine, StopList
     ├── components/            # komponen pakai ulang lintas fitur
     │   ├── ui/                # Button, Card, Chip, Badge, Spinner, EmptyState, ErrorState, Wordmark, ToastRegion

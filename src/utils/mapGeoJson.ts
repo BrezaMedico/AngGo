@@ -1,8 +1,9 @@
-import { PALETTE } from "@/constants/palette";
+import { MAP_COLORS, PALETTE } from "@/constants/palette";
 import { PLANNER_CONFIG } from "@/constants/transitConfig";
-import type { Coordinate, LatLng, MatchedItinerary, RouteData } from "@/types/transit";
+import type { Coordinate, LatLng, MatchedItinerary, RouteData, RouteLeg, VehicleSnapshot } from "@/types/transit";
 import { buildBezierArc } from "./bezierArc";
 import { getSimplifyToleranceForTier, getZoomTier, simplifyPolylineMeters } from "./polylineSimplify";
+import { slicePolyline } from "./polylineSample";
 
 export type FeatureCollection = GeoJSON.FeatureCollection<GeoJSON.Geometry>;
 
@@ -143,4 +144,115 @@ export function buildApproachTrackGeoJson(
       },
     ],
   };
+}
+
+export function buildSplitRideGeoJson(
+  itinerary: MatchedItinerary | null,
+  activeLegIndex: number,
+  activeRoutePolyline: readonly Coordinate[],
+  splitDistanceM: number
+): { passed: FeatureCollection; remaining: FeatureCollection } {
+  if (!itinerary || itinerary.legs.length === 0) {
+    return { passed: emptyCollection(), remaining: emptyCollection() };
+  }
+
+  const passedFeatures: GeoJSON.Feature<GeoJSON.LineString>[] = [];
+  const remainingFeatures: GeoJSON.Feature<GeoJSON.LineString>[] = [];
+
+  for (let idx = 0; idx < itinerary.legs.length; idx += 1) {
+    const leg = itinerary.legs[idx]!;
+    if (idx < activeLegIndex) {
+      passedFeatures.push({
+        type: "Feature",
+        properties: { legIndex: idx, routeCode: leg.routeCode, color: MAP_COLORS.routePassed },
+        geometry: { type: "LineString", coordinates: leg.legGeometry.map(([lng, lat]) => [lng, lat]) },
+      });
+    } else if (idx > activeLegIndex) {
+      remainingFeatures.push({
+        type: "Feature",
+        properties: { legIndex: idx, routeCode: leg.routeCode, color: MAP_COLORS.routeRemaining },
+        geometry: { type: "LineString", coordinates: leg.legGeometry.map(([lng, lat]) => [lng, lat]) },
+      });
+    } else {
+      const poly = activeRoutePolyline.length >= 2 ? activeRoutePolyline : leg.fullRouteGeometry;
+      const startM = leg.boardingDistanceAlongM;
+      const endM = leg.alightingDistanceAlongM;
+      const clampedSplit = Math.max(startM, Math.min(endM, splitDistanceM));
+
+      if (clampedSplit > startM + 5 && poly.length >= 2) {
+        const passedSlice = slicePolyline(poly, startM, clampedSplit);
+        if (passedSlice.length >= 2) {
+          passedFeatures.push({
+            type: "Feature",
+            properties: { legIndex: idx, routeCode: leg.routeCode, color: MAP_COLORS.routePassed },
+            geometry: { type: "LineString", coordinates: passedSlice.map(([lng, lat]) => [lng, lat]) },
+          });
+        }
+      }
+
+      if (endM > clampedSplit + 5 && poly.length >= 2) {
+        const remSlice = slicePolyline(poly, clampedSplit, endM);
+        const coords = remSlice.length >= 2 ? remSlice : leg.legGeometry;
+        if (coords.length >= 2) {
+          remainingFeatures.push({
+            type: "Feature",
+            properties: { legIndex: idx, routeCode: leg.routeCode, color: MAP_COLORS.routeRemaining },
+            geometry: { type: "LineString", coordinates: coords.map(([lng, lat]) => [lng, lat]) },
+          });
+        }
+      }
+    }
+  }
+
+  return {
+    passed: { type: "FeatureCollection", features: passedFeatures },
+    remaining: { type: "FeatureCollection", features: remainingFeatures },
+  };
+}
+
+export function buildLivePickupApproachCoords(
+  routes: readonly RouteData[],
+  leg: RouteLeg | undefined,
+  trackedVehicle: VehicleSnapshot | null | undefined,
+  fallbackCoords: readonly Coordinate[]
+): Coordinate[] {
+  if (!leg || !trackedVehicle) return [...fallbackCoords];
+  const targetRoute = routes.find((r) => r.id === leg.routeId);
+  if (trackedVehicle.routeId === leg.routeId && trackedVehicle.distanceAlongM <= leg.boardingDistanceAlongM + 25 && targetRoute) {
+    if (leg.boardingDistanceAlongM - trackedVehicle.distanceAlongM < 12) {
+      return [[trackedVehicle.lng, trackedVehicle.lat], [leg.boardingPoint.lng, leg.boardingPoint.lat]];
+    }
+    const sliced = slicePolyline(targetRoute.polyline, trackedVehicle.distanceAlongM, leg.boardingDistanceAlongM);
+    if (sliced.length >= 2) return sliced;
+  }
+  const incomingRoute = routes.find((r) => r.code === leg.routeCode && r.id === trackedVehicle.routeId && r.id !== leg.routeId);
+  if (incomingRoute && targetRoute) {
+    const tail =
+      trackedVehicle.distanceAlongM < incomingRoute.totalLengthM - 12
+        ? slicePolyline(incomingRoute.polyline, trackedVehicle.distanceAlongM, incomingRoute.totalLengthM)
+        : ([[trackedVehicle.lng, trackedVehicle.lat]] as Coordinate[]);
+    const head =
+      leg.boardingDistanceAlongM >= 12
+        ? slicePolyline(targetRoute.polyline, 0, leg.boardingDistanceAlongM)
+        : ([[leg.boardingPoint.lng, leg.boardingPoint.lat]] as Coordinate[]);
+    const stitched = [...tail, ...head];
+    if (stitched.length >= 2) return stitched;
+  }
+  if (trackedVehicle.routeId === leg.routeId && trackedVehicle.distanceAlongM > leg.boardingDistanceAlongM + 25 && targetRoute) {
+    const otherRoute = routes.find(
+      (r) => r.code === leg.routeCode && r.id !== leg.routeId && (!targetRoute.regionSlug || r.regionSlug === targetRoute.regionSlug)
+    );
+    const tail =
+      trackedVehicle.distanceAlongM < targetRoute.totalLengthM - 12
+        ? slicePolyline(targetRoute.polyline, trackedVehicle.distanceAlongM, targetRoute.totalLengthM)
+        : ([[trackedVehicle.lng, trackedVehicle.lat]] as Coordinate[]);
+    const head =
+      leg.boardingDistanceAlongM >= 12
+        ? slicePolyline(targetRoute.polyline, 0, leg.boardingDistanceAlongM)
+        : ([[leg.boardingPoint.lng, leg.boardingPoint.lat]] as Coordinate[]);
+    const stitched = [...tail, ...(otherRoute ? otherRoute.polyline : []), ...head];
+    if (stitched.length >= 2) return stitched;
+  }
+  if (fallbackCoords.length >= 2) return [...fallbackCoords];
+  return [[trackedVehicle.lng, trackedVehicle.lat], [leg.boardingPoint.lng, leg.boardingPoint.lat]];
 }

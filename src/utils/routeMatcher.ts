@@ -20,6 +20,7 @@ import { findBestTransferBetween, findPairTransferCandidates } from "./transferM
 import { buildTripSteps } from "./transitSteps";
 
 const MIN_PROGRESS_M = 120;
+const MIN_TRANSFER_LEG_RIDE_M = 450;
 const WALK_MPS = PLANNER_CONFIG.DEFAULT_WALK_MPS;
 const TRANSFER_WAIT_FALLBACK_SEC = 210;
 
@@ -58,6 +59,7 @@ interface MatchInput {
   config: AngGoConfig;
   includeTransfersWhenDirectExists?: boolean;
   searahOnly?: boolean;
+  simClockSec?: number;
 }
 
 function buildItinerary(
@@ -72,11 +74,11 @@ function buildItinerary(
   const walkToBoardDurationSeconds = Math.round(walkToBoardDistanceM / WALK_MPS);
   const walkFromAlightDistanceM = Math.round(destWalkM);
   const waitSec = legs.reduce(
-    (acc, leg, idx) => acc + (leg.nearestVehicle?.etaSeconds ?? (idx === 0 ? 240 : TRANSFER_WAIT_FALLBACK_SEC)),
+    (acc, leg, idx) => acc + (leg.nearestVehicle?.etaSeconds ?? (idx === 0 ? 900 : TRANSFER_WAIT_FALLBACK_SEC)),
     0
   );
   const rideSec = legs.reduce((acc, leg) => acc + leg.rideDurationSeconds, 0);
-  const transferPenaltySec = transfers.length * 120;
+  const transferPenaltySec = transfers.length * 240;
   const totalEstimatedSeconds =
     walkToBoardDurationSeconds + waitSec + rideSec + transferPenaltySec + Math.round(walkFromAlightDistanceM / WALK_MPS);
   const fareSummary = formatTotalFareSummary(legs);
@@ -133,6 +135,7 @@ export function findNearestBoardingSuggestion(
 
 export function matchItineraries(input: MatchInput): MatchedItinerary[] {
   const { origin, destination, routes, vehicles, config } = input;
+  const enforceSearah = input.searahOnly ?? true;
   const pairByCode = new Map<string, CorridorPair>(buildCorridorPairs(routes).map((p) => [`${p.regionSlug}::${p.code}`, p]));
   const maxTransfers = Math.max(0, Math.min(2, config.maxTransfers ?? PLANNER_CONFIG.MAKS_TRANSIT));
   const padDeg = Math.max(0.022, config.maxWalkToCorridorM / 90000);
@@ -152,8 +155,8 @@ export function matchItineraries(input: MatchInput): MatchedItinerary[] {
     if (validAlight) dests.push({ route, alight: validAlight });
 
     if (validBoard && validAlight && validBoard.distanceAlongRouteM + MIN_PROGRESS_M < validAlight.distanceAlongRouteM) {
-      const leg = createRouteLeg(route, validBoard, validAlight, vehicles, pairByCode.get(`${route.regionSlug ?? "default"}::${route.code}`));
-      if (!input.searahOnly || passesSearahCheck(leg, destination)) {
+      const leg = createRouteLeg(route, validBoard, validAlight, vehicles, pairByCode.get(`${route.regionSlug ?? "default"}::${route.code}`), input.simClockSec);
+      if (!enforceSearah || passesSearahCheck(leg, destination)) {
         direct.push(buildItinerary(`direct-${route.id}`, validBoard.distanceToRouteM, validAlight.distanceToRouteM, [leg], [], config));
       }
     }
@@ -172,13 +175,13 @@ export function matchItineraries(input: MatchInput): MatchedItinerary[] {
         if (!t1) continue;
         const l1Alight = snapPointToPolyline({ lat: t1.lat, lng: t1.lng }, first.route.polyline);
         const l2Board = snapPointToPolyline({ lat: t1.lat, lng: t1.lng }, second.route.polyline);
-        if (first.board.distanceAlongRouteM + MIN_PROGRESS_M >= l1Alight.distanceAlongRouteM) continue;
-        if (l2Board.distanceAlongRouteM + MIN_PROGRESS_M >= second.alight.distanceAlongRouteM) continue;
-        const leg1 = createRouteLeg(first.route, first.board, l1Alight, vehicles, pairByCode.get(`${first.route.regionSlug ?? "default"}::${first.route.code}`));
-        const leg2 = createRouteLeg(second.route, l2Board, second.alight, vehicles, pairByCode.get(`${second.route.regionSlug ?? "default"}::${second.route.code}`));
+        if (first.board.distanceAlongRouteM + MIN_TRANSFER_LEG_RIDE_M >= l1Alight.distanceAlongRouteM) continue;
+        if (l2Board.distanceAlongRouteM + MIN_TRANSFER_LEG_RIDE_M >= second.alight.distanceAlongRouteM) continue;
+        const leg1 = createRouteLeg(first.route, first.board, l1Alight, vehicles, pairByCode.get(`${first.route.regionSlug ?? "default"}::${first.route.code}`), input.simClockSec);
+        const leg2 = createRouteLeg(second.route, l2Board, second.alight, vehicles, pairByCode.get(`${second.route.regionSlug ?? "default"}::${second.route.code}`), input.simClockSec);
         leg1.alightingStopName = t1.name;
         leg2.boardingStopName = t1.name;
-        if (input.searahOnly && !passesSearahCheck(leg1, destination)) continue;
+        if (enforceSearah && !passesSearahCheck(leg1, destination)) continue;
         seen.add(key);
         transfers.push(
           buildItinerary(`transfer1-${first.route.id}-${second.route.id}`, first.board.distanceToRouteM, second.alight.distanceToRouteM, [leg1, leg2], [t1], config)
@@ -196,7 +199,7 @@ export function matchItineraries(input: MatchInput): MatchedItinerary[] {
         if (!t1) continue;
         const l1Alight = snapPointToPolyline({ lat: t1.lat, lng: t1.lng }, first.route.polyline);
         const l2Board = snapPointToPolyline({ lat: t1.lat, lng: t1.lng }, mid.polyline);
-        if (first.board.distanceAlongRouteM + MIN_PROGRESS_M >= l1Alight.distanceAlongRouteM) continue;
+        if (first.board.distanceAlongRouteM + MIN_TRANSFER_LEG_RIDE_M >= l1Alight.distanceAlongRouteM) continue;
 
         for (const last of dests) {
           const key = `${first.route.code}->${mid.code}->${last.route.code}`;
@@ -206,16 +209,16 @@ export function matchItineraries(input: MatchInput): MatchedItinerary[] {
           if (!t2) continue;
           const l2Alight = snapPointToPolyline({ lat: t2.lat, lng: t2.lng }, mid.polyline);
           const l3Board = snapPointToPolyline({ lat: t2.lat, lng: t2.lng }, last.route.polyline);
-          if (l2Board.distanceAlongRouteM + MIN_PROGRESS_M >= l2Alight.distanceAlongRouteM) continue;
-          if (l3Board.distanceAlongRouteM + MIN_PROGRESS_M >= last.alight.distanceAlongRouteM) continue;
-          const leg1 = createRouteLeg(first.route, first.board, l1Alight, vehicles, pairByCode.get(`${first.route.regionSlug ?? "default"}::${first.route.code}`));
-          const leg2 = createRouteLeg(mid, l2Board, l2Alight, vehicles, pairByCode.get(`${mid.regionSlug ?? "default"}::${mid.code}`));
-          const leg3 = createRouteLeg(last.route, l3Board, last.alight, vehicles, pairByCode.get(`${last.route.regionSlug ?? "default"}::${last.route.code}`));
+          if (l2Board.distanceAlongRouteM + MIN_TRANSFER_LEG_RIDE_M >= l2Alight.distanceAlongRouteM) continue;
+          if (l3Board.distanceAlongRouteM + MIN_TRANSFER_LEG_RIDE_M >= last.alight.distanceAlongRouteM) continue;
+          const leg1 = createRouteLeg(first.route, first.board, l1Alight, vehicles, pairByCode.get(`${first.route.regionSlug ?? "default"}::${first.route.code}`), input.simClockSec);
+          const leg2 = createRouteLeg(mid, l2Board, l2Alight, vehicles, pairByCode.get(`${mid.regionSlug ?? "default"}::${mid.code}`), input.simClockSec);
+          const leg3 = createRouteLeg(last.route, l3Board, last.alight, vehicles, pairByCode.get(`${last.route.regionSlug ?? "default"}::${last.route.code}`), input.simClockSec);
           leg1.alightingStopName = t1.name;
           leg2.boardingStopName = t1.name;
           leg2.alightingStopName = t2.name;
           leg3.boardingStopName = t2.name;
-          if (input.searahOnly && !passesSearahCheck(leg1, destination)) continue;
+          if (enforceSearah && !passesSearahCheck(leg1, destination)) continue;
           seen.add(key);
           transfers.push(
             buildItinerary(`transfer2-${first.route.id}-${mid.id}-${last.route.id}`, first.board.distanceToRouteM, last.alight.distanceToRouteM, [leg1, leg2, leg3], [t1, t2], config)
@@ -229,11 +232,24 @@ export function matchItineraries(input: MatchInput): MatchedItinerary[] {
   }
 
   const combined = [...direct, ...transfers];
-  // Sort strictly by KRITERIA_URUT = total_time (faster total duration wins, minor tie-break on fewer transfers)
+  // Balance fast pickup ETA against excessive walking so nearby corridors aren't displaced by 2km detours
+  const rankScore = (item: MatchedItinerary) => {
+    const excessWalkM = Math.max(0, item.walkToBoardDistanceM - 400);
+    const missingPenalty = item.legs[0]?.nearestVehicle ? 0 : 900;
+    return item.totalEstimatedSeconds + excessWalkM * 2.5 + missingPenalty;
+  };
   combined.sort((a, b) => {
-    const dt = a.totalEstimatedSeconds - b.totalEstimatedSeconds;
-    if (Math.abs(dt) > 60) return dt;
-    return (a.transferCount ?? 0) - (b.transferCount ?? 0) || dt;
+    const aNear = a.walkToBoardDistanceM <= 500 ? 0 : 1;
+    const bNear = b.walkToBoardDistanceM <= 500 ? 0 : 1;
+    if (aNear !== bNear) return aNear - bNear;
+    const ds = rankScore(a) - rankScore(b);
+    if (Math.abs(ds) > 60) return ds;
+    return (
+      (a.transferCount ?? 0) - (b.transferCount ?? 0) ||
+      (a.legs[0]?.nearestVehicle?.distanceAlongPolylineM ?? Infinity) -
+        (b.legs[0]?.nearestVehicle?.distanceAlongPolylineM ?? Infinity) ||
+      ds
+    );
   });
 
   // Deduplicate by corridor sequence so the same pair doesn't appear twice

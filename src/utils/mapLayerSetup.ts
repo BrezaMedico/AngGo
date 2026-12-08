@@ -19,6 +19,7 @@ export function registerMapSourcesAndLayers(
 ): void {
   map.addSource("anggo-network", { type: "geojson", data: buildNetworkGeoJson(initial.routes, map.getZoom()) });
   map.addSource("anggo-full-corridor", { type: "geojson", data: buildFullCorridorGeoJson(initial.selectedItinerary) });
+  map.addSource("anggo-leg-passed", { type: "geojson", data: emptyCollection() });
   map.addSource("anggo-selected-legs", { type: "geojson", data: buildSelectedLegsGeoJson(initial.selectedItinerary) });
   map.addSource("anggo-pickup-arc", { type: "geojson", data: emptyCollection() });
   map.addSource("anggo-walk", { type: "geojson", data: buildWalkGeoJson(initial.selectedItinerary) });
@@ -55,11 +56,39 @@ export function registerMapSourcesAndLayers(
   });
 
   map.addLayer({
+    id: "anggo-leg-passed-casing",
+    type: "line",
+    source: "anggo-leg-passed",
+    layout: lineLayout,
+    paint: {
+      "line-color": PALETTE.primary,
+      "line-opacity": 0.25,
+      "line-width": ["interpolate", ["linear"], ["zoom"], 11, 5.5, 15, 8.5, 17, 11.0],
+    },
+  });
+
+  map.addLayer({
+    id: "anggo-leg-passed-line",
+    type: "line",
+    source: "anggo-leg-passed",
+    layout: lineLayout,
+    paint: {
+      "line-color": ["coalesce", ["get", "color"], MAP_COLORS.routePassed],
+      "line-opacity": 0.85,
+      "line-width": ["interpolate", ["linear"], ["zoom"], 11, 3.8, 15, 6.0, 17, 8.0],
+    },
+  });
+
+  map.addLayer({
     id: "anggo-leg-casing",
     type: "line",
     source: "anggo-selected-legs",
     layout: lineLayout,
-    paint: { "line-color": PALETTE.surface, "line-width": ["interpolate", ["linear"], ["zoom"], 11, 5.5, 15, 9.0, 17, 11.5] },
+    paint: {
+      "line-color": PALETTE.ink,
+      "line-opacity": 0.35,
+      "line-width": ["interpolate", ["linear"], ["zoom"], 11, 6.5, 15, 10.5, 17, 13.0],
+    },
   });
 
   map.addLayer({
@@ -68,8 +97,8 @@ export function registerMapSourcesAndLayers(
     source: "anggo-selected-legs",
     layout: lineLayout,
     paint: {
-      "line-color": ["coalesce", ["get", "color"], MAP_COLORS.legPrimary],
-      "line-width": ["interpolate", ["linear"], ["zoom"], 11, 3.2, 15, 5.5, 17, 7.5],
+      "line-color": ["coalesce", ["get", "color"], MAP_COLORS.routeRemaining],
+      "line-width": ["interpolate", ["linear"], ["zoom"], 11, 4.2, 15, 7.0, 17, 9.2],
     },
   });
 
@@ -90,14 +119,25 @@ export function registerMapSourcesAndLayers(
   });
 
   map.addLayer({
+    id: "anggo-track-approach-casing",
+    type: "line",
+    source: "anggo-track-approach",
+    layout: lineLayout,
+    paint: {
+      "line-color": PALETTE.ink,
+      "line-opacity": 0.4,
+      "line-width": ["interpolate", ["linear"], ["zoom"], 11, 7.5, 16, 11.0],
+    },
+  });
+
+  map.addLayer({
     id: "anggo-track-approach-line",
     type: "line",
     source: "anggo-track-approach",
     layout: lineLayout,
     paint: {
-      "line-color": ["coalesce", ["get", "color"], PALETTE.primary],
-      "line-width": ["interpolate", ["linear"], ["zoom"], 11, 4.5, 16, 7.5],
-      "line-dasharray": [2.2, 1.4],
+      "line-color": ["coalesce", ["get", "color"], MAP_COLORS.routePickup],
+      "line-width": ["interpolate", ["linear"], ["zoom"], 11, 4.8, 16, 7.5],
     },
   });
 

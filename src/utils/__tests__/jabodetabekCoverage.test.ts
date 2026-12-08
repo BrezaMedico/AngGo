@@ -135,5 +135,31 @@ describe("Jabodetabek route coverage & spatial integrity", () => {
     }
     expect(excluded.length).toBeGreaterThan(0);
   });
+
+  it("uses authentic Jabodetabek colors, regional plates, larger fleets, and varied speeds per corridor", async () => {
+    const allRoutes = await getAllRoutes();
+    const outRoutes = allRoutes.filter((r) => r.direction === "OUTBOUND");
+
+    for (const r of outRoutes) {
+      expect(r.vehicles.length).toBeGreaterThanOrEqual(5);
+      const speeds = r.vehicles.map((v) => v.speedMps);
+      const spread = Math.max(...speeds) - Math.min(...speeds);
+      expect(spread, `Narrow speed spread on ${r.id}`).toBeGreaterThanOrEqual(3);
+      if (r.regionSlug === "kota-bogor" || r.regionSlug === "kab-bogor") {
+        expect(r.vehicles.every((v) => v.plateNumber.startsWith("F "))).toBe(true);
+      }
+    }
+
+    const jak = outRoutes.find((r) => r.code === "JAK.10");
+    const bogor = outRoutes.find((r) => r.regionSlug === "kota-bogor");
+    const bekasi = outRoutes.find((r) => r.regionSlug === "kota-bekasi");
+    const kwk = outRoutes.find((r) => r.code === "S14");
+
+    expect(jak?.color).toBe("#0EA5E9");
+    expect(jak?.vehicles.length).toBe(8);
+    expect(bogor?.color).toBe("#15803D");
+    expect(bekasi?.color).toBe("#EA580C");
+    expect(kwk?.color).toBe("#B91C1C");
+  });
 });
 

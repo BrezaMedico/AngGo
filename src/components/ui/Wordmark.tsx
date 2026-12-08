@@ -18,7 +18,7 @@ export function Wordmark({ compact = false }: WordmarkProps) {
         className={compact ? "h-6 w-auto" : "h-7 w-auto sm:h-8"}
       />
       {!compact && (
-        <span className="hidden rounded-pill border border-accent bg-surface px-2 py-0.5 text-xs font-bold text-primary sm:inline-block">
+        <span className="hidden rounded-sm border border-accent bg-surface px-2 py-0.5 text-xs font-bold text-primary sm:inline-block">
           Jabodetabek
         </span>
       )}

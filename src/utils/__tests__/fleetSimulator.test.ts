@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import rawSeedData from "@/data/mock/jabodetabek-routes.json";
 import type { RouteData } from "@/types/transit";
-import { buildCorridorPairs, evaluateVehicleAtTime, predictVehicleArrivalSec } from "../fleetSimulator";
+import { buildCorridorPairs, evaluateVehicleAtTime, findApproachingFromSimulator, predictVehicleArrivalSec } from "../fleetSimulator";
 import { haversineLatLng } from "../geoDistance";
 import { snapPointToPolyline } from "../polylineSnap";
 
@@ -74,5 +74,26 @@ describe("fleetSimulator acceptance criteria", () => {
     const arrivedSnap = evaluateVehicleAtTime(seed, pair, startClock + predicted!, wibMin + predicted! / 60);
     expect(arrivedSnap.routeId).toBe(pair.outbound.id);
     expect(Math.abs(arrivedSnap.distanceAlongM - targetAlong)).toBeLessThanOrEqual(12);
+  });
+
+  it("reports distanceAlongM === 0 on outbound at TERMINAL_A_DWELL turnaround and surfaces it in findApproachingFromSimulator", () => {
+    const singlePair = buildCorridorPairs([
+      { ...ROUTES[0]!, vehicles: [{ ...seed, phaseFrac: 0 }] },
+      ROUTES[1]!,
+    ])[0]!;
+    const s = singlePair.vehicles[0]!;
+    // Find a clock tick where the vehicle is in TERMINAL_A_DWELL with routeId === outbound.id (tp >= 0.5)
+    let foundClock: number | null = null;
+    for (let t = 0; t <= 6500; t += 1) {
+      const snap = evaluateVehicleAtTime(s, singlePair, t, 10 * 60);
+      if (snap.phase === "TERMINAL_A_DWELL" && snap.routeId === singlePair.outbound.id) {
+        expect(snap.distanceAlongM).toBe(0);
+        foundClock = t;
+        break;
+      }
+    }
+    expect(foundClock).not.toBeNull();
+    const candidates = findApproachingFromSimulator(singlePair, singlePair.outbound.id, 150, foundClock!, 10 * 60, 0);
+    expect(candidates.some((c) => c.vehicle.id === s.id)).toBe(true);
   });
 });

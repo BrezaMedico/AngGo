@@ -46,15 +46,24 @@ export async function getWalkingRoute(from: LatLng, to: LatLng): Promise<WalkSeg
     const data = (await res.json()) as OsrmResponse;
     const first = data.routes?.[0];
     const coords = first?.geometry?.coordinates;
-    if (data.code !== "Ok" || !first || !coords || coords.length < 2 || typeof first.distance !== "number") {
+    const straight = haversineLatLng(from, to);
+    if (
+      data.code !== "Ok" ||
+      !first ||
+      !coords ||
+      coords.length < 2 ||
+      typeof first.distance !== "number" ||
+      first.distance > Math.max(250, straight * 1.9)
+    ) {
       return buildFallbackWalk(from, to);
     }
 
+    const distanceM = Math.round(first.distance);
     const segment: WalkSegment = {
       from,
       to,
-      distanceM: Math.round(first.distance),
-      durationSeconds: Math.max(15, Math.round(typeof first.duration === "number" ? first.duration : first.distance / WALK_SPEED_MPS)),
+      distanceM,
+      durationSeconds: Math.max(15, Math.round(distanceM / WALK_SPEED_MPS)),
       geometry: coords.map((c) => [c[0], c[1]] as const),
       isFallback: false,
     };

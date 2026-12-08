@@ -10,8 +10,11 @@ export function findNearestApproachingVehicles(
 ): NearestVehicleInfo[] {
   const candidates: NearestVehicleInfo[] = [];
 
+  const expectedPhase = route.direction === "INBOUND" ? "INBOUND_DRIVE" : "OUTBOUND_DRIVE";
   for (const v of vehicles) {
     if (v.routeId !== route.id) continue;
+    if ((v.operationalAlpha ?? 1) <= 0.05) continue;
+    if (v.phase && v.phase !== expectedPhase && v.distanceAlongM > BOARDING_PASS_TOLERANCE_M) continue;
     if (v.distanceAlongM > boardingDistanceAlongM + BOARDING_PASS_TOLERANCE_M) {
       continue;
     }
@@ -31,7 +34,7 @@ export function findNearestApproachingVehicles(
     });
   }
 
-  candidates.sort((a, b) => a.distanceAlongPolylineM - b.distanceAlongPolylineM);
+  candidates.sort((a, b) => a.etaSeconds - b.etaSeconds || a.distanceAlongPolylineM - b.distanceAlongPolylineM);
   return candidates;
 }
 

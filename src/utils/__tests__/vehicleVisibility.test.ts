@@ -25,11 +25,11 @@ describe("camera zoom visibility & pickup arc threshold", () => {
     expect(computeTargetVehicleOpacity(vTracked, { zoom: 11.4, is3D: false, cameraCenter: center, bounds, trackedVehicleId: "v2", nowMs: 1000 })).toBe(1);
   });
 
-  it("deterministically samples <= N_PER_TRAYEK (2) vehicles at zoom 12..14 and scales cleanly", () => {
+  it("deterministically samples <= N_PER_TRAYEK (4) vehicles at zoom 12..13.5 and scales cleanly", () => {
     const fleet = [0, 1, 2, 3, 4, 5].map((s) => makeSnap(`v-${s}`, s));
     const shownLow = fleet.filter((v) => computeTargetVehicleOpacity(v, { zoom: 12.6, is3D: false, cameraCenter: center, bounds, trackedVehicleId: null, nowMs: 1000 }) > 0);
     const shownFull = fleet.filter((v) => computeTargetVehicleOpacity(v, { zoom: 14.5, is3D: false, cameraCenter: center, bounds, trackedVehicleId: null, nowMs: 1000 }) > 0);
-    expect(shownLow.map((v) => v.id)).toEqual(["v-0", "v-1"]);
+    expect(shownLow.map((v) => v.id)).toEqual(["v-0", "v-1", "v-2", "v-3"]);
     expect(shownFull).toHaveLength(6);
   });
 

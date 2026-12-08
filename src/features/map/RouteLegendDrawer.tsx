@@ -137,9 +137,9 @@ export function RouteLegendDrawer({
               >
                 <div className="flex flex-wrap items-center justify-between gap-1.5">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="inline-flex items-center gap-1.5 rounded-pill bg-ink px-2.5 py-0.5 text-xs font-bold text-surface">
-                      <span className="h-2.5 w-2.5 shrink-0 rounded-full border border-surface/60" style={r.color ? { backgroundColor: r.color } : undefined} aria-hidden="true" />
-                      {r.code}
+                    <span className="inline-flex items-stretch overflow-hidden rounded-sm border border-ink/25 bg-surface text-xs font-bold tracking-tight text-ink tabular-nums">
+                      <span className="w-1.5 shrink-0 bg-ink" style={r.color ? { backgroundColor: r.color } : undefined} aria-hidden="true" />
+                      <span className="px-2 py-0.5">{r.code}</span>
                     </span>
                     <Badge tone={r.fleetCategory === "SWASTA" ? "accent" : "primary"}>{fleetLabel}</Badge>
                     {r.isCrossBorder && <Badge tone="ink">Lintas Batas</Badge>}

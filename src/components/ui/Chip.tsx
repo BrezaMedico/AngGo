@@ -28,7 +28,7 @@ export function Chip({
       aria-pressed={active}
       aria-busy={loading || undefined}
       className={[
-        "inline-flex min-h-touch shrink-0 cursor-pointer items-center gap-1.5 rounded-pill px-3.5 py-2 text-xs font-bold transition-colors duration-200",
+        "inline-flex min-h-touch shrink-0 cursor-pointer items-center gap-1.5 rounded-sm px-3.5 py-2 text-xs font-bold transition-colors duration-200",
         "disabled:cursor-not-allowed disabled:opacity-50",
         active
           ? "bg-primary text-surface hover:bg-ink"

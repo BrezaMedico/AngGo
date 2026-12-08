@@ -50,12 +50,11 @@ export function AngkotCard({ itinerary, selected, onSelect }: AngkotCardProps) {
           {itinerary.totalFareLabel ?? "Tarif belum tersedia"}
         </span>
         {nearest ? (
-          <span className="inline-flex items-center gap-1.5 font-bold text-primary tabular-nums">
-            <span aria-hidden="true" className="h-2 w-2 rounded-pill bg-primary" />
-            Angkot {formatDistanceMeters(nearest.distanceAlongPolylineM)} ({formatEtaMinutes(nearest.etaMinutes)})
+          <span className="font-bold text-primary tabular-nums">
+            Angkot {formatDistanceMeters(nearest.distanceAlongPolylineM)} · {formatEtaMinutes(nearest.etaMinutes)}
           </span>
         ) : (
-          <span className="font-medium text-primary">Memantau armada</span>
+          <span className="font-medium text-primary">Memantau armada searah</span>
         )}
       </div>
 

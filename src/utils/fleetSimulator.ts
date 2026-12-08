@@ -87,13 +87,14 @@ export function evaluateVehicleAtTime(
     cyclePosM = distanceAlongM;
   } else if (t < tOut + dwell) {
     phase = "TERMINAL_B_DWELL"; phaseElapsedSec = t - tOut;
-    distanceAlongM = pair.outPrep.totalLengthM;
-    const endPt = sampleFast(pair.outPrep, distanceAlongM);
+    const outEnd = pair.outPrep.totalLengthM;
+    const endPt = sampleFast(pair.outPrep, outEnd);
     lat = endPt.lat; lng = endPt.lng;
     const tp = Math.max(0, (phaseElapsedSec - (dwell - turnSec)) / turnSec);
-    heading = interpolateBearing(smoothedHeading(pair.outPrep, distanceAlongM), smoothedHeading(pair.inPrep, 0), tp);
-    cyclePosM = pair.outPrep.totalLengthM;
+    heading = interpolateBearing(smoothedHeading(pair.outPrep, outEnd), smoothedHeading(pair.inPrep, 0), tp);
+    cyclePosM = outEnd;
     route = tp >= 0.5 ? pair.inbound : pair.outbound;
+    distanceAlongM = tp >= 0.5 ? 0 : outEnd;
   } else if (t < tOut + dwell + tIn) {
     phase = "INBOUND_DRIVE"; phaseElapsedSec = t - (tOut + dwell);
     distanceAlongM = phaseElapsedSec * speed;
@@ -105,15 +106,16 @@ export function evaluateVehicleAtTime(
     route = pair.inbound;
   } else {
     phase = "TERMINAL_A_DWELL"; phaseElapsedSec = t - (tOut + dwell + tIn);
-    distanceAlongM = pair.inPrep.totalLengthM;
-    const endPt = sampleFast(pair.inPrep, distanceAlongM);
-    const hInEnd = smoothedHeading(pair.inPrep, distanceAlongM);
+    const inEnd = pair.inPrep.totalLengthM;
+    const endPt = sampleFast(pair.inPrep, inEnd);
+    const hInEnd = smoothedHeading(pair.inPrep, inEnd);
     const tp = Math.max(0, (phaseElapsedSec - (dwell - turnSec)) / turnSec);
     heading = interpolateBearing(hInEnd, smoothedHeading(pair.outPrep, 0), tp);
     const shifted = offsetLeftMeters(endPt.lat, endPt.lng, hInEnd, 1.8 * (1 - tp));
     lat = shifted.lat; lng = shifted.lng;
-    cyclePosM = pair.outPrep.totalLengthM + pair.inPrep.totalLengthM;
+    cyclePosM = pair.outPrep.totalLengthM + inEnd;
     route = tp >= 0.5 ? pair.outbound : pair.inbound;
+    distanceAlongM = tp >= 0.5 ? 0 : inEnd;
   }
 
   return {
@@ -194,17 +196,57 @@ export function findApproachingFromSimulator(
   wibMinutes: number = getWibMinutesOfDay(),
   minEtaSec = 0
 ): NearestVehicleInfo[] {
+  const isTargetOutbound = targetRouteId === pair.outbound.id;
+  const expectedPhase = isTargetOutbound ? "OUTBOUND_DRIVE" : "INBOUND_DRIVE";
   const results: NearestVehicleInfo[] = [];
   for (const seed of pair.vehicles) {
     const snap = evaluateVehicleAtTime(seed, pair, simClockSec, wibMinutes);
     if ((snap.operationalAlpha ?? 1) <= 0.05) continue;
-    const etaSec = predictVehicleArrivalSec(seed, pair, targetRouteId, boardingDistanceAlongM, simClockSec, wibMinutes);
-    if (etaSec === null || etaSec < minEtaSec) continue;
+    if (snap.routeId !== targetRouteId) continue;
+    const isTurningAtStart = Boolean(snap.phase && snap.phase !== expectedPhase && snap.distanceAlongM <= 25);
+    if (snap.phase && snap.phase !== expectedPhase && !isTurningAtStart) continue;
+    if (snap.distanceAlongM > boardingDistanceAlongM + 25) continue;
+    const distanceAlongPolylineM = Math.max(0, Math.round(boardingDistanceAlongM - snap.distanceAlongM));
+    const { speed } = cycleTimings(seed, pair);
+    const etaSec = isTurningAtStart
+      ? (predictVehicleArrivalSec(seed, pair, targetRouteId, boardingDistanceAlongM, simClockSec, wibMinutes) ??
+        Math.round(distanceAlongPolylineM / speed))
+      : Math.round(distanceAlongPolylineM / speed);
+    if (etaSec < minEtaSec) continue;
     results.push({
-      vehicle: snap, distanceAlongPolylineM: Math.round(etaSec * seed.speedMps),
-      etaSeconds: etaSec, etaMinutes: Math.max(1, Math.ceil(etaSec / 60)),
+      vehicle: snap,
+      distanceAlongPolylineM,
+      etaSeconds: etaSec,
+      etaMinutes: Math.max(1, Math.ceil(etaSec / 60)),
     });
   }
-  results.sort((a, b) => a.etaSeconds - b.etaSeconds);
+  results.sort((a, b) => a.etaSeconds - b.etaSeconds || a.distanceAlongPolylineM - b.distanceAlongPolylineM);
+  if (results.length === 0) {
+    const incomingRouteId = isTargetOutbound ? pair.inbound.id : pair.outbound.id;
+    const incomingPrep = isTargetOutbound ? pair.inPrep : pair.outPrep;
+    const targetPrep = isTargetOutbound ? pair.outPrep : pair.inPrep;
+    const turnaroundPhase = isTargetOutbound ? "TERMINAL_A_DWELL" : "TERMINAL_B_DWELL";
+    for (const seed of pair.vehicles) {
+      const snap = evaluateVehicleAtTime(seed, pair, simClockSec, wibMinutes);
+      if ((snap.operationalAlpha ?? 1) <= 0.05) continue;
+      const etaSec = predictVehicleArrivalSec(seed, pair, targetRouteId, boardingDistanceAlongM, simClockSec, wibMinutes);
+      if (etaSec === null || etaSec < minEtaSec) continue;
+      let distM: number;
+      if (snap.phase === turnaroundPhase) {
+        distM = Math.round(boardingDistanceAlongM);
+      } else if (snap.routeId === incomingRouteId) {
+        distM = Math.round(Math.max(0, incomingPrep.totalLengthM - snap.distanceAlongM) + boardingDistanceAlongM);
+      } else {
+        distM = Math.round(Math.max(0, targetPrep.totalLengthM - snap.distanceAlongM) + incomingPrep.totalLengthM + boardingDistanceAlongM);
+      }
+      results.push({
+        vehicle: snap,
+        distanceAlongPolylineM: distM,
+        etaSeconds: etaSec,
+        etaMinutes: Math.max(1, Math.ceil(etaSec / 60)),
+      });
+    }
+    results.sort((a, b) => a.etaSeconds - b.etaSeconds || a.distanceAlongPolylineM - b.distanceAlongPolylineM);
+  }
   return results;
 }

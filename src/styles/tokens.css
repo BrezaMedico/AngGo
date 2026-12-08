@@ -7,6 +7,8 @@
   --color-status-ok: #146c43;
   --color-status-warn: #9a3412;
   --color-status-late: #b91c1c;
+  --color-route-passed: #93c5fd;
+  --color-route-remaining: #38bdf8;
 
   /* Single sans-serif font family with weights 500 and 700 */
   --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;

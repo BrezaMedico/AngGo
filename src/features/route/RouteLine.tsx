@@ -16,12 +16,13 @@ export function RouteLine({ itinerary }: RouteLineProps) {
       {itinerary.legs.map((leg, idx) => (
         <React.Fragment key={`${leg.routeId}-${idx}`}>
           {idx > 0 && <ArrowRight size={14} weight="bold" className="text-primary" aria-hidden="true" />}
-          <span
-            className="inline-flex items-center gap-1.5 rounded-pill bg-ink px-2.5 py-0.5 text-xs font-bold text-surface"
-            style={leg.routeColor ? { backgroundColor: leg.routeColor } : undefined}
-          >
-            <span className="h-1.5 w-1.5 rounded-pill bg-surface" aria-hidden="true" />
-            <span>{leg.routeCode}</span>
+          <span className="inline-flex items-stretch overflow-hidden rounded-sm border border-ink/25 bg-surface text-xs font-bold tracking-tight text-ink tabular-nums">
+            <span
+              className="w-1.5 shrink-0 bg-ink"
+              style={leg.routeColor ? { backgroundColor: leg.routeColor } : undefined}
+              aria-hidden="true"
+            />
+            <span className="px-2 py-0.5">{leg.routeCode}</span>
           </span>
         </React.Fragment>
       ))}

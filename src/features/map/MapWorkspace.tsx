@@ -19,13 +19,13 @@ import { isInsideJabodetabek } from "@/utils/bezierArc";
 import { formatDistanceMeters } from "@/utils/formatters";
 import type { OffscreenTrackerInfo } from "@/utils/mapOffscreen";
 import { findNearestBoardingSuggestion } from "@/utils/routeMatcher";
-import { LastUpdatedBadge } from "./LastUpdatedBadge";
 import { MapPanelSheet, type SheetSnap } from "./MapPanelSheet";
 import { MapSearchForm } from "./MapSearchForm";
 import { MapTopBar } from "./MapTopBar";
 import { MapWorkspaceOverlays } from "./MapWorkspaceOverlays";
 import { NearbyAngkotList } from "./NearbyAngkotList";
 import { OffscreenTrackerPill } from "./OffscreenTrackerPill";
+import { TripStatusBanner } from "./TripStatusBanner";
 
 const MapView = dynamic(() => import("./MapView").then((m) => m.MapView), {
   ssr: false,
@@ -43,13 +43,10 @@ export function MapWorkspace() {
   const [cameraFollowActive, setCameraFollowActive] = useState(true);
   const [offlineTiles, setOfflineTiles] = useState(false);
   const [legendOpen, setLegendOpen] = useState(false);
-  const [testDrawerOpen, setTestDrawerOpen] = useState(false);
   const [highlightedCode, setHighlightedCode] = useState<string | null>(null);
   const [regionFilter, setRegionFilter] = useState<string>("ALL");
   const [fleetFilter, setFleetFilter] = useState<FleetCategory | "ALL">("ALL");
   const [zoomLevel, setZoomLevel] = useState(12.6);
-  const [simSpeed, setSimSpeed] = useState(1);
-  const [wibOverride, setWibOverride] = useState<number | null>(null);
   const [recenterSignal, setRecenterSignal] = useState(0);
   const [fitTrackedSignal, setFitTrackedSignal] = useState(0);
   const [offscreenInfo, setOffscreenInfo] = useState<OffscreenTrackerInfo | null>(null);
@@ -60,10 +57,10 @@ export function MapWorkspace() {
     if (simClockRef.current === 0) simClockRef.current = Math.floor(Date.now() / 1000);
   }, []);
   const pinPicker = useMapPinPicker();
-  const live = useAngkotLive(simClockRef, wibOverride, regionFilter, fleetFilter);
+  const live = useAngkotLive(simClockRef, null, regionFilter, fleetFilter);
   const gps = useGeolocation(!showIntro || is3DNav);
   const handleChangeRegion = useCallback((slug: string) => { setRegionFilter(slug); setHighlightedCode(null); }, []);
-  const nav = useNextRoute(live.routes, live.vehicles, gps.userGpsPos, is3DNav);
+  const nav = useNextRoute(live.routes, live.vehicles, gps.userGpsPos, is3DNav, simClockRef);
 
   const pushToast = useCallback((n: PickupNotification) => {
     setToasts((p) => [
@@ -74,8 +71,8 @@ export function MapWorkspace() {
   const dismissToast = useCallback((id: string) => setToasts((p) => p.filter((t) => t.id !== id)), []);
 
   const pickup = usePickupSession({
-    routes: live.routes, corridorPairs: live.corridorPairs, simClockRef, simSpeedMultiplier: simSpeed,
-    wibMinutesOverride: wibOverride, passengerOrigin: nav.origin ?? gps.userGpsPos,
+    routes: live.routes, corridorPairs: live.corridorPairs, simClockRef, simSpeedMultiplier: 1,
+    wibMinutesOverride: null, passengerOrigin: nav.origin ?? gps.userGpsPos,
     destination: nav.destination, gpsSample: gps.liveSample, onNotify: pushToast,
   });
 
@@ -94,16 +91,18 @@ export function MapWorkspace() {
     handleSelectCorridor(nextKey);
   }, [live.routes, highlightedCode, handleSelectCorridor]);
 
-  const runRouteSearch = useCallback((orig: LatLng, dest: LatLng) => {
+  const runRouteSearch = useCallback(async (orig: LatLng, dest: LatLng) => {
     setHighlightedCode(null);
-    return nav.runMatch(orig, dest);
-  }, [nav]);
+    const best = await nav.runMatch(orig, dest);
+    if (best) {
+      pickup.startSession(best, orig);
+      setCameraFollowActive(true);
+      setSnap("half");
+    }
+    return best;
+  }, [nav, pickup]);
 
   const handleMapClick = useCallback((coord: LatLng) => {
-    if (testDrawerOpen && pickup.testModeEnabled) {
-      pickup.moveVirtualPassenger(coord);
-      return;
-    }
     if (!isInsideJabodetabek(coord.lat, coord.lng)) return;
     const orig = displayOrigin ?? { ...DEFAULT_CENTER };
     if (!nav.origin) { nav.setOrigin(orig); nav.setOriginText(orig.label ?? "Pusat Jakarta"); }
@@ -111,13 +110,13 @@ export function MapWorkspace() {
     nav.setDestText(`Titik Peta (${coord.lat.toFixed(4)}, ${coord.lng.toFixed(4)})`);
     void angkotService.reverseGeocode(coord.lat, coord.lng).then((lbl) => { if (lbl) nav.setDestText(lbl); });
     void runRouteSearch(orig, coord);
-  }, [testDrawerOpen, pickup, displayOrigin, nav, runRouteSearch]);
+  }, [displayOrigin, nav, runRouteSearch]);
 
   return (
     <main className="relative h-dvh w-screen overflow-hidden bg-surface">
       <MapView
-        routes={live.routes} corridorPairs={live.corridorPairs} simClockRef={simClockRef} simSpeedMultiplier={simSpeed}
-        wibMinutesOverride={wibOverride} origin={displayOrigin} userAccuracyM={gps.accuracyM} destination={nav.destination}
+        routes={live.routes} corridorPairs={live.corridorPairs} simClockRef={simClockRef} simSpeedMultiplier={1}
+        wibMinutesOverride={null} origin={displayOrigin} userAccuracyM={gps.accuracyM} destination={nav.destination}
         selectedItinerary={nav.liveSelectedItinerary} pickupSession={pickup.session}
         nearestPickupPoint={nearestCorridor ? { lat: nearestCorridor.lat, lng: nearestCorridor.lng } : null}
         nearestPickupDistanceM={nearestCorridor?.distanceM ?? 0} highlightedRouteCode={highlightedCode}
@@ -130,13 +129,13 @@ export function MapWorkspace() {
       />
 
       <MapTopBar
-        lastUpdatedAt={live.lastUpdatedAt} connectionLost={live.connectionLost} offlineTiles={offlineTiles}
-        is3DNav={is3DNav} cameraFollowActive={cameraFollowActive} testModeEnabled={pickup.testModeEnabled}
+        connectionLost={live.connectionLost} offlineTiles={offlineTiles}
+        is3DNav={is3DNav} hasActiveSession={Boolean(pickup.session && pickup.session.status !== "SELESAI")} cameraFollowActive={cameraFollowActive}
         activeRegionLabel={regionFilter === "ALL" ? null : (getRegionMeta(regionFilter)?.shortLabel ?? null)}
         corridorCount={live.corridorPairs.length}
         onFollow3D={() => setCameraFollowActive(true)}
         onToggle3D={() => setIs3DNav((prev) => { const next = !prev; setCameraFollowActive(next); return next; })}
-        onOpenLegend={() => setLegendOpen(true)} onToggleTestDrawer={() => setTestDrawerOpen((o) => !o)}
+        onOpenLegend={() => setLegendOpen(true)}
       />
 
       {highlightedCode && !pickup.session && !legendOpen && (
@@ -144,14 +143,16 @@ export function MapWorkspace() {
           type="button"
           onClick={() => setHighlightedCode(null)}
           aria-label="Sembunyikan jalur angkot yang dipilih"
-          className="fixed top-16 right-4 z-30 inline-flex min-h-touch cursor-pointer items-center gap-1.5 rounded-pill border border-ink bg-ink px-3 text-xs font-bold text-surface shadow-md lg:right-5"
+          className="fixed top-16 right-4 z-30 inline-flex min-h-touch cursor-pointer items-center gap-1.5 rounded-md border border-ink bg-ink px-3 text-xs font-bold text-surface shadow-md lg:right-5"
         >
           <span>Jalur {highlightedCode.includes("::") ? highlightedCode.split("::")[1] : highlightedCode}</span>
           <X size={14} weight="bold" aria-hidden="true" />
         </button>
       )}
 
-      {offscreenInfo && pickup.session && (
+      {pickup.session && <TripStatusBanner session={pickup.session} />}
+
+      {offscreenInfo && pickup.session && pickup.session.status !== "SELESAI" && (
         <OffscreenTrackerPill info={offscreenInfo} onFocusBoth={() => setFitTrackedSignal((n) => n + 1)} />
       )}
 
@@ -164,7 +165,7 @@ export function MapWorkspace() {
           if (!displayOrigin) gps.requestCurrentLocation((loc) => { nav.setOrigin(loc); nav.setOriginText(loc.label ?? "Lokasi Saya"); });
         }}
         aria-label="Kembali ke lokasi saya"
-        className="fixed right-4 bottom-24 z-30 inline-flex min-h-touch min-w-11 cursor-pointer items-center gap-1.5 rounded-pill border border-primary bg-surface px-3.5 py-2 text-xs font-bold text-ink shadow-md hover:bg-accent/40 lg:right-5 lg:bottom-6"
+        className="fixed right-4 bottom-24 z-30 inline-flex min-h-touch min-w-11 cursor-pointer items-center gap-1.5 rounded-md border border-primary bg-surface px-3.5 py-2 text-xs font-bold text-ink shadow-md hover:bg-accent/40 lg:right-5 lg:bottom-6"
       >
         <Crosshair size={18} weight="bold" className="text-primary" aria-hidden="true" />
         <span className="hidden sm:inline">Lokasi Saya</span>
@@ -183,7 +184,6 @@ export function MapWorkspace() {
             />
           ) : (
             <div className="space-y-3.5">
-              <div className="sm:hidden"><LastUpdatedBadge lastUpdatedAt={live.lastUpdatedAt} connectionLost={live.connectionLost} /></div>
               {nearestCorridor && nearestCorridor.distanceM > PLANNER_CONFIG.AMBANG_JEMPUT_M && (
                 <div className="flex items-start gap-2 rounded-lg border border-accent bg-accent/25 px-3 py-2 text-xs text-ink">
                   <Footprints size={16} weight="bold" className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
@@ -201,9 +201,30 @@ export function MapWorkspace() {
                 onSelectOrigin={(loc) => { const o = { lat: loc.lat, lng: loc.lng, label: loc.label }; nav.setOrigin(o); gps.clearGpsFeedback(); setRecenterSignal((n) => n + 1); if (nav.destination) void runRouteSearch(o, nav.destination); }}
                 onSelectDest={(loc) => { const d = { lat: loc.lat, lng: loc.lng, label: loc.label }; nav.setDestination(d); if (nav.origin) void runRouteSearch(nav.origin, d); }}
                 onUseGps={() => gps.requestCurrentLocation((loc) => { nav.setOrigin(loc); nav.setOriginText(loc.label ?? "Lokasi Saya"); setRecenterSignal((n) => n + 1); if (nav.destination) void runRouteSearch(loc, nav.destination); })}
-                onOpenPinPicker={() => pinPicker.setOpen(true)} onSwap={() => { setHighlightedCode(null); setIs3DNav(false); nav.swapEndpoints(); }}
+                onOpenPinPicker={() => pinPicker.setOpen(true)}
+                onSwap={() => {
+                  setHighlightedCode(null);
+                  setIs3DNav(false);
+                  void nav.swapEndpoints().then((best) => {
+                    if (best && nav.destination) {
+                      pickup.startSession(best, nav.destination);
+                      setCameraFollowActive(true);
+                    }
+                  });
+                }}
                 onSubmit={() => { if (nav.origin && nav.destination) { setIs3DNav(false); void runRouteSearch(nav.origin, nav.destination); } }}
-                onSelectPreset={(p) => { gps.clearGpsFeedback(); setHighlightedCode(null); setIs3DNav(false); nav.selectPreset(p); }}
+                onSelectPreset={(p) => {
+                  gps.clearGpsFeedback();
+                  setHighlightedCode(null);
+                  setIs3DNav(false);
+                  void nav.selectPreset(p).then((best) => {
+                    if (best) {
+                      pickup.startSession(best, p.origin);
+                      setCameraFollowActive(true);
+                      setSnap("half");
+                    }
+                  });
+                }}
                 onInputFocus={() => { if (snap === "peek") setSnap("half"); }}
               />
               <NearbyAngkotList
@@ -239,15 +260,10 @@ export function MapWorkspace() {
           nav.setOrigin(picked); nav.setOriginText(picked.label); pinPicker.setOpen(false);
           if (nav.destination) void runRouteSearch(picked, nav.destination);
         }}
-        legendOpen={legendOpen} routes={live.routes} highlightedCode={highlightedCode} wibOverride={wibOverride}
+        legendOpen={legendOpen} routes={live.routes} highlightedCode={highlightedCode}
         manifest={live.manifest} pendingGeometry={live.pendingGeometry} regionFilter={regionFilter} fleetFilter={fleetFilter}
         onChangeRegion={handleChangeRegion} onChangeFleet={setFleetFilter}
         onSelectCorridor={handleSelectCorridor} onCloseLegend={() => setLegendOpen(false)}
-        testDrawerOpen={testDrawerOpen} testModeEnabled={pickup.testModeEnabled} virtualBehavior={pickup.virtualBehavior}
-        simSpeed={simSpeed} session={pickup.session}
-        onToggleTestMode={() => pickup.setTestModeEnabled((v) => !v)} onChangeBehavior={pickup.setVirtualBehavior}
-        onChangeSpeed={setSimSpeed} onChangeWib={setWibOverride} onMoveVirtual={pickup.moveVirtualPassenger}
-        onCloseTestDrawer={() => setTestDrawerOpen(false)}
       />
     </main>
   );

@@ -2,6 +2,7 @@
 
 import { AttributionControl, type GeoJSONSource, Map as MapLibreMap, setWorkerUrl } from "maplibre-gl";
 import { useEffect, useRef, useState } from "react";
+import { MAP_COLORS } from "@/constants/palette";
 import { DEFAULT_CENTER, SIMULATION_CONFIG } from "@/constants/transitConfig";
 import type { LatLng, MatchedItinerary, PickupSessionState, RouteData } from "@/types/transit";
 import { type Angkot3DLayerHandle, createAngkot3DLayer } from "@/utils/angkot3DLayer";
@@ -9,6 +10,8 @@ import { createAngkotSpriteAtlas } from "@/utils/angkotIcon";
 import { type CorridorPair, evaluateVisibleFleetAtTime } from "@/utils/fleetSimulator";
 import { stepMapChaseCamera } from "@/utils/mapChaseCamera";
 import { buildTrackedHaloGeoJson, buildVehiclesGeoJson } from "@/utils/mapFeatureGeoJson";
+import { buildApproachTrackGeoJson, buildLivePickupApproachCoords, buildSplitRideGeoJson, emptyCollection } from "@/utils/mapGeoJson";
+import { samplePointAlongPolyline } from "@/utils/polylineSample";
 import { registerMapSourcesAndLayers } from "@/utils/mapLayerSetup";
 import { computeOffscreenTracker, type OffscreenTrackerInfo } from "@/utils/mapOffscreen";
 import { loadAngGoMapStyle } from "@/utils/mapStyle";
@@ -165,6 +168,10 @@ export function useMapController(props: UseMapControllerProps) {
 
         let prevRafMs = performance.now();
         let lastOffscreenCheckMs = 0;
+        let lastSessionSig = "";
+        let manualClockAnchorSec = 0;
+        let manualBaseDistM = 0;
+        let manualLastKey = "";
 
         const tick = (nowMs: number) => {
           if (cancelled) return;
@@ -180,21 +187,88 @@ export function useMapController(props: UseMapControllerProps) {
           const trackedId = cur.pickupSession?.trackedVehicleId ?? cur.focusVehicleId;
           const fleet = evaluateVisibleFleetAtTime(cur.corridorPairs, cur.simClockRef.current, wibMin, boundsBox, trackedId);
 
-          const visibleItems = fadeTrackerRef.current.step(fleet, {
+          const sess = cur.pickupSession;
+          const isArrived = sess?.status === "SELESAI";
+          const isRiding = sess?.status === "SUDAH_NAIK" || sess?.status === "DI_PERJALANAN";
+          const activeLeg = sess?.itinerary.legs[sess.activeLegIndex];
+          if (sess && isRiding && activeLeg && sess.trackedVehicleId?.startsWith("manual-ride-") && sess.trackedVehicle) {
+            const key = `${sess.trackedVehicleId}:${sess.trackedVehicle.distanceAlongM}`;
+            if (manualLastKey !== key) {
+              manualLastKey = key;
+              manualClockAnchorSec = cur.simClockRef.current;
+              manualBaseDistM = sess.trackedVehicle.distanceAlongM;
+            }
+            const elapsedSec = Math.max(0, cur.simClockRef.current - manualClockAnchorSec);
+            const liveDist = Math.min(activeLeg.alightingDistanceAlongM, manualBaseDistM + elapsedSec * sess.trackedVehicle.speedMps);
+            const legRoute = cur.routes.find((r) => r.id === activeLeg.routeId);
+            if (legRoute) {
+              const pt = samplePointAlongPolyline(legRoute.polyline, liveDist);
+              fleet.push({
+                ...sess.trackedVehicle,
+                lat: pt.lat,
+                lng: pt.lng,
+                heading: pt.bearing,
+                distanceAlongM: Math.round(liveDist),
+              });
+            }
+          } else {
+            manualLastKey = "";
+          }
+
+          const visibleCandidates =
+            sess && !isArrived
+              ? (trackedId ? fleet.filter((v) => v.id === trackedId) : [])
+              : isArrived
+                ? (sess.trackedVehicle ? [sess.trackedVehicle] : [])
+                : fleet;
+          const visibleItems = fadeTrackerRef.current.step(visibleCandidates, {
             zoom: map.getZoom(),
             is3D: cur.is3DNav,
             cameraCenter: { lat: map.getCenter().lat, lng: map.getCenter().lng },
             bounds: boundsBox,
-            trackedVehicleId: trackedId,
+            trackedVehicleId: isArrived ? null : trackedId,
             nowMs,
           });
           lastVisibleRef.current = visibleItems;
 
           (map.getSource("anggo-vehicles") as GeoJSONSource | undefined)?.setData(buildVehiclesGeoJson(visibleItems));
-          (map.getSource("anggo-tracked-halo") as GeoJSONSource | undefined)?.setData(buildTrackedHaloGeoJson(visibleItems));
-          if (trackedId && map.getLayer("anggo-tracked-pulse")) {
+          (map.getSource("anggo-tracked-halo") as GeoJSONSource | undefined)?.setData(buildTrackedHaloGeoJson(isArrived ? [] : visibleItems));
+          if (trackedId && !isArrived && map.getLayer("anggo-tracked-pulse")) {
             const pulse = 18 + Math.sin(nowMs * 0.006) * 5;
             map.setPaintProperty("anggo-tracked-pulse", "circle-radius", pulse);
+          }
+
+          const liveTracked = trackedId ? fleet.find((v) => v.id === trackedId) ?? sess?.trackedVehicle ?? null : null;
+          if (sess && !isArrived) {
+            const leg = activeLeg;
+            if (isRiding && leg) {
+              const onSame = liveTracked && liveTracked.routeId === leg.routeId;
+              const splitDistM = onSame
+                ? Math.max(leg.boardingDistanceAlongM, Math.min(leg.alightingDistanceAlongM, liveTracked.distanceAlongM))
+                : Math.max(leg.boardingDistanceAlongM, leg.alightingDistanceAlongM - sess.distanceToAlightM);
+              const sig = `R:${sess.activeLegIndex}:${Math.round(splitDistM)}`;
+              if (sig !== lastSessionSig) {
+                lastSessionSig = sig;
+                const legRoute = cur.routes.find((r) => r.id === leg.routeId);
+                const split = buildSplitRideGeoJson(sess.itinerary, sess.activeLegIndex, legRoute?.polyline ?? [], splitDistM);
+                (map.getSource("anggo-leg-passed") as GeoJSONSource | undefined)?.setData(split.passed);
+                (map.getSource("anggo-selected-legs") as GeoJSONSource | undefined)?.setData(split.remaining);
+                (map.getSource("anggo-track-approach") as GeoJSONSource | undefined)?.setData(emptyCollection());
+              }
+            } else if (leg) {
+              const sig = `P:${sess.activeLegIndex}:${liveTracked?.routeId ?? "x"}:${Math.round(liveTracked?.distanceAlongM ?? -1)}:${sess.approachGeometry.length}`;
+              if (sig !== lastSessionSig) {
+                lastSessionSig = sig;
+                const approachCoords = buildLivePickupApproachCoords(cur.routes, leg, liveTracked, sess.approachGeometry);
+                (map.getSource("anggo-track-approach") as GeoJSONSource | undefined)?.setData(
+                  buildApproachTrackGeoJson(approachCoords, MAP_COLORS.routePickup)
+                );
+                (map.getSource("anggo-leg-passed") as GeoJSONSource | undefined)?.setData(emptyCollection());
+                (map.getSource("anggo-selected-legs") as GeoJSONSource | undefined)?.setData(emptyCollection());
+              }
+            }
+          } else {
+            lastSessionSig = "";
           }
 
           custom3DRef.current?.updateVehicles(visibleItems, cur.is3DNav);
@@ -202,14 +276,18 @@ export function useMapController(props: UseMapControllerProps) {
 
           if (nowMs - lastOffscreenCheckMs > 250) {
             lastOffscreenCheckMs = nowMs;
-            const trackedVeh = cur.pickupSession?.trackedVehicleId
+            const trackedVeh = cur.pickupSession?.trackedVehicleId && !isArrived
               ? fleet.find((v) => v.id === cur.pickupSession?.trackedVehicleId) ?? null
               : null;
-            cur.onOffscreenChange?.(computeOffscreenTracker(map, trackedVeh));
+            cur.onOffscreenChange?.(isArrived ? null : computeOffscreenTracker(map, trackedVeh));
           }
 
-          if (cur.is3DNav && cur.cameraFollowActive && nowMs >= entering3DUntilRef.current) {
-            stepMapChaseCamera(map, fleet, trackedId);
+          if (cur.cameraFollowActive && (cur.is3DNav || (cur.pickupSession !== null && !isArrived)) && nowMs >= entering3DUntilRef.current) {
+            stepMapChaseCamera(map, fleet, trackedId, {
+              is3D: cur.is3DNav,
+              isRiding,
+              fallbackTarget: cur.origin,
+            });
           }
           rafId = requestAnimationFrame(tick);
         };

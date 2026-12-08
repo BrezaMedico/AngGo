@@ -77,7 +77,7 @@ export function offsetLeftMeters(lat: number, lng: number, bearingDeg: number, m
 }
 
 export function cycleTimings(seed: VehicleSeedData, pair: CorridorPair) {
-  const speed = Math.max(4.17, Math.min(8.33, seed.speedMps));
+  const speed = Math.max(3.3, Math.min(10.5, seed.speedMps));
   const dwell = Math.max(SIMULATION_CONFIG.MIN_DWELL_SEC, Math.min(SIMULATION_CONFIG.MAX_DWELL_SEC, seed.dwellSec ?? 32));
   const tOut = pair.outPrep.totalLengthM / speed;
   const tIn = pair.inPrep.totalLengthM / speed;
@@ -103,7 +103,7 @@ export function computeOperationalAlpha(
   const spread = totalSlots > 1 ? (slotIdx / (totalSlots - 1)) * 14 : 0;
   const staggerOpenMin = openMin - 15 + spread;
   const staggerCloseMin = closeMin - 15 + (14 - spread);
-  const offPeakAllowed = slotIdx < Math.ceil(totalSlots * 0.67);
+  const offPeakAllowed = slotIdx < Math.ceil(totalSlots * 0.75);
 
   if (phase === "OUTBOUND_DRIVE" || phase === "INBOUND_DRIVE") {
     const legStartedMin = wibMinutes - elapsedInPhaseSec / 60;

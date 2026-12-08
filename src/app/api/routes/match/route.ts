@@ -21,6 +21,7 @@ const matchRequestSchema = z.object({
   transferRadiusM: z.number().finite().min(50).max(1000).optional(),
   walkThresholdM: z.number().finite().min(50).max(600).optional(),
   searahOnly: z.boolean().optional(),
+  simClockSec: z.number().finite().positive().optional(),
 });
 
 export async function POST(request: Request) {
@@ -46,7 +47,10 @@ export async function POST(request: Request) {
     walkThresholdM: parsed.data.walkThresholdM ?? baseConfig.walkThresholdM,
   };
 
-  const [routes, vehicles] = await Promise.all([getAllRoutes(), getLiveVehicles()]);
+  const atMs = parsed.data.simClockSec ? parsed.data.simClockSec * 1000 : Date.now();
+  const simClockSec = Math.round(atMs / 1000);
+
+  const [routes, vehicles] = await Promise.all([getAllRoutes(), getLiveVehicles(undefined, atMs)]);
   const itineraries = matchItineraries({
     origin: parsed.data.origin,
     destination: parsed.data.destination,
@@ -55,12 +59,13 @@ export async function POST(request: Request) {
     config,
     includeTransfersWhenDirectExists: true,
     searahOnly: parsed.data.searahOnly,
+    simClockSec,
   });
 
   const enriched = await Promise.all(
     itineraries.map(async (item, index) => {
       const firstLeg = item.legs[0];
-      if (!item.needsWalkingToBoard || !firstLeg || index > 2) return item;
+      if (!item.needsWalkingToBoard || !firstLeg || index > 0) return item;
       const walk = await getWalkingRoute(parsed.data.origin, firstLeg.boardingPoint);
       const updated = { ...item, walkToBoard: walk, walkToBoardDistanceM: walk.distanceM, walkToBoardDurationSeconds: walk.durationSeconds };
       updated.steps = buildTripSteps(updated);

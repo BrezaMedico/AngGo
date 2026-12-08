@@ -1,7 +1,8 @@
 import { getAngGoConfig } from "@/constants/routes";
 import type { RouteData, VehicleSnapshot } from "@/types/transit";
+import { buildCorridorPairs, evaluateFleetAtTime } from "@/utils/fleetSimulator";
+import { getWibMinutesOfDay } from "@/utils/operatingHours";
 import { snapPointToPolyline } from "@/utils/polylineSnap";
-import { computeSimulatedVehiclePosition } from "@/utils/vehicleSimulator";
 import { getPrismaClient } from "./prismaClient";
 import { getAllRoutes } from "./transitRepoService";
 
@@ -43,12 +44,13 @@ export async function getLiveVehicles(routeIds?: readonly string[], nowMs: numbe
     }
   }
 
+  const pairs = buildCorridorPairs(routes);
+  const simFleet = evaluateFleetAtTime(pairs, nowMs / 1000, getWibMinutesOfDay(nowMs));
   const snapshots: VehicleSnapshot[] = [];
-  for (const route of routes) {
-    if (filterSet && !filterSet.has(route.id)) continue;
-    for (const vehicle of route.vehicles) {
-      snapshots.push(latestGps.get(vehicle.id) ?? computeSimulatedVehiclePosition(vehicle, route, nowMs));
-    }
+  for (const simSnap of simFleet) {
+    const effective = latestGps.get(simSnap.id) ?? simSnap;
+    if (filterSet && !filterSet.has(effective.routeId)) continue;
+    snapshots.push(effective);
   }
   return snapshots;
 }

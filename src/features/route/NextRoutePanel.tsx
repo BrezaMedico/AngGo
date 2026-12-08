@@ -31,7 +31,7 @@ export function NextRoutePanel({
     <div className="space-y-3 border-t border-accent pt-3.5">
       <div className="flex items-center justify-between gap-2">
         <RouteLine itinerary={itinerary} />
-        <Badge tone="primary" live={is3DNav}>
+        <Badge tone={is3DNav ? "ink" : "primary"}>
           {formatEtaMinutes(itinerary.totalEstimatedMinutes)}
         </Badge>
       </div>

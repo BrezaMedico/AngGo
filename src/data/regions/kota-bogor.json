@@ -204,35 +204,79 @@
         {
           "id": "KOTA-BOGOR-09-F1",
           "code": "KOTABOGO-1",
-          "plateNumber": "B 3050 ANG",
+          "plateNumber": "F 8151 ANG",
           "corridorCode": "KOTA-BOGOR-09",
           "fleetSlotIndex": 0,
           "initialOffsetM": 358,
           "phaseFrac": 0.04,
-          "speedMps": 4.92,
-          "dwellSec": 42
+          "speedMps": 7.8,
+          "dwellSec": 36
         },
         {
           "id": "KOTA-BOGOR-09-F2",
           "code": "KOTABOGO-2",
-          "plateNumber": "B 3051 ANG",
+          "plateNumber": "F 8370 ANG",
           "corridorCode": "KOTA-BOGOR-09",
           "fleetSlotIndex": 1,
-          "initialOffsetM": 643,
-          "phaseFrac": 0.3733,
-          "speedMps": 5.34,
-          "dwellSec": 51
+          "initialOffsetM": 287,
+          "phaseFrac": 0.1829,
+          "speedMps": 4.3,
+          "dwellSec": 20
         },
         {
           "id": "KOTA-BOGOR-09-F3",
           "code": "KOTABOGO-3",
-          "plateNumber": "B 3052 ANG",
+          "plateNumber": "F 8589 ANG",
           "corridorCode": "KOTA-BOGOR-09",
           "fleetSlotIndex": 2,
-          "initialOffsetM": 928,
-          "phaseFrac": 0.7067,
-          "speedMps": 5.76,
-          "dwellSec": 24
+          "initialOffsetM": 217,
+          "phaseFrac": 0.3257,
+          "speedMps": 5,
+          "dwellSec": 44
+        },
+        {
+          "id": "KOTA-BOGOR-09-F4",
+          "code": "KOTABOGO-4",
+          "plateNumber": "F 8808 ANG",
+          "corridorCode": "KOTA-BOGOR-09",
+          "fleetSlotIndex": 3,
+          "initialOffsetM": 147,
+          "phaseFrac": 0.4686,
+          "speedMps": 9.1,
+          "dwellSec": 28
+        },
+        {
+          "id": "KOTA-BOGOR-09-F5",
+          "code": "KOTABOGO-5",
+          "plateNumber": "F 9027 ANG",
+          "corridorCode": "KOTA-BOGOR-09",
+          "fleetSlotIndex": 4,
+          "initialOffsetM": 77,
+          "phaseFrac": 0.6114,
+          "speedMps": 7.1,
+          "dwellSec": 52
+        },
+        {
+          "id": "KOTA-BOGOR-09-F6",
+          "code": "KOTABOGO-6",
+          "plateNumber": "F 9246 ANG",
+          "corridorCode": "KOTA-BOGOR-09",
+          "fleetSlotIndex": 5,
+          "initialOffsetM": 7,
+          "phaseFrac": 0.7543,
+          "speedMps": 6.4,
+          "dwellSec": 36
+        },
+        {
+          "id": "KOTA-BOGOR-09-F7",
+          "code": "KOTABOGO-7",
+          "plateNumber": "F 9465 ANG",
+          "corridorCode": "KOTA-BOGOR-09",
+          "fleetSlotIndex": 6,
+          "initialOffsetM": 1284,
+          "phaseFrac": 0.8971,
+          "speedMps": 9.9,
+          "dwellSec": 20
         }
       ]
     },
@@ -996,7 +1040,7 @@
       "fleetCategory": "SWASTA",
       "operator": "Angkutan Kota Bogor",
       "fleetColorName": "Hijau (Angkot Kota Bogor)",
-      "color": "#04ff00",
+      "color": "#15803D",
       "direction": "OUTBOUND",
       "pairRouteId": "KOTA-BOGOR-12-INBOUND",
       "isLoop": false,
@@ -1762,35 +1806,79 @@
         {
           "id": "KOTA-BOGOR-12-F1",
           "code": "KOTABOGO-1",
-          "plateNumber": "B 3160 ANG",
+          "plateNumber": "F 8662 ANG",
           "corridorCode": "KOTA-BOGOR-12",
           "fleetSlotIndex": 0,
           "initialOffsetM": 566,
           "phaseFrac": 0.04,
-          "speedMps": 7.02,
-          "dwellSec": 24
+          "speedMps": 6.4,
+          "dwellSec": 52
         },
         {
           "id": "KOTA-BOGOR-12-F2",
           "code": "KOTABOGO-2",
-          "plateNumber": "B 3161 ANG",
+          "plateNumber": "F 8881 ANG",
           "corridorCode": "KOTA-BOGOR-12",
           "fleetSlotIndex": 1,
-          "initialOffsetM": 5279,
-          "phaseFrac": 0.3733,
-          "speedMps": 4.5,
-          "dwellSec": 33
+          "initialOffsetM": 2586,
+          "phaseFrac": 0.1829,
+          "speedMps": 9.9,
+          "dwellSec": 36
         },
         {
           "id": "KOTA-BOGOR-12-F3",
           "code": "KOTABOGO-3",
-          "plateNumber": "B 3162 ANG",
+          "plateNumber": "F 9100 ANG",
           "corridorCode": "KOTA-BOGOR-12",
           "fleetSlotIndex": 2,
-          "initialOffsetM": 1663,
-          "phaseFrac": 0.7067,
-          "speedMps": 4.92,
-          "dwellSec": 42
+          "initialOffsetM": 4606,
+          "phaseFrac": 0.3257,
+          "speedMps": 3.6,
+          "dwellSec": 20
+        },
+        {
+          "id": "KOTA-BOGOR-12-F4",
+          "code": "KOTABOGO-4",
+          "plateNumber": "F 9319 ANG",
+          "corridorCode": "KOTA-BOGOR-12",
+          "fleetSlotIndex": 3,
+          "initialOffsetM": 6626,
+          "phaseFrac": 0.4686,
+          "speedMps": 7.8,
+          "dwellSec": 44
+        },
+        {
+          "id": "KOTA-BOGOR-12-F5",
+          "code": "KOTABOGO-5",
+          "plateNumber": "F 9538 ANG",
+          "corridorCode": "KOTA-BOGOR-12",
+          "fleetSlotIndex": 4,
+          "initialOffsetM": 317,
+          "phaseFrac": 0.6114,
+          "speedMps": 4.3,
+          "dwellSec": 28
+        },
+        {
+          "id": "KOTA-BOGOR-12-F6",
+          "code": "KOTABOGO-6",
+          "plateNumber": "F 9757 ANG",
+          "corridorCode": "KOTA-BOGOR-12",
+          "fleetSlotIndex": 5,
+          "initialOffsetM": 2337,
+          "phaseFrac": 0.7543,
+          "speedMps": 5,
+          "dwellSec": 52
+        },
+        {
+          "id": "KOTA-BOGOR-12-F7",
+          "code": "KOTABOGO-7",
+          "plateNumber": "F 1076 ANG",
+          "corridorCode": "KOTA-BOGOR-12",
+          "fleetSlotIndex": 6,
+          "initialOffsetM": 4357,
+          "phaseFrac": 0.8971,
+          "speedMps": 9.1,
+          "dwellSec": 36
         }
       ]
     },
@@ -1806,7 +1894,7 @@
       "fleetCategory": "SWASTA",
       "operator": "Angkutan Kota Bogor",
       "fleetColorName": "Hijau (Angkot Kota Bogor)",
-      "color": "#04ff00",
+      "color": "#15803D",
       "direction": "INBOUND",
       "pairRouteId": "KOTA-BOGOR-12-OUTBOUND",
       "isLoop": false,
@@ -2334,7 +2422,7 @@
       "fleetCategory": "SWASTA",
       "operator": "Angkutan Kota Bogor",
       "fleetColorName": "Hijau (Angkot Kota Bogor)",
-      "color": "#04ff00",
+      "color": "#15803D",
       "direction": "OUTBOUND",
       "pairRouteId": "KOTA-BOGOR-01-INBOUND",
       "isLoop": false,
@@ -3492,35 +3580,79 @@
         {
           "id": "KOTA-BOGOR-01-F1",
           "code": "KOTABOGO-1",
-          "plateNumber": "B 3320 ANG",
+          "plateNumber": "F 9173 ANG",
           "corridorCode": "KOTA-BOGOR-01",
           "fleetSlotIndex": 0,
           "initialOffsetM": 959,
           "phaseFrac": 0.04,
-          "speedMps": 6.6,
-          "dwellSec": 24
+          "speedMps": 5,
+          "dwellSec": 28
         },
         {
           "id": "KOTA-BOGOR-01-F2",
           "code": "KOTABOGO-2",
-          "plateNumber": "B 3321 ANG",
+          "plateNumber": "F 9392 ANG",
           "corridorCode": "KOTA-BOGOR-01",
           "fleetSlotIndex": 1,
-          "initialOffsetM": 8955,
-          "phaseFrac": 0.3733,
-          "speedMps": 7.02,
-          "dwellSec": 33
+          "initialOffsetM": 4386,
+          "phaseFrac": 0.1829,
+          "speedMps": 9.1,
+          "dwellSec": 52
         },
         {
           "id": "KOTA-BOGOR-01-F3",
           "code": "KOTABOGO-3",
-          "plateNumber": "B 3322 ANG",
+          "plateNumber": "F 9611 ANG",
           "corridorCode": "KOTA-BOGOR-01",
           "fleetSlotIndex": 2,
-          "initialOffsetM": 6171,
-          "phaseFrac": 0.7067,
-          "speedMps": 4.5,
-          "dwellSec": 42
+          "initialOffsetM": 7813,
+          "phaseFrac": 0.3257,
+          "speedMps": 7.1,
+          "dwellSec": 36
+        },
+        {
+          "id": "KOTA-BOGOR-01-F4",
+          "code": "KOTABOGO-4",
+          "plateNumber": "F 9830 ANG",
+          "corridorCode": "KOTA-BOGOR-01",
+          "fleetSlotIndex": 3,
+          "initialOffsetM": 460,
+          "phaseFrac": 0.4686,
+          "speedMps": 6.4,
+          "dwellSec": 20
+        },
+        {
+          "id": "KOTA-BOGOR-01-F5",
+          "code": "KOTABOGO-5",
+          "plateNumber": "F 1149 ANG",
+          "corridorCode": "KOTA-BOGOR-01",
+          "fleetSlotIndex": 4,
+          "initialOffsetM": 3887,
+          "phaseFrac": 0.6114,
+          "speedMps": 9.9,
+          "dwellSec": 44
+        },
+        {
+          "id": "KOTA-BOGOR-01-F6",
+          "code": "KOTABOGO-6",
+          "plateNumber": "F 1368 ANG",
+          "corridorCode": "KOTA-BOGOR-01",
+          "fleetSlotIndex": 5,
+          "initialOffsetM": 7313,
+          "phaseFrac": 0.7543,
+          "speedMps": 3.6,
+          "dwellSec": 28
+        },
+        {
+          "id": "KOTA-BOGOR-01-F7",
+          "code": "KOTABOGO-7",
+          "plateNumber": "F 1587 ANG",
+          "corridorCode": "KOTA-BOGOR-01",
+          "fleetSlotIndex": 6,
+          "initialOffsetM": 10740,
+          "phaseFrac": 0.8971,
+          "speedMps": 7.8,
+          "dwellSec": 52
         }
       ]
     },
@@ -3536,7 +3668,7 @@
       "fleetCategory": "SWASTA",
       "operator": "Angkutan Kota Bogor",
       "fleetColorName": "Hijau (Angkot Kota Bogor)",
-      "color": "#04ff00",
+      "color": "#15803D",
       "direction": "INBOUND",
       "pairRouteId": "KOTA-BOGOR-01-OUTBOUND",
       "isLoop": false,
@@ -4844,7 +4976,7 @@
       "fleetCategory": "SWASTA",
       "operator": "Angkutan Kota Bogor",
       "fleetColorName": "Hijau (Angkot Kota Bogor)",
-      "color": "#04ff00",
+      "color": "#15803D",
       "direction": "OUTBOUND",
       "pairRouteId": "KOTA-BOGOR-02-INBOUND",
       "isLoop": false,
@@ -6350,35 +6482,79 @@
         {
           "id": "KOTA-BOGOR-02-F1",
           "code": "KOTABOGO-1",
-          "plateNumber": "B 3330 ANG",
+          "plateNumber": "F 9684 ANG",
           "corridorCode": "KOTA-BOGOR-02",
           "fleetSlotIndex": 0,
           "initialOffsetM": 1133,
           "phaseFrac": 0.04,
-          "speedMps": 4.92,
-          "dwellSec": 42
+          "speedMps": 3.6,
+          "dwellSec": 44
         },
         {
           "id": "KOTA-BOGOR-02-F2",
           "code": "KOTABOGO-2",
-          "plateNumber": "B 3331 ANG",
+          "plateNumber": "F 9903 ANG",
           "corridorCode": "KOTA-BOGOR-02",
           "fleetSlotIndex": 1,
-          "initialOffsetM": 10577,
-          "phaseFrac": 0.3733,
-          "speedMps": 5.34,
-          "dwellSec": 51
+          "initialOffsetM": 5180,
+          "phaseFrac": 0.1829,
+          "speedMps": 7.8,
+          "dwellSec": 28
         },
         {
           "id": "KOTA-BOGOR-02-F3",
           "code": "KOTABOGO-3",
-          "plateNumber": "B 3332 ANG",
+          "plateNumber": "F 1222 ANG",
           "corridorCode": "KOTA-BOGOR-02",
           "fleetSlotIndex": 2,
-          "initialOffsetM": 5825,
-          "phaseFrac": 0.7067,
-          "speedMps": 5.76,
-          "dwellSec": 24
+          "initialOffsetM": 9227,
+          "phaseFrac": 0.3257,
+          "speedMps": 4.3,
+          "dwellSec": 52
+        },
+        {
+          "id": "KOTA-BOGOR-02-F4",
+          "code": "KOTABOGO-4",
+          "plateNumber": "F 1441 ANG",
+          "corridorCode": "KOTA-BOGOR-02",
+          "fleetSlotIndex": 3,
+          "initialOffsetM": 13275,
+          "phaseFrac": 0.4686,
+          "speedMps": 5,
+          "dwellSec": 36
+        },
+        {
+          "id": "KOTA-BOGOR-02-F5",
+          "code": "KOTABOGO-5",
+          "plateNumber": "F 1660 ANG",
+          "corridorCode": "KOTA-BOGOR-02",
+          "fleetSlotIndex": 4,
+          "initialOffsetM": 3127,
+          "phaseFrac": 0.6114,
+          "speedMps": 9.1,
+          "dwellSec": 20
+        },
+        {
+          "id": "KOTA-BOGOR-02-F6",
+          "code": "KOTABOGO-6",
+          "plateNumber": "F 1879 ANG",
+          "corridorCode": "KOTA-BOGOR-02",
+          "fleetSlotIndex": 5,
+          "initialOffsetM": 7174,
+          "phaseFrac": 0.7543,
+          "speedMps": 7.1,
+          "dwellSec": 44
+        },
+        {
+          "id": "KOTA-BOGOR-02-F7",
+          "code": "KOTABOGO-7",
+          "plateNumber": "F 2098 ANG",
+          "corridorCode": "KOTA-BOGOR-02",
+          "fleetSlotIndex": 6,
+          "initialOffsetM": 11221,
+          "phaseFrac": 0.8971,
+          "speedMps": 6.4,
+          "dwellSec": 28
         }
       ]
     },
@@ -6394,7 +6570,7 @@
       "fleetCategory": "SWASTA",
       "operator": "Angkutan Kota Bogor",
       "fleetColorName": "Hijau (Angkot Kota Bogor)",
-      "color": "#04ff00",
+      "color": "#15803D",
       "direction": "INBOUND",
       "pairRouteId": "KOTA-BOGOR-02-OUTBOUND",
       "isLoop": false,
@@ -7910,7 +8086,7 @@
       "fleetCategory": "SWASTA",
       "operator": "Angkutan Kota Bogor",
       "fleetColorName": "Hijau (Angkot Kota Bogor)",
-      "color": "#00ff11",
+      "color": "#15803D",
       "direction": "OUTBOUND",
       "pairRouteId": "KOTA-BOGOR-04-INBOUND",
       "isLoop": false,
@@ -9216,35 +9392,79 @@
         {
           "id": "KOTA-BOGOR-04-F1",
           "code": "KOTABOGO-1",
-          "plateNumber": "B 3340 ANG",
+          "plateNumber": "F 1295 ANG",
           "corridorCode": "KOTA-BOGOR-04",
           "fleetSlotIndex": 0,
           "initialOffsetM": 901,
           "phaseFrac": 0.04,
-          "speedMps": 6.18,
-          "dwellSec": 24
+          "speedMps": 7.1,
+          "dwellSec": 20
         },
         {
           "id": "KOTA-BOGOR-04-F2",
           "code": "KOTABOGO-2",
-          "plateNumber": "B 3341 ANG",
+          "plateNumber": "F 1514 ANG",
           "corridorCode": "KOTA-BOGOR-04",
           "fleetSlotIndex": 1,
-          "initialOffsetM": 8412,
-          "phaseFrac": 0.3733,
-          "speedMps": 6.6,
-          "dwellSec": 33
+          "initialOffsetM": 4120,
+          "phaseFrac": 0.1829,
+          "speedMps": 6.4,
+          "dwellSec": 44
         },
         {
           "id": "KOTA-BOGOR-04-F3",
           "code": "KOTABOGO-3",
-          "plateNumber": "B 3342 ANG",
+          "plateNumber": "F 1733 ANG",
           "corridorCode": "KOTA-BOGOR-04",
           "fleetSlotIndex": 2,
-          "initialOffsetM": 4669,
-          "phaseFrac": 0.7067,
-          "speedMps": 7.02,
-          "dwellSec": 42
+          "initialOffsetM": 7339,
+          "phaseFrac": 0.3257,
+          "speedMps": 9.9,
+          "dwellSec": 28
+        },
+        {
+          "id": "KOTA-BOGOR-04-F4",
+          "code": "KOTABOGO-4",
+          "plateNumber": "F 1952 ANG",
+          "corridorCode": "KOTA-BOGOR-04",
+          "fleetSlotIndex": 3,
+          "initialOffsetM": 10558,
+          "phaseFrac": 0.4686,
+          "speedMps": 3.6,
+          "dwellSec": 52
+        },
+        {
+          "id": "KOTA-BOGOR-04-F5",
+          "code": "KOTABOGO-5",
+          "plateNumber": "F 2171 ANG",
+          "corridorCode": "KOTA-BOGOR-04",
+          "fleetSlotIndex": 4,
+          "initialOffsetM": 2523,
+          "phaseFrac": 0.6114,
+          "speedMps": 7.8,
+          "dwellSec": 36
+        },
+        {
+          "id": "KOTA-BOGOR-04-F6",
+          "code": "KOTABOGO-6",
+          "plateNumber": "F 2390 ANG",
+          "corridorCode": "KOTA-BOGOR-04",
+          "fleetSlotIndex": 5,
+          "initialOffsetM": 5742,
+          "phaseFrac": 0.7543,
+          "speedMps": 4.3,
+          "dwellSec": 20
+        },
+        {
+          "id": "KOTA-BOGOR-04-F7",
+          "code": "KOTABOGO-7",
+          "plateNumber": "F 2609 ANG",
+          "corridorCode": "KOTA-BOGOR-04",
+          "fleetSlotIndex": 6,
+          "initialOffsetM": 8960,
+          "phaseFrac": 0.8971,
+          "speedMps": 5,
+          "dwellSec": 44
         }
       ]
     },
@@ -9260,7 +9480,7 @@
       "fleetCategory": "SWASTA",
       "operator": "Angkutan Kota Bogor",
       "fleetColorName": "Hijau (Angkot Kota Bogor)",
-      "color": "#00ff11",
+      "color": "#15803D",
       "direction": "INBOUND",
       "pairRouteId": "KOTA-BOGOR-04-OUTBOUND",
       "isLoop": false,
@@ -10576,7 +10796,7 @@
       "fleetCategory": "SWASTA",
       "operator": "Angkutan Kota Bogor",
       "fleetColorName": "Hijau (Angkot Kota Bogor)",
-      "color": "#04ff00",
+      "color": "#15803D",
       "direction": "OUTBOUND",
       "pairRouteId": "KOTA-BOGOR-05-INBOUND",
       "isLoop": false,
@@ -11598,35 +11818,79 @@
         {
           "id": "KOTA-BOGOR-05-F1",
           "code": "KOTABOGO-1",
-          "plateNumber": "B 3350 ANG",
+          "plateNumber": "F 1806 ANG",
           "corridorCode": "KOTA-BOGOR-05",
           "fleetSlotIndex": 0,
           "initialOffsetM": 758,
           "phaseFrac": 0.04,
-          "speedMps": 4.5,
-          "dwellSec": 42
+          "speedMps": 4.3,
+          "dwellSec": 36
         },
         {
           "id": "KOTA-BOGOR-05-F2",
           "code": "KOTABOGO-2",
-          "plateNumber": "B 3351 ANG",
+          "plateNumber": "F 2025 ANG",
           "corridorCode": "KOTA-BOGOR-05",
           "fleetSlotIndex": 1,
-          "initialOffsetM": 7078,
-          "phaseFrac": 0.3733,
-          "speedMps": 4.92,
-          "dwellSec": 51
+          "initialOffsetM": 3467,
+          "phaseFrac": 0.1829,
+          "speedMps": 5,
+          "dwellSec": 20
         },
         {
           "id": "KOTA-BOGOR-05-F3",
           "code": "KOTABOGO-3",
-          "plateNumber": "B 3352 ANG",
+          "plateNumber": "F 2244 ANG",
           "corridorCode": "KOTA-BOGOR-05",
           "fleetSlotIndex": 2,
-          "initialOffsetM": 3933,
-          "phaseFrac": 0.7067,
-          "speedMps": 5.34,
-          "dwellSec": 24
+          "initialOffsetM": 6175,
+          "phaseFrac": 0.3257,
+          "speedMps": 9.1,
+          "dwellSec": 44
+        },
+        {
+          "id": "KOTA-BOGOR-05-F4",
+          "code": "KOTABOGO-4",
+          "plateNumber": "F 2463 ANG",
+          "corridorCode": "KOTA-BOGOR-05",
+          "fleetSlotIndex": 3,
+          "initialOffsetM": 8883,
+          "phaseFrac": 0.4686,
+          "speedMps": 7.1,
+          "dwellSec": 28
+        },
+        {
+          "id": "KOTA-BOGOR-05-F5",
+          "code": "KOTABOGO-5",
+          "plateNumber": "F 2682 ANG",
+          "corridorCode": "KOTA-BOGOR-05",
+          "fleetSlotIndex": 4,
+          "initialOffsetM": 2127,
+          "phaseFrac": 0.6114,
+          "speedMps": 6.4,
+          "dwellSec": 52
+        },
+        {
+          "id": "KOTA-BOGOR-05-F6",
+          "code": "KOTABOGO-6",
+          "plateNumber": "F 2901 ANG",
+          "corridorCode": "KOTA-BOGOR-05",
+          "fleetSlotIndex": 5,
+          "initialOffsetM": 4836,
+          "phaseFrac": 0.7543,
+          "speedMps": 9.9,
+          "dwellSec": 36
+        },
+        {
+          "id": "KOTA-BOGOR-05-F7",
+          "code": "KOTABOGO-7",
+          "plateNumber": "F 3120 ANG",
+          "corridorCode": "KOTA-BOGOR-05",
+          "fleetSlotIndex": 6,
+          "initialOffsetM": 7544,
+          "phaseFrac": 0.8971,
+          "speedMps": 3.6,
+          "dwellSec": 20
         }
       ]
     },
@@ -11642,7 +11906,7 @@
       "fleetCategory": "SWASTA",
       "operator": "Angkutan Kota Bogor",
       "fleetColorName": "Hijau (Angkot Kota Bogor)",
-      "color": "#04ff00",
+      "color": "#15803D",
       "direction": "INBOUND",
       "pairRouteId": "KOTA-BOGOR-05-OUTBOUND",
       "isLoop": false,
@@ -12678,7 +12942,7 @@
       "fleetCategory": "SWASTA",
       "operator": "Angkutan Kota Bogor",
       "fleetColorName": "Hijau (Angkot Kota Bogor)",
-      "color": "#04ff00",
+      "color": "#15803D",
       "direction": "OUTBOUND",
       "pairRouteId": "KOTA-BOGOR-06-INBOUND",
       "isLoop": false,
@@ -13504,35 +13768,79 @@
         {
           "id": "KOTA-BOGOR-06-F1",
           "code": "KOTABOGO-1",
-          "plateNumber": "B 3370 ANG",
+          "plateNumber": "F 2317 ANG",
           "corridorCode": "KOTA-BOGOR-06",
           "fleetSlotIndex": 0,
           "initialOffsetM": 671,
           "phaseFrac": 0.04,
-          "speedMps": 7.02,
-          "dwellSec": 42
+          "speedMps": 9.9,
+          "dwellSec": 52
         },
         {
           "id": "KOTA-BOGOR-06-F2",
           "code": "KOTABOGO-2",
-          "plateNumber": "B 3371 ANG",
+          "plateNumber": "F 2536 ANG",
           "corridorCode": "KOTA-BOGOR-06",
           "fleetSlotIndex": 1,
-          "initialOffsetM": 6264,
-          "phaseFrac": 0.3733,
-          "speedMps": 4.5,
-          "dwellSec": 51
+          "initialOffsetM": 3068,
+          "phaseFrac": 0.1829,
+          "speedMps": 3.6,
+          "dwellSec": 36
         },
         {
           "id": "KOTA-BOGOR-06-F3",
           "code": "KOTABOGO-3",
-          "plateNumber": "B 3372 ANG",
+          "plateNumber": "F 2755 ANG",
           "corridorCode": "KOTA-BOGOR-06",
           "fleetSlotIndex": 2,
-          "initialOffsetM": 3483,
-          "phaseFrac": 0.7067,
-          "speedMps": 4.92,
-          "dwellSec": 24
+          "initialOffsetM": 5465,
+          "phaseFrac": 0.3257,
+          "speedMps": 7.8,
+          "dwellSec": 20
+        },
+        {
+          "id": "KOTA-BOGOR-06-F4",
+          "code": "KOTABOGO-4",
+          "plateNumber": "F 2974 ANG",
+          "corridorCode": "KOTA-BOGOR-06",
+          "fleetSlotIndex": 3,
+          "initialOffsetM": 7862,
+          "phaseFrac": 0.4686,
+          "speedMps": 4.3,
+          "dwellSec": 44
+        },
+        {
+          "id": "KOTA-BOGOR-06-F5",
+          "code": "KOTABOGO-5",
+          "plateNumber": "F 3193 ANG",
+          "corridorCode": "KOTA-BOGOR-06",
+          "fleetSlotIndex": 4,
+          "initialOffsetM": 1885,
+          "phaseFrac": 0.6114,
+          "speedMps": 5,
+          "dwellSec": 28
+        },
+        {
+          "id": "KOTA-BOGOR-06-F6",
+          "code": "KOTABOGO-6",
+          "plateNumber": "F 3412 ANG",
+          "corridorCode": "KOTA-BOGOR-06",
+          "fleetSlotIndex": 5,
+          "initialOffsetM": 4282,
+          "phaseFrac": 0.7543,
+          "speedMps": 9.1,
+          "dwellSec": 52
+        },
+        {
+          "id": "KOTA-BOGOR-06-F7",
+          "code": "KOTABOGO-7",
+          "plateNumber": "F 3631 ANG",
+          "corridorCode": "KOTA-BOGOR-06",
+          "fleetSlotIndex": 6,
+          "initialOffsetM": 6679,
+          "phaseFrac": 0.8971,
+          "speedMps": 7.1,
+          "dwellSec": 36
         }
       ]
     },
@@ -13548,7 +13856,7 @@
       "fleetCategory": "SWASTA",
       "operator": "Angkutan Kota Bogor",
       "fleetColorName": "Hijau (Angkot Kota Bogor)",
-      "color": "#04ff00",
+      "color": "#15803D",
       "direction": "INBOUND",
       "pairRouteId": "KOTA-BOGOR-06-OUTBOUND",
       "isLoop": false,
@@ -14388,7 +14696,7 @@
       "fleetCategory": "SWASTA",
       "operator": "Angkutan Kota Bogor",
       "fleetColorName": "Hijau (Angkot Kota Bogor)",
-      "color": "#04ff00",
+      "color": "#15803D",
       "direction": "OUTBOUND",
       "pairRouteId": "KOTA-BOGOR-07-INBOUND",
       "isLoop": false,
@@ -15986,35 +16294,79 @@
         {
           "id": "KOTA-BOGOR-07-F1",
           "code": "KOTABOGO-1",
-          "plateNumber": "B 3380 ANG",
+          "plateNumber": "F 2828 ANG",
           "corridorCode": "KOTA-BOGOR-07",
           "fleetSlotIndex": 0,
           "initialOffsetM": 1383,
           "phaseFrac": 0.04,
-          "speedMps": 5.34,
-          "dwellSec": 24
+          "speedMps": 9.1,
+          "dwellSec": 28
         },
         {
           "id": "KOTA-BOGOR-07-F2",
           "code": "KOTABOGO-2",
-          "plateNumber": "B 3381 ANG",
+          "plateNumber": "F 3047 ANG",
           "corridorCode": "KOTA-BOGOR-07",
           "fleetSlotIndex": 1,
-          "initialOffsetM": 12908,
-          "phaseFrac": 0.3733,
-          "speedMps": 5.76,
-          "dwellSec": 33
+          "initialOffsetM": 6322,
+          "phaseFrac": 0.1829,
+          "speedMps": 7.1,
+          "dwellSec": 52
         },
         {
           "id": "KOTA-BOGOR-07-F3",
           "code": "KOTABOGO-3",
-          "plateNumber": "B 3382 ANG",
+          "plateNumber": "F 3266 ANG",
           "corridorCode": "KOTA-BOGOR-07",
           "fleetSlotIndex": 2,
-          "initialOffsetM": 7132,
-          "phaseFrac": 0.7067,
-          "speedMps": 6.18,
-          "dwellSec": 42
+          "initialOffsetM": 11262,
+          "phaseFrac": 0.3257,
+          "speedMps": 6.4,
+          "dwellSec": 36
+        },
+        {
+          "id": "KOTA-BOGOR-07-F4",
+          "code": "KOTABOGO-4",
+          "plateNumber": "F 3485 ANG",
+          "corridorCode": "KOTA-BOGOR-07",
+          "fleetSlotIndex": 3,
+          "initialOffsetM": 16201,
+          "phaseFrac": 0.4686,
+          "speedMps": 9.9,
+          "dwellSec": 20
+        },
+        {
+          "id": "KOTA-BOGOR-07-F5",
+          "code": "KOTABOGO-5",
+          "plateNumber": "F 3704 ANG",
+          "corridorCode": "KOTA-BOGOR-07",
+          "fleetSlotIndex": 4,
+          "initialOffsetM": 3839,
+          "phaseFrac": 0.6114,
+          "speedMps": 3.6,
+          "dwellSec": 44
+        },
+        {
+          "id": "KOTA-BOGOR-07-F6",
+          "code": "KOTABOGO-6",
+          "plateNumber": "F 3923 ANG",
+          "corridorCode": "KOTA-BOGOR-07",
+          "fleetSlotIndex": 5,
+          "initialOffsetM": 8778,
+          "phaseFrac": 0.7543,
+          "speedMps": 7.8,
+          "dwellSec": 28
+        },
+        {
+          "id": "KOTA-BOGOR-07-F7",
+          "code": "KOTABOGO-7",
+          "plateNumber": "F 4142 ANG",
+          "corridorCode": "KOTA-BOGOR-07",
+          "fleetSlotIndex": 6,
+          "initialOffsetM": 13718,
+          "phaseFrac": 0.8971,
+          "speedMps": 4.3,
+          "dwellSec": 52
         }
       ]
     },
@@ -16030,7 +16382,7 @@
       "fleetCategory": "SWASTA",
       "operator": "Angkutan Kota Bogor",
       "fleetColorName": "Hijau (Angkot Kota Bogor)",
-      "color": "#04ff00",
+      "color": "#15803D",
       "direction": "INBOUND",
       "pairRouteId": "KOTA-BOGOR-07-OUTBOUND",
       "isLoop": false,
@@ -17630,7 +17982,7 @@
       "fleetCategory": "SWASTA",
       "operator": "Angkutan Kota Bogor",
       "fleetColorName": "Hijau (Angkot Kota Bogor)",
-      "color": "#04ff00",
+      "color": "#15803D",
       "direction": "OUTBOUND",
       "pairRouteId": "KOTA-BOGOR-TPK2-INBOUND",
       "isLoop": false,
@@ -19276,35 +19628,79 @@
         {
           "id": "KOTA-BOGOR-TPK2-F1",
           "code": "KOTABOGO-1",
-          "plateNumber": "B 3390 ANG",
+          "plateNumber": "F 3339 ANG",
           "corridorCode": "KOTA-BOGOR-TPK2",
           "fleetSlotIndex": 0,
           "initialOffsetM": 1373,
           "phaseFrac": 0.04,
-          "speedMps": 6.6,
-          "dwellSec": 42
+          "speedMps": 7.8,
+          "dwellSec": 44
         },
         {
           "id": "KOTA-BOGOR-TPK2-F2",
           "code": "KOTABOGO-2",
-          "plateNumber": "B 3391 ANG",
+          "plateNumber": "F 3558 ANG",
           "corridorCode": "KOTA-BOGOR-TPK2",
           "fleetSlotIndex": 1,
-          "initialOffsetM": 12817,
-          "phaseFrac": 0.3733,
-          "speedMps": 7.02,
-          "dwellSec": 51
+          "initialOffsetM": 6278,
+          "phaseFrac": 0.1829,
+          "speedMps": 4.3,
+          "dwellSec": 28
         },
         {
           "id": "KOTA-BOGOR-TPK2-F3",
           "code": "KOTABOGO-3",
-          "plateNumber": "B 3392 ANG",
+          "plateNumber": "F 3777 ANG",
           "corridorCode": "KOTA-BOGOR-TPK2",
           "fleetSlotIndex": 2,
-          "initialOffsetM": 7109,
-          "phaseFrac": 0.7067,
-          "speedMps": 4.5,
-          "dwellSec": 24
+          "initialOffsetM": 11182,
+          "phaseFrac": 0.3257,
+          "speedMps": 5,
+          "dwellSec": 52
+        },
+        {
+          "id": "KOTA-BOGOR-TPK2-F4",
+          "code": "KOTABOGO-4",
+          "plateNumber": "F 3996 ANG",
+          "corridorCode": "KOTA-BOGOR-TPK2",
+          "fleetSlotIndex": 3,
+          "initialOffsetM": 16087,
+          "phaseFrac": 0.4686,
+          "speedMps": 9.1,
+          "dwellSec": 36
+        },
+        {
+          "id": "KOTA-BOGOR-TPK2-F5",
+          "code": "KOTABOGO-5",
+          "plateNumber": "F 4215 ANG",
+          "corridorCode": "KOTA-BOGOR-TPK2",
+          "fleetSlotIndex": 4,
+          "initialOffsetM": 3839,
+          "phaseFrac": 0.6114,
+          "speedMps": 7.1,
+          "dwellSec": 20
+        },
+        {
+          "id": "KOTA-BOGOR-TPK2-F6",
+          "code": "KOTABOGO-6",
+          "plateNumber": "F 4434 ANG",
+          "corridorCode": "KOTA-BOGOR-TPK2",
+          "fleetSlotIndex": 5,
+          "initialOffsetM": 8743,
+          "phaseFrac": 0.7543,
+          "speedMps": 6.4,
+          "dwellSec": 44
+        },
+        {
+          "id": "KOTA-BOGOR-TPK2-F7",
+          "code": "KOTABOGO-7",
+          "plateNumber": "F 4653 ANG",
+          "corridorCode": "KOTA-BOGOR-TPK2",
+          "fleetSlotIndex": 6,
+          "initialOffsetM": 13648,
+          "phaseFrac": 0.8971,
+          "speedMps": 9.9,
+          "dwellSec": 28
         }
       ]
     },
@@ -19320,7 +19716,7 @@
       "fleetCategory": "SWASTA",
       "operator": "Angkutan Kota Bogor",
       "fleetColorName": "Hijau (Angkot Kota Bogor)",
-      "color": "#04ff00",
+      "color": "#15803D",
       "direction": "INBOUND",
       "pairRouteId": "KOTA-BOGOR-TPK2-OUTBOUND",
       "isLoop": false,
@@ -20980,7 +21376,7 @@
       "fleetCategory": "SWASTA",
       "operator": "Angkutan Kota Bogor",
       "fleetColorName": "Hijau (Angkot Kota Bogor)",
-      "color": "#04ff00",
+      "color": "#15803D",
       "direction": "OUTBOUND",
       "pairRouteId": "KOTA-BOGOR-08-INBOUND",
       "isLoop": false,
@@ -21458,35 +21854,79 @@
         {
           "id": "KOTA-BOGOR-08-F1",
           "code": "KOTABOGO-1",
-          "plateNumber": "B 3400 ANG",
+          "plateNumber": "F 3850 ANG",
           "corridorCode": "KOTA-BOGOR-08",
           "fleetSlotIndex": 0,
           "initialOffsetM": 435,
           "phaseFrac": 0.04,
-          "speedMps": 4.92,
-          "dwellSec": 24
+          "speedMps": 6.4,
+          "dwellSec": 20
         },
         {
           "id": "KOTA-BOGOR-08-F2",
           "code": "KOTABOGO-2",
-          "plateNumber": "B 3401 ANG",
+          "plateNumber": "F 4069 ANG",
           "corridorCode": "KOTA-BOGOR-08",
           "fleetSlotIndex": 1,
-          "initialOffsetM": 4063,
-          "phaseFrac": 0.3733,
-          "speedMps": 5.34,
-          "dwellSec": 33
+          "initialOffsetM": 1990,
+          "phaseFrac": 0.1829,
+          "speedMps": 9.9,
+          "dwellSec": 44
         },
         {
           "id": "KOTA-BOGOR-08-F3",
           "code": "KOTABOGO-3",
-          "plateNumber": "B 3402 ANG",
+          "plateNumber": "F 4288 ANG",
           "corridorCode": "KOTA-BOGOR-08",
           "fleetSlotIndex": 2,
-          "initialOffsetM": 2611,
-          "phaseFrac": 0.7067,
-          "speedMps": 5.76,
-          "dwellSec": 42
+          "initialOffsetM": 3544,
+          "phaseFrac": 0.3257,
+          "speedMps": 3.6,
+          "dwellSec": 28
+        },
+        {
+          "id": "KOTA-BOGOR-08-F4",
+          "code": "KOTABOGO-4",
+          "plateNumber": "F 4507 ANG",
+          "corridorCode": "KOTA-BOGOR-08",
+          "fleetSlotIndex": 3,
+          "initialOffsetM": 20,
+          "phaseFrac": 0.4686,
+          "speedMps": 7.8,
+          "dwellSec": 52
+        },
+        {
+          "id": "KOTA-BOGOR-08-F5",
+          "code": "KOTABOGO-5",
+          "plateNumber": "F 4726 ANG",
+          "corridorCode": "KOTA-BOGOR-08",
+          "fleetSlotIndex": 4,
+          "initialOffsetM": 1575,
+          "phaseFrac": 0.6114,
+          "speedMps": 4.3,
+          "dwellSec": 36
+        },
+        {
+          "id": "KOTA-BOGOR-08-F6",
+          "code": "KOTABOGO-6",
+          "plateNumber": "F 4945 ANG",
+          "corridorCode": "KOTA-BOGOR-08",
+          "fleetSlotIndex": 5,
+          "initialOffsetM": 3129,
+          "phaseFrac": 0.7543,
+          "speedMps": 5,
+          "dwellSec": 20
+        },
+        {
+          "id": "KOTA-BOGOR-08-F7",
+          "code": "KOTABOGO-7",
+          "plateNumber": "F 5164 ANG",
+          "corridorCode": "KOTA-BOGOR-08",
+          "fleetSlotIndex": 6,
+          "initialOffsetM": 4684,
+          "phaseFrac": 0.8971,
+          "speedMps": 9.1,
+          "dwellSec": 44
         }
       ]
     },
@@ -21502,7 +21942,7 @@
       "fleetCategory": "SWASTA",
       "operator": "Angkutan Kota Bogor",
       "fleetColorName": "Hijau (Angkot Kota Bogor)",
-      "color": "#04ff00",
+      "color": "#15803D",
       "direction": "INBOUND",
       "pairRouteId": "KOTA-BOGOR-08-OUTBOUND",
       "isLoop": false,
@@ -22134,7 +22574,7 @@
       "fleetCategory": "SWASTA",
       "operator": "Angkutan Kota Bogor",
       "fleetColorName": "Hijau (Angkot Kota Bogor)",
-      "color": "#04ff00",
+      "color": "#15803D",
       "direction": "OUTBOUND",
       "pairRouteId": "KOTA-BOGOR-10-INBOUND",
       "isLoop": false,
@@ -22888,35 +23328,79 @@
         {
           "id": "KOTA-BOGOR-10-F1",
           "code": "KOTABOGO-1",
-          "plateNumber": "B 3410 ANG",
+          "plateNumber": "F 4361 ANG",
           "corridorCode": "KOTA-BOGOR-10",
           "fleetSlotIndex": 0,
           "initialOffsetM": 560,
           "phaseFrac": 0.04,
-          "speedMps": 6.18,
-          "dwellSec": 42
+          "speedMps": 5,
+          "dwellSec": 36
         },
         {
           "id": "KOTA-BOGOR-10-F2",
           "code": "KOTABOGO-2",
-          "plateNumber": "B 3411 ANG",
+          "plateNumber": "F 4580 ANG",
           "corridorCode": "KOTA-BOGOR-10",
           "fleetSlotIndex": 1,
-          "initialOffsetM": 5226,
-          "phaseFrac": 0.3733,
-          "speedMps": 6.6,
-          "dwellSec": 51
+          "initialOffsetM": 2559,
+          "phaseFrac": 0.1829,
+          "speedMps": 9.1,
+          "dwellSec": 20
         },
         {
           "id": "KOTA-BOGOR-10-F3",
           "code": "KOTABOGO-3",
-          "plateNumber": "B 3412 ANG",
+          "plateNumber": "F 4799 ANG",
           "corridorCode": "KOTA-BOGOR-10",
           "fleetSlotIndex": 2,
-          "initialOffsetM": 3371,
-          "phaseFrac": 0.7067,
-          "speedMps": 7.02,
-          "dwellSec": 24
+          "initialOffsetM": 4559,
+          "phaseFrac": 0.3257,
+          "speedMps": 7.1,
+          "dwellSec": 44
+        },
+        {
+          "id": "KOTA-BOGOR-10-F4",
+          "code": "KOTABOGO-4",
+          "plateNumber": "F 5018 ANG",
+          "corridorCode": "KOTA-BOGOR-10",
+          "fleetSlotIndex": 3,
+          "initialOffsetM": 39,
+          "phaseFrac": 0.4686,
+          "speedMps": 6.4,
+          "dwellSec": 28
+        },
+        {
+          "id": "KOTA-BOGOR-10-F5",
+          "code": "KOTABOGO-5",
+          "plateNumber": "F 5237 ANG",
+          "corridorCode": "KOTA-BOGOR-10",
+          "fleetSlotIndex": 4,
+          "initialOffsetM": 2038,
+          "phaseFrac": 0.6114,
+          "speedMps": 9.9,
+          "dwellSec": 52
+        },
+        {
+          "id": "KOTA-BOGOR-10-F6",
+          "code": "KOTABOGO-6",
+          "plateNumber": "F 5456 ANG",
+          "corridorCode": "KOTA-BOGOR-10",
+          "fleetSlotIndex": 5,
+          "initialOffsetM": 4038,
+          "phaseFrac": 0.7543,
+          "speedMps": 3.6,
+          "dwellSec": 36
+        },
+        {
+          "id": "KOTA-BOGOR-10-F7",
+          "code": "KOTABOGO-7",
+          "plateNumber": "F 5675 ANG",
+          "corridorCode": "KOTA-BOGOR-10",
+          "fleetSlotIndex": 6,
+          "initialOffsetM": 6037,
+          "phaseFrac": 0.8971,
+          "speedMps": 7.8,
+          "dwellSec": 20
         }
       ]
     },
@@ -22932,7 +23416,7 @@
       "fleetCategory": "SWASTA",
       "operator": "Angkutan Kota Bogor",
       "fleetColorName": "Hijau (Angkot Kota Bogor)",
-      "color": "#04ff00",
+      "color": "#15803D",
       "direction": "INBOUND",
       "pairRouteId": "KOTA-BOGOR-10-OUTBOUND",
       "isLoop": false,
@@ -23680,7 +24164,7 @@
       "fleetCategory": "SWASTA",
       "operator": "Angkutan Kota Bogor",
       "fleetColorName": "Hijau (Angkot Kota Bogor)",
-      "color": "#04ff00",
+      "color": "#15803D",
       "direction": "OUTBOUND",
       "pairRouteId": "KOTA-BOGOR-11-INBOUND",
       "isLoop": false,
@@ -24298,35 +24782,79 @@
         {
           "id": "KOTA-BOGOR-11-F1",
           "code": "KOTABOGO-1",
-          "plateNumber": "B 3420 ANG",
+          "plateNumber": "F 4872 ANG",
           "corridorCode": "KOTA-BOGOR-11",
           "fleetSlotIndex": 0,
           "initialOffsetM": 533,
           "phaseFrac": 0.04,
-          "speedMps": 4.5,
-          "dwellSec": 24
+          "speedMps": 3.6,
+          "dwellSec": 52
         },
         {
           "id": "KOTA-BOGOR-11-F2",
           "code": "KOTABOGO-2",
-          "plateNumber": "B 3421 ANG",
+          "plateNumber": "F 5091 ANG",
           "corridorCode": "KOTA-BOGOR-11",
           "fleetSlotIndex": 1,
-          "initialOffsetM": 4976,
-          "phaseFrac": 0.3733,
-          "speedMps": 4.92,
-          "dwellSec": 33
+          "initialOffsetM": 2437,
+          "phaseFrac": 0.1829,
+          "speedMps": 7.8,
+          "dwellSec": 36
         },
         {
           "id": "KOTA-BOGOR-11-F3",
           "code": "KOTABOGO-3",
-          "plateNumber": "B 3422 ANG",
+          "plateNumber": "F 5310 ANG",
           "corridorCode": "KOTA-BOGOR-11",
           "fleetSlotIndex": 2,
-          "initialOffsetM": 2799,
-          "phaseFrac": 0.7067,
-          "speedMps": 5.34,
-          "dwellSec": 42
+          "initialOffsetM": 4341,
+          "phaseFrac": 0.3257,
+          "speedMps": 4.3,
+          "dwellSec": 20
+        },
+        {
+          "id": "KOTA-BOGOR-11-F4",
+          "code": "KOTABOGO-4",
+          "plateNumber": "F 5529 ANG",
+          "corridorCode": "KOTA-BOGOR-11",
+          "fleetSlotIndex": 3,
+          "initialOffsetM": 6246,
+          "phaseFrac": 0.4686,
+          "speedMps": 5,
+          "dwellSec": 44
+        },
+        {
+          "id": "KOTA-BOGOR-11-F5",
+          "code": "KOTABOGO-5",
+          "plateNumber": "F 5748 ANG",
+          "corridorCode": "KOTA-BOGOR-11",
+          "fleetSlotIndex": 4,
+          "initialOffsetM": 1530,
+          "phaseFrac": 0.6114,
+          "speedMps": 9.1,
+          "dwellSec": 28
+        },
+        {
+          "id": "KOTA-BOGOR-11-F6",
+          "code": "KOTABOGO-6",
+          "plateNumber": "F 5967 ANG",
+          "corridorCode": "KOTA-BOGOR-11",
+          "fleetSlotIndex": 5,
+          "initialOffsetM": 3434,
+          "phaseFrac": 0.7543,
+          "speedMps": 7.1,
+          "dwellSec": 52
+        },
+        {
+          "id": "KOTA-BOGOR-11-F7",
+          "code": "KOTABOGO-7",
+          "plateNumber": "F 6186 ANG",
+          "corridorCode": "KOTA-BOGOR-11",
+          "fleetSlotIndex": 6,
+          "initialOffsetM": 5338,
+          "phaseFrac": 0.8971,
+          "speedMps": 6.4,
+          "dwellSec": 36
         }
       ]
     },
@@ -24342,7 +24870,7 @@
       "fleetCategory": "SWASTA",
       "operator": "Angkutan Kota Bogor",
       "fleetColorName": "Hijau (Angkot Kota Bogor)",
-      "color": "#04ff00",
+      "color": "#15803D",
       "direction": "INBOUND",
       "pairRouteId": "KOTA-BOGOR-11-OUTBOUND",
       "isLoop": false,
@@ -25312,24 +25840,79 @@
         {
           "id": "KOTA-BOGOR-03-F1",
           "code": "KOTABOGO-1",
-          "plateNumber": "B 7045 ANG",
+          "plateNumber": "F 5383 ANG",
           "corridorCode": "KOTA-BOGOR-03",
           "fleetSlotIndex": 0,
           "initialOffsetM": 1747,
           "phaseFrac": 0.04,
-          "speedMps": 7.02,
-          "dwellSec": 33
+          "speedMps": 7.1,
+          "dwellSec": 28
         },
         {
           "id": "KOTA-BOGOR-03-F2",
           "code": "KOTABOGO-2",
-          "plateNumber": "B 7046 ANG",
+          "plateNumber": "F 5602 ANG",
           "corridorCode": "KOTA-BOGOR-03",
           "fleetSlotIndex": 1,
-          "initialOffsetM": 1747,
-          "phaseFrac": 0.54,
-          "speedMps": 4.5,
-          "dwellSec": 42
+          "initialOffsetM": 7987,
+          "phaseFrac": 0.1829,
+          "speedMps": 6.4,
+          "dwellSec": 52
+        },
+        {
+          "id": "KOTA-BOGOR-03-F3",
+          "code": "KOTABOGO-3",
+          "plateNumber": "F 5821 ANG",
+          "corridorCode": "KOTA-BOGOR-03",
+          "fleetSlotIndex": 2,
+          "initialOffsetM": 14227,
+          "phaseFrac": 0.3257,
+          "speedMps": 9.9,
+          "dwellSec": 36
+        },
+        {
+          "id": "KOTA-BOGOR-03-F4",
+          "code": "KOTABOGO-4",
+          "plateNumber": "F 6040 ANG",
+          "corridorCode": "KOTA-BOGOR-03",
+          "fleetSlotIndex": 3,
+          "initialOffsetM": 20466,
+          "phaseFrac": 0.4686,
+          "speedMps": 3.6,
+          "dwellSec": 20
+        },
+        {
+          "id": "KOTA-BOGOR-03-F5",
+          "code": "KOTABOGO-5",
+          "plateNumber": "F 6259 ANG",
+          "corridorCode": "KOTA-BOGOR-03",
+          "fleetSlotIndex": 4,
+          "initialOffsetM": 4867,
+          "phaseFrac": 0.6114,
+          "speedMps": 7.8,
+          "dwellSec": 44
+        },
+        {
+          "id": "KOTA-BOGOR-03-F6",
+          "code": "KOTABOGO-6",
+          "plateNumber": "F 6478 ANG",
+          "corridorCode": "KOTA-BOGOR-03",
+          "fleetSlotIndex": 5,
+          "initialOffsetM": 11107,
+          "phaseFrac": 0.7543,
+          "speedMps": 4.3,
+          "dwellSec": 28
+        },
+        {
+          "id": "KOTA-BOGOR-03-F7",
+          "code": "KOTABOGO-7",
+          "plateNumber": "F 6697 ANG",
+          "corridorCode": "KOTA-BOGOR-03",
+          "fleetSlotIndex": 6,
+          "initialOffsetM": 17346,
+          "phaseFrac": 0.8971,
+          "speedMps": 5,
+          "dwellSec": 52
         }
       ]
     },
@@ -25895,24 +26478,79 @@
         {
           "id": "KOTA-BOGOR-07A-F1",
           "code": "KOTABOGO-1",
-          "plateNumber": "B 7050 ANG",
+          "plateNumber": "F 5894 ANG",
           "corridorCode": "KOTA-BOGOR-07A",
           "fleetSlotIndex": 0,
           "initialOffsetM": 1272,
           "phaseFrac": 0.04,
-          "speedMps": 6.18,
-          "dwellSec": 42
+          "speedMps": 4.3,
+          "dwellSec": 44
         },
         {
           "id": "KOTA-BOGOR-07A-F2",
           "code": "KOTABOGO-2",
-          "plateNumber": "B 7051 ANG",
+          "plateNumber": "F 6113 ANG",
           "corridorCode": "KOTA-BOGOR-07A",
           "fleetSlotIndex": 1,
-          "initialOffsetM": 1272,
-          "phaseFrac": 0.54,
-          "speedMps": 6.6,
-          "dwellSec": 51
+          "initialOffsetM": 5814,
+          "phaseFrac": 0.1829,
+          "speedMps": 5,
+          "dwellSec": 28
+        },
+        {
+          "id": "KOTA-BOGOR-07A-F3",
+          "code": "KOTABOGO-3",
+          "plateNumber": "F 6332 ANG",
+          "corridorCode": "KOTA-BOGOR-07A",
+          "fleetSlotIndex": 2,
+          "initialOffsetM": 10357,
+          "phaseFrac": 0.3257,
+          "speedMps": 9.1,
+          "dwellSec": 52
+        },
+        {
+          "id": "KOTA-BOGOR-07A-F4",
+          "code": "KOTABOGO-4",
+          "plateNumber": "F 6551 ANG",
+          "corridorCode": "KOTA-BOGOR-07A",
+          "fleetSlotIndex": 3,
+          "initialOffsetM": 14900,
+          "phaseFrac": 0.4686,
+          "speedMps": 7.1,
+          "dwellSec": 36
+        },
+        {
+          "id": "KOTA-BOGOR-07A-F5",
+          "code": "KOTABOGO-5",
+          "plateNumber": "F 6770 ANG",
+          "corridorCode": "KOTA-BOGOR-07A",
+          "fleetSlotIndex": 4,
+          "initialOffsetM": 3543,
+          "phaseFrac": 0.6114,
+          "speedMps": 6.4,
+          "dwellSec": 20
+        },
+        {
+          "id": "KOTA-BOGOR-07A-F6",
+          "code": "KOTABOGO-6",
+          "plateNumber": "F 6989 ANG",
+          "corridorCode": "KOTA-BOGOR-07A",
+          "fleetSlotIndex": 5,
+          "initialOffsetM": 8086,
+          "phaseFrac": 0.7543,
+          "speedMps": 9.9,
+          "dwellSec": 44
+        },
+        {
+          "id": "KOTA-BOGOR-07A-F7",
+          "code": "KOTABOGO-7",
+          "plateNumber": "F 7208 ANG",
+          "corridorCode": "KOTA-BOGOR-07A",
+          "fleetSlotIndex": 6,
+          "initialOffsetM": 12628,
+          "phaseFrac": 0.8971,
+          "speedMps": 3.6,
+          "dwellSec": 28
         }
       ]
     },
@@ -26430,24 +27068,79 @@
         {
           "id": "KOTA-BOGOR-13-F1",
           "code": "KOTABOGO-1",
-          "plateNumber": "B 7055 ANG",
+          "plateNumber": "F 6405 ANG",
           "corridorCode": "KOTA-BOGOR-13",
           "fleetSlotIndex": 0,
           "initialOffsetM": 1521,
           "phaseFrac": 0.04,
-          "speedMps": 5.34,
-          "dwellSec": 51
+          "speedMps": 9.9,
+          "dwellSec": 20
         },
         {
           "id": "KOTA-BOGOR-13-F2",
           "code": "KOTABOGO-2",
-          "plateNumber": "B 7056 ANG",
+          "plateNumber": "F 6624 ANG",
           "corridorCode": "KOTA-BOGOR-13",
           "fleetSlotIndex": 1,
-          "initialOffsetM": 1521,
-          "phaseFrac": 0.54,
-          "speedMps": 5.76,
-          "dwellSec": 24
+          "initialOffsetM": 6953,
+          "phaseFrac": 0.1829,
+          "speedMps": 3.6,
+          "dwellSec": 44
+        },
+        {
+          "id": "KOTA-BOGOR-13-F3",
+          "code": "KOTABOGO-3",
+          "plateNumber": "F 6843 ANG",
+          "corridorCode": "KOTA-BOGOR-13",
+          "fleetSlotIndex": 2,
+          "initialOffsetM": 12386,
+          "phaseFrac": 0.3257,
+          "speedMps": 7.8,
+          "dwellSec": 28
+        },
+        {
+          "id": "KOTA-BOGOR-13-F4",
+          "code": "KOTABOGO-4",
+          "plateNumber": "F 7062 ANG",
+          "corridorCode": "KOTA-BOGOR-13",
+          "fleetSlotIndex": 3,
+          "initialOffsetM": 17818,
+          "phaseFrac": 0.4686,
+          "speedMps": 4.3,
+          "dwellSec": 52
+        },
+        {
+          "id": "KOTA-BOGOR-13-F5",
+          "code": "KOTABOGO-5",
+          "plateNumber": "F 7281 ANG",
+          "corridorCode": "KOTA-BOGOR-13",
+          "fleetSlotIndex": 4,
+          "initialOffsetM": 4237,
+          "phaseFrac": 0.6114,
+          "speedMps": 5,
+          "dwellSec": 36
+        },
+        {
+          "id": "KOTA-BOGOR-13-F6",
+          "code": "KOTABOGO-6",
+          "plateNumber": "F 7500 ANG",
+          "corridorCode": "KOTA-BOGOR-13",
+          "fleetSlotIndex": 5,
+          "initialOffsetM": 9669,
+          "phaseFrac": 0.7543,
+          "speedMps": 9.1,
+          "dwellSec": 20
+        },
+        {
+          "id": "KOTA-BOGOR-13-F7",
+          "code": "KOTABOGO-7",
+          "plateNumber": "F 7719 ANG",
+          "corridorCode": "KOTA-BOGOR-13",
+          "fleetSlotIndex": 6,
+          "initialOffsetM": 15102,
+          "phaseFrac": 0.8971,
+          "speedMps": 7.1,
+          "dwellSec": 44
         }
       ]
     },
@@ -27033,24 +27726,79 @@
         {
           "id": "KOTA-BOGOR-14-F1",
           "code": "KOTABOGO-1",
-          "plateNumber": "B 7060 ANG",
+          "plateNumber": "F 6916 ANG",
           "corridorCode": "KOTA-BOGOR-14",
           "fleetSlotIndex": 0,
           "initialOffsetM": 1776,
           "phaseFrac": 0.04,
-          "speedMps": 4.5,
-          "dwellSec": 24
+          "speedMps": 9.1,
+          "dwellSec": 36
         },
         {
           "id": "KOTA-BOGOR-14-F2",
           "code": "KOTABOGO-2",
-          "plateNumber": "B 7061 ANG",
+          "plateNumber": "F 7135 ANG",
           "corridorCode": "KOTA-BOGOR-14",
           "fleetSlotIndex": 1,
-          "initialOffsetM": 1776,
-          "phaseFrac": 0.54,
-          "speedMps": 4.92,
-          "dwellSec": 33
+          "initialOffsetM": 8118,
+          "phaseFrac": 0.1829,
+          "speedMps": 7.1,
+          "dwellSec": 20
+        },
+        {
+          "id": "KOTA-BOGOR-14-F3",
+          "code": "KOTABOGO-3",
+          "plateNumber": "F 7354 ANG",
+          "corridorCode": "KOTA-BOGOR-14",
+          "fleetSlotIndex": 2,
+          "initialOffsetM": 14461,
+          "phaseFrac": 0.3257,
+          "speedMps": 6.4,
+          "dwellSec": 44
+        },
+        {
+          "id": "KOTA-BOGOR-14-F4",
+          "code": "KOTABOGO-4",
+          "plateNumber": "F 7573 ANG",
+          "corridorCode": "KOTA-BOGOR-14",
+          "fleetSlotIndex": 3,
+          "initialOffsetM": 20804,
+          "phaseFrac": 0.4686,
+          "speedMps": 9.9,
+          "dwellSec": 28
+        },
+        {
+          "id": "KOTA-BOGOR-14-F5",
+          "code": "KOTABOGO-5",
+          "plateNumber": "F 7792 ANG",
+          "corridorCode": "KOTA-BOGOR-14",
+          "fleetSlotIndex": 4,
+          "initialOffsetM": 4947,
+          "phaseFrac": 0.6114,
+          "speedMps": 3.6,
+          "dwellSec": 52
+        },
+        {
+          "id": "KOTA-BOGOR-14-F6",
+          "code": "KOTABOGO-6",
+          "plateNumber": "F 8011 ANG",
+          "corridorCode": "KOTA-BOGOR-14",
+          "fleetSlotIndex": 5,
+          "initialOffsetM": 11290,
+          "phaseFrac": 0.7543,
+          "speedMps": 7.8,
+          "dwellSec": 36
+        },
+        {
+          "id": "KOTA-BOGOR-14-F7",
+          "code": "KOTABOGO-7",
+          "plateNumber": "F 8230 ANG",
+          "corridorCode": "KOTA-BOGOR-14",
+          "fleetSlotIndex": 6,
+          "initialOffsetM": 17632,
+          "phaseFrac": 0.8971,
+          "speedMps": 4.3,
+          "dwellSec": 20
         }
       ]
     },
@@ -27668,24 +28416,79 @@
         {
           "id": "KOTA-BOGOR-15-F1",
           "code": "KOTABOGO-1",
-          "plateNumber": "B 7065 ANG",
+          "plateNumber": "F 7427 ANG",
           "corridorCode": "KOTA-BOGOR-15",
           "fleetSlotIndex": 0,
           "initialOffsetM": 1829,
           "phaseFrac": 0.04,
-          "speedMps": 6.6,
-          "dwellSec": 33
+          "speedMps": 7.8,
+          "dwellSec": 52
         },
         {
           "id": "KOTA-BOGOR-15-F2",
           "code": "KOTABOGO-2",
-          "plateNumber": "B 7066 ANG",
+          "plateNumber": "F 7646 ANG",
           "corridorCode": "KOTA-BOGOR-15",
           "fleetSlotIndex": 1,
-          "initialOffsetM": 1829,
-          "phaseFrac": 0.54,
-          "speedMps": 7.02,
-          "dwellSec": 42
+          "initialOffsetM": 8362,
+          "phaseFrac": 0.1829,
+          "speedMps": 4.3,
+          "dwellSec": 36
+        },
+        {
+          "id": "KOTA-BOGOR-15-F3",
+          "code": "KOTABOGO-3",
+          "plateNumber": "F 7865 ANG",
+          "corridorCode": "KOTA-BOGOR-15",
+          "fleetSlotIndex": 2,
+          "initialOffsetM": 14894,
+          "phaseFrac": 0.3257,
+          "speedMps": 5,
+          "dwellSec": 20
+        },
+        {
+          "id": "KOTA-BOGOR-15-F4",
+          "code": "KOTABOGO-4",
+          "plateNumber": "F 8084 ANG",
+          "corridorCode": "KOTA-BOGOR-15",
+          "fleetSlotIndex": 3,
+          "initialOffsetM": 21427,
+          "phaseFrac": 0.4686,
+          "speedMps": 9.1,
+          "dwellSec": 44
+        },
+        {
+          "id": "KOTA-BOGOR-15-F5",
+          "code": "KOTABOGO-5",
+          "plateNumber": "F 8303 ANG",
+          "corridorCode": "KOTA-BOGOR-15",
+          "fleetSlotIndex": 4,
+          "initialOffsetM": 5095,
+          "phaseFrac": 0.6114,
+          "speedMps": 7.1,
+          "dwellSec": 28
+        },
+        {
+          "id": "KOTA-BOGOR-15-F6",
+          "code": "KOTABOGO-6",
+          "plateNumber": "F 8522 ANG",
+          "corridorCode": "KOTA-BOGOR-15",
+          "fleetSlotIndex": 5,
+          "initialOffsetM": 11628,
+          "phaseFrac": 0.7543,
+          "speedMps": 6.4,
+          "dwellSec": 52
+        },
+        {
+          "id": "KOTA-BOGOR-15-F7",
+          "code": "KOTABOGO-7",
+          "plateNumber": "F 8741 ANG",
+          "corridorCode": "KOTA-BOGOR-15",
+          "fleetSlotIndex": 6,
+          "initialOffsetM": 18161,
+          "phaseFrac": 0.8971,
+          "speedMps": 9.9,
+          "dwellSec": 36
         }
       ]
     },
@@ -28213,24 +29016,79 @@
         {
           "id": "KOTA-BOGOR-16-F1",
           "code": "KOTABOGO-1",
-          "plateNumber": "B 7070 ANG",
+          "plateNumber": "F 7938 ANG",
           "corridorCode": "KOTA-BOGOR-16",
           "fleetSlotIndex": 0,
           "initialOffsetM": 1779,
           "phaseFrac": 0.04,
-          "speedMps": 5.76,
-          "dwellSec": 42
+          "speedMps": 6.4,
+          "dwellSec": 28
         },
         {
           "id": "KOTA-BOGOR-16-F2",
           "code": "KOTABOGO-2",
-          "plateNumber": "B 7071 ANG",
+          "plateNumber": "F 8157 ANG",
           "corridorCode": "KOTA-BOGOR-16",
           "fleetSlotIndex": 1,
-          "initialOffsetM": 1779,
-          "phaseFrac": 0.54,
-          "speedMps": 6.18,
-          "dwellSec": 51
+          "initialOffsetM": 8131,
+          "phaseFrac": 0.1829,
+          "speedMps": 9.9,
+          "dwellSec": 52
+        },
+        {
+          "id": "KOTA-BOGOR-16-F3",
+          "code": "KOTABOGO-3",
+          "plateNumber": "F 8376 ANG",
+          "corridorCode": "KOTA-BOGOR-16",
+          "fleetSlotIndex": 2,
+          "initialOffsetM": 14483,
+          "phaseFrac": 0.3257,
+          "speedMps": 3.6,
+          "dwellSec": 36
+        },
+        {
+          "id": "KOTA-BOGOR-16-F4",
+          "code": "KOTABOGO-4",
+          "plateNumber": "F 8595 ANG",
+          "corridorCode": "KOTA-BOGOR-16",
+          "fleetSlotIndex": 3,
+          "initialOffsetM": 20835,
+          "phaseFrac": 0.4686,
+          "speedMps": 7.8,
+          "dwellSec": 20
+        },
+        {
+          "id": "KOTA-BOGOR-16-F5",
+          "code": "KOTABOGO-5",
+          "plateNumber": "F 8814 ANG",
+          "corridorCode": "KOTA-BOGOR-16",
+          "fleetSlotIndex": 4,
+          "initialOffsetM": 4955,
+          "phaseFrac": 0.6114,
+          "speedMps": 4.3,
+          "dwellSec": 44
+        },
+        {
+          "id": "KOTA-BOGOR-16-F6",
+          "code": "KOTABOGO-6",
+          "plateNumber": "F 9033 ANG",
+          "corridorCode": "KOTA-BOGOR-16",
+          "fleetSlotIndex": 5,
+          "initialOffsetM": 11307,
+          "phaseFrac": 0.7543,
+          "speedMps": 5,
+          "dwellSec": 28
+        },
+        {
+          "id": "KOTA-BOGOR-16-F7",
+          "code": "KOTABOGO-7",
+          "plateNumber": "F 9252 ANG",
+          "corridorCode": "KOTA-BOGOR-16",
+          "fleetSlotIndex": 6,
+          "initialOffsetM": 17659,
+          "phaseFrac": 0.8971,
+          "speedMps": 9.1,
+          "dwellSec": 52
         }
       ]
     },
@@ -28734,24 +29592,79 @@
         {
           "id": "KOTA-BOGOR-17-F1",
           "code": "KOTABOGO-1",
-          "plateNumber": "B 7075 ANG",
+          "plateNumber": "F 8449 ANG",
           "corridorCode": "KOTA-BOGOR-17",
           "fleetSlotIndex": 0,
           "initialOffsetM": 1312,
           "phaseFrac": 0.04,
-          "speedMps": 4.92,
-          "dwellSec": 51
+          "speedMps": 5,
+          "dwellSec": 44
         },
         {
           "id": "KOTA-BOGOR-17-F2",
           "code": "KOTABOGO-2",
-          "plateNumber": "B 7076 ANG",
+          "plateNumber": "F 8668 ANG",
           "corridorCode": "KOTA-BOGOR-17",
           "fleetSlotIndex": 1,
-          "initialOffsetM": 1312,
-          "phaseFrac": 0.54,
-          "speedMps": 5.34,
-          "dwellSec": 24
+          "initialOffsetM": 5996,
+          "phaseFrac": 0.1829,
+          "speedMps": 9.1,
+          "dwellSec": 28
+        },
+        {
+          "id": "KOTA-BOGOR-17-F3",
+          "code": "KOTABOGO-3",
+          "plateNumber": "F 8887 ANG",
+          "corridorCode": "KOTA-BOGOR-17",
+          "fleetSlotIndex": 2,
+          "initialOffsetM": 10680,
+          "phaseFrac": 0.3257,
+          "speedMps": 7.1,
+          "dwellSec": 52
+        },
+        {
+          "id": "KOTA-BOGOR-17-F4",
+          "code": "KOTABOGO-4",
+          "plateNumber": "F 9106 ANG",
+          "corridorCode": "KOTA-BOGOR-17",
+          "fleetSlotIndex": 3,
+          "initialOffsetM": 15364,
+          "phaseFrac": 0.4686,
+          "speedMps": 6.4,
+          "dwellSec": 36
+        },
+        {
+          "id": "KOTA-BOGOR-17-F5",
+          "code": "KOTABOGO-5",
+          "plateNumber": "F 9325 ANG",
+          "corridorCode": "KOTA-BOGOR-17",
+          "fleetSlotIndex": 4,
+          "initialOffsetM": 3654,
+          "phaseFrac": 0.6114,
+          "speedMps": 9.9,
+          "dwellSec": 20
+        },
+        {
+          "id": "KOTA-BOGOR-17-F6",
+          "code": "KOTABOGO-6",
+          "plateNumber": "F 9544 ANG",
+          "corridorCode": "KOTA-BOGOR-17",
+          "fleetSlotIndex": 5,
+          "initialOffsetM": 8338,
+          "phaseFrac": 0.7543,
+          "speedMps": 3.6,
+          "dwellSec": 44
+        },
+        {
+          "id": "KOTA-BOGOR-17-F7",
+          "code": "KOTABOGO-7",
+          "plateNumber": "F 9763 ANG",
+          "corridorCode": "KOTA-BOGOR-17",
+          "fleetSlotIndex": 6,
+          "initialOffsetM": 13022,
+          "phaseFrac": 0.8971,
+          "speedMps": 7.8,
+          "dwellSec": 28
         }
       ]
     },
@@ -29373,24 +30286,79 @@
         {
           "id": "KOTA-BOGOR-18-F1",
           "code": "KOTABOGO-1",
-          "plateNumber": "B 7080 ANG",
+          "plateNumber": "F 8960 ANG",
           "corridorCode": "KOTA-BOGOR-18",
           "fleetSlotIndex": 0,
           "initialOffsetM": 1050,
           "phaseFrac": 0.04,
-          "speedMps": 7.02,
-          "dwellSec": 24
+          "speedMps": 3.6,
+          "dwellSec": 20
         },
         {
           "id": "KOTA-BOGOR-18-F2",
           "code": "KOTABOGO-2",
-          "plateNumber": "B 7081 ANG",
+          "plateNumber": "F 9179 ANG",
           "corridorCode": "KOTA-BOGOR-18",
           "fleetSlotIndex": 1,
-          "initialOffsetM": 1050,
-          "phaseFrac": 0.54,
-          "speedMps": 4.5,
-          "dwellSec": 33
+          "initialOffsetM": 4801,
+          "phaseFrac": 0.1829,
+          "speedMps": 7.8,
+          "dwellSec": 44
+        },
+        {
+          "id": "KOTA-BOGOR-18-F3",
+          "code": "KOTABOGO-3",
+          "plateNumber": "F 9398 ANG",
+          "corridorCode": "KOTA-BOGOR-18",
+          "fleetSlotIndex": 2,
+          "initialOffsetM": 8553,
+          "phaseFrac": 0.3257,
+          "speedMps": 4.3,
+          "dwellSec": 28
+        },
+        {
+          "id": "KOTA-BOGOR-18-F4",
+          "code": "KOTABOGO-4",
+          "plateNumber": "F 9617 ANG",
+          "corridorCode": "KOTA-BOGOR-18",
+          "fleetSlotIndex": 3,
+          "initialOffsetM": 12304,
+          "phaseFrac": 0.4686,
+          "speedMps": 5,
+          "dwellSec": 52
+        },
+        {
+          "id": "KOTA-BOGOR-18-F5",
+          "code": "KOTABOGO-5",
+          "plateNumber": "F 9836 ANG",
+          "corridorCode": "KOTA-BOGOR-18",
+          "fleetSlotIndex": 4,
+          "initialOffsetM": 2926,
+          "phaseFrac": 0.6114,
+          "speedMps": 9.1,
+          "dwellSec": 36
+        },
+        {
+          "id": "KOTA-BOGOR-18-F6",
+          "code": "KOTABOGO-6",
+          "plateNumber": "F 1155 ANG",
+          "corridorCode": "KOTA-BOGOR-18",
+          "fleetSlotIndex": 5,
+          "initialOffsetM": 6677,
+          "phaseFrac": 0.7543,
+          "speedMps": 7.1,
+          "dwellSec": 20
+        },
+        {
+          "id": "KOTA-BOGOR-18-F7",
+          "code": "KOTABOGO-7",
+          "plateNumber": "F 1374 ANG",
+          "corridorCode": "KOTA-BOGOR-18",
+          "fleetSlotIndex": 6,
+          "initialOffsetM": 10428,
+          "phaseFrac": 0.8971,
+          "speedMps": 6.4,
+          "dwellSec": 44
         }
       ]
     },
@@ -29970,24 +30938,79 @@
         {
           "id": "KOTA-BOGOR-19-F1",
           "code": "KOTABOGO-1",
-          "plateNumber": "B 7085 ANG",
+          "plateNumber": "F 9471 ANG",
           "corridorCode": "KOTA-BOGOR-19",
           "fleetSlotIndex": 0,
           "initialOffsetM": 1572,
           "phaseFrac": 0.04,
-          "speedMps": 6.18,
-          "dwellSec": 33
+          "speedMps": 7.1,
+          "dwellSec": 36
         },
         {
           "id": "KOTA-BOGOR-19-F2",
           "code": "KOTABOGO-2",
-          "plateNumber": "B 7086 ANG",
+          "plateNumber": "F 9690 ANG",
           "corridorCode": "KOTA-BOGOR-19",
           "fleetSlotIndex": 1,
-          "initialOffsetM": 1572,
-          "phaseFrac": 0.54,
-          "speedMps": 6.6,
-          "dwellSec": 42
+          "initialOffsetM": 7186,
+          "phaseFrac": 0.1829,
+          "speedMps": 6.4,
+          "dwellSec": 20
+        },
+        {
+          "id": "KOTA-BOGOR-19-F3",
+          "code": "KOTABOGO-3",
+          "plateNumber": "F 9909 ANG",
+          "corridorCode": "KOTA-BOGOR-19",
+          "fleetSlotIndex": 2,
+          "initialOffsetM": 12800,
+          "phaseFrac": 0.3257,
+          "speedMps": 9.9,
+          "dwellSec": 44
+        },
+        {
+          "id": "KOTA-BOGOR-19-F4",
+          "code": "KOTABOGO-4",
+          "plateNumber": "F 1228 ANG",
+          "corridorCode": "KOTA-BOGOR-19",
+          "fleetSlotIndex": 3,
+          "initialOffsetM": 18414,
+          "phaseFrac": 0.4686,
+          "speedMps": 3.6,
+          "dwellSec": 28
+        },
+        {
+          "id": "KOTA-BOGOR-19-F5",
+          "code": "KOTABOGO-5",
+          "plateNumber": "F 1447 ANG",
+          "corridorCode": "KOTA-BOGOR-19",
+          "fleetSlotIndex": 4,
+          "initialOffsetM": 4379,
+          "phaseFrac": 0.6114,
+          "speedMps": 7.8,
+          "dwellSec": 52
+        },
+        {
+          "id": "KOTA-BOGOR-19-F6",
+          "code": "KOTABOGO-6",
+          "plateNumber": "F 1666 ANG",
+          "corridorCode": "KOTA-BOGOR-19",
+          "fleetSlotIndex": 5,
+          "initialOffsetM": 9993,
+          "phaseFrac": 0.7543,
+          "speedMps": 4.3,
+          "dwellSec": 36
+        },
+        {
+          "id": "KOTA-BOGOR-19-F7",
+          "code": "KOTABOGO-7",
+          "plateNumber": "F 1885 ANG",
+          "corridorCode": "KOTA-BOGOR-19",
+          "fleetSlotIndex": 6,
+          "initialOffsetM": 15607,
+          "phaseFrac": 0.8971,
+          "speedMps": 5,
+          "dwellSec": 20
         }
       ]
     },
@@ -30553,24 +31576,79 @@
         {
           "id": "KOTA-BOGOR-20-F1",
           "code": "KOTABOGO-1",
-          "plateNumber": "B 7090 ANG",
+          "plateNumber": "F 1082 ANG",
           "corridorCode": "KOTA-BOGOR-20",
           "fleetSlotIndex": 0,
           "initialOffsetM": 1745,
           "phaseFrac": 0.04,
-          "speedMps": 5.34,
-          "dwellSec": 42
+          "speedMps": 4.3,
+          "dwellSec": 52
         },
         {
           "id": "KOTA-BOGOR-20-F2",
           "code": "KOTABOGO-2",
-          "plateNumber": "B 7091 ANG",
+          "plateNumber": "F 1301 ANG",
           "corridorCode": "KOTA-BOGOR-20",
           "fleetSlotIndex": 1,
-          "initialOffsetM": 1745,
-          "phaseFrac": 0.54,
-          "speedMps": 5.76,
-          "dwellSec": 51
+          "initialOffsetM": 7977,
+          "phaseFrac": 0.1829,
+          "speedMps": 5,
+          "dwellSec": 36
+        },
+        {
+          "id": "KOTA-BOGOR-20-F3",
+          "code": "KOTABOGO-3",
+          "plateNumber": "F 1520 ANG",
+          "corridorCode": "KOTA-BOGOR-20",
+          "fleetSlotIndex": 2,
+          "initialOffsetM": 14208,
+          "phaseFrac": 0.3257,
+          "speedMps": 9.1,
+          "dwellSec": 20
+        },
+        {
+          "id": "KOTA-BOGOR-20-F4",
+          "code": "KOTABOGO-4",
+          "plateNumber": "F 1739 ANG",
+          "corridorCode": "KOTA-BOGOR-20",
+          "fleetSlotIndex": 3,
+          "initialOffsetM": 20440,
+          "phaseFrac": 0.4686,
+          "speedMps": 7.1,
+          "dwellSec": 44
+        },
+        {
+          "id": "KOTA-BOGOR-20-F5",
+          "code": "KOTABOGO-5",
+          "plateNumber": "F 1958 ANG",
+          "corridorCode": "KOTA-BOGOR-20",
+          "fleetSlotIndex": 4,
+          "initialOffsetM": 4861,
+          "phaseFrac": 0.6114,
+          "speedMps": 6.4,
+          "dwellSec": 28
+        },
+        {
+          "id": "KOTA-BOGOR-20-F6",
+          "code": "KOTABOGO-6",
+          "plateNumber": "F 2177 ANG",
+          "corridorCode": "KOTA-BOGOR-20",
+          "fleetSlotIndex": 5,
+          "initialOffsetM": 11092,
+          "phaseFrac": 0.7543,
+          "speedMps": 9.9,
+          "dwellSec": 52
+        },
+        {
+          "id": "KOTA-BOGOR-20-F7",
+          "code": "KOTABOGO-7",
+          "plateNumber": "F 2396 ANG",
+          "corridorCode": "KOTA-BOGOR-20",
+          "fleetSlotIndex": 6,
+          "initialOffsetM": 17324,
+          "phaseFrac": 0.8971,
+          "speedMps": 3.6,
+          "dwellSec": 36
         }
       ]
     },
@@ -31138,24 +32216,79 @@
         {
           "id": "KOTA-BOGOR-21-F1",
           "code": "KOTABOGO-1",
-          "plateNumber": "B 7095 ANG",
+          "plateNumber": "F 1593 ANG",
           "corridorCode": "KOTA-BOGOR-21",
           "fleetSlotIndex": 0,
           "initialOffsetM": 1327,
           "phaseFrac": 0.04,
-          "speedMps": 4.5,
-          "dwellSec": 51
+          "speedMps": 9.9,
+          "dwellSec": 28
         },
         {
           "id": "KOTA-BOGOR-21-F2",
           "code": "KOTABOGO-2",
-          "plateNumber": "B 7096 ANG",
+          "plateNumber": "F 1812 ANG",
           "corridorCode": "KOTA-BOGOR-21",
           "fleetSlotIndex": 1,
-          "initialOffsetM": 1327,
-          "phaseFrac": 0.54,
-          "speedMps": 4.92,
-          "dwellSec": 24
+          "initialOffsetM": 6068,
+          "phaseFrac": 0.1829,
+          "speedMps": 3.6,
+          "dwellSec": 52
+        },
+        {
+          "id": "KOTA-BOGOR-21-F3",
+          "code": "KOTABOGO-3",
+          "plateNumber": "F 2031 ANG",
+          "corridorCode": "KOTA-BOGOR-21",
+          "fleetSlotIndex": 2,
+          "initialOffsetM": 10808,
+          "phaseFrac": 0.3257,
+          "speedMps": 7.8,
+          "dwellSec": 36
+        },
+        {
+          "id": "KOTA-BOGOR-21-F4",
+          "code": "KOTABOGO-4",
+          "plateNumber": "F 2250 ANG",
+          "corridorCode": "KOTA-BOGOR-21",
+          "fleetSlotIndex": 3,
+          "initialOffsetM": 15548,
+          "phaseFrac": 0.4686,
+          "speedMps": 4.3,
+          "dwellSec": 20
+        },
+        {
+          "id": "KOTA-BOGOR-21-F5",
+          "code": "KOTABOGO-5",
+          "plateNumber": "F 2469 ANG",
+          "corridorCode": "KOTA-BOGOR-21",
+          "fleetSlotIndex": 4,
+          "initialOffsetM": 3697,
+          "phaseFrac": 0.6114,
+          "speedMps": 5,
+          "dwellSec": 44
+        },
+        {
+          "id": "KOTA-BOGOR-21-F6",
+          "code": "KOTABOGO-6",
+          "plateNumber": "F 2688 ANG",
+          "corridorCode": "KOTA-BOGOR-21",
+          "fleetSlotIndex": 5,
+          "initialOffsetM": 8438,
+          "phaseFrac": 0.7543,
+          "speedMps": 9.1,
+          "dwellSec": 28
+        },
+        {
+          "id": "KOTA-BOGOR-21-F7",
+          "code": "KOTABOGO-7",
+          "plateNumber": "F 2907 ANG",
+          "corridorCode": "KOTA-BOGOR-21",
+          "fleetSlotIndex": 6,
+          "initialOffsetM": 13178,
+          "phaseFrac": 0.8971,
+          "speedMps": 7.1,
+          "dwellSec": 52
         }
       ]
     },
@@ -31589,24 +32722,79 @@
         {
           "id": "KOTA-BOGOR-22-F1",
           "code": "KOTABOGO-1",
-          "plateNumber": "B 7100 ANG",
+          "plateNumber": "F 2104 ANG",
           "corridorCode": "KOTA-BOGOR-22",
           "fleetSlotIndex": 0,
           "initialOffsetM": 659,
           "phaseFrac": 0.04,
-          "speedMps": 6.6,
-          "dwellSec": 24
+          "speedMps": 9.1,
+          "dwellSec": 44
         },
         {
           "id": "KOTA-BOGOR-22-F2",
           "code": "KOTABOGO-2",
-          "plateNumber": "B 7101 ANG",
+          "plateNumber": "F 2323 ANG",
           "corridorCode": "KOTA-BOGOR-22",
           "fleetSlotIndex": 1,
-          "initialOffsetM": 659,
-          "phaseFrac": 0.54,
-          "speedMps": 7.02,
-          "dwellSec": 33
+          "initialOffsetM": 3014,
+          "phaseFrac": 0.1829,
+          "speedMps": 7.1,
+          "dwellSec": 28
+        },
+        {
+          "id": "KOTA-BOGOR-22-F3",
+          "code": "KOTABOGO-3",
+          "plateNumber": "F 2542 ANG",
+          "corridorCode": "KOTA-BOGOR-22",
+          "fleetSlotIndex": 2,
+          "initialOffsetM": 5369,
+          "phaseFrac": 0.3257,
+          "speedMps": 6.4,
+          "dwellSec": 52
+        },
+        {
+          "id": "KOTA-BOGOR-22-F4",
+          "code": "KOTABOGO-4",
+          "plateNumber": "F 2761 ANG",
+          "corridorCode": "KOTA-BOGOR-22",
+          "fleetSlotIndex": 3,
+          "initialOffsetM": 7724,
+          "phaseFrac": 0.4686,
+          "speedMps": 9.9,
+          "dwellSec": 36
+        },
+        {
+          "id": "KOTA-BOGOR-22-F5",
+          "code": "KOTABOGO-5",
+          "plateNumber": "F 2980 ANG",
+          "corridorCode": "KOTA-BOGOR-22",
+          "fleetSlotIndex": 4,
+          "initialOffsetM": 1837,
+          "phaseFrac": 0.6114,
+          "speedMps": 3.6,
+          "dwellSec": 20
+        },
+        {
+          "id": "KOTA-BOGOR-22-F6",
+          "code": "KOTABOGO-6",
+          "plateNumber": "F 3199 ANG",
+          "corridorCode": "KOTA-BOGOR-22",
+          "fleetSlotIndex": 5,
+          "initialOffsetM": 4192,
+          "phaseFrac": 0.7543,
+          "speedMps": 7.8,
+          "dwellSec": 44
+        },
+        {
+          "id": "KOTA-BOGOR-22-F7",
+          "code": "KOTABOGO-7",
+          "plateNumber": "F 3418 ANG",
+          "corridorCode": "KOTA-BOGOR-22",
+          "fleetSlotIndex": 6,
+          "initialOffsetM": 6547,
+          "phaseFrac": 0.8971,
+          "speedMps": 4.3,
+          "dwellSec": 28
         }
       ]
     },
@@ -32064,24 +33252,79 @@
         {
           "id": "KOTA-BOGOR-23-F1",
           "code": "KOTABOGO-1",
-          "plateNumber": "B 7105 ANG",
+          "plateNumber": "F 2615 ANG",
           "corridorCode": "KOTA-BOGOR-23",
           "fleetSlotIndex": 0,
           "initialOffsetM": 999,
           "phaseFrac": 0.04,
-          "speedMps": 5.76,
-          "dwellSec": 33
+          "speedMps": 7.8,
+          "dwellSec": 20
         },
         {
           "id": "KOTA-BOGOR-23-F2",
           "code": "KOTABOGO-2",
-          "plateNumber": "B 7106 ANG",
+          "plateNumber": "F 2834 ANG",
           "corridorCode": "KOTA-BOGOR-23",
           "fleetSlotIndex": 1,
-          "initialOffsetM": 999,
-          "phaseFrac": 0.54,
-          "speedMps": 6.18,
-          "dwellSec": 42
+          "initialOffsetM": 4567,
+          "phaseFrac": 0.1829,
+          "speedMps": 4.3,
+          "dwellSec": 44
+        },
+        {
+          "id": "KOTA-BOGOR-23-F3",
+          "code": "KOTABOGO-3",
+          "plateNumber": "F 3053 ANG",
+          "corridorCode": "KOTA-BOGOR-23",
+          "fleetSlotIndex": 2,
+          "initialOffsetM": 8135,
+          "phaseFrac": 0.3257,
+          "speedMps": 5,
+          "dwellSec": 28
+        },
+        {
+          "id": "KOTA-BOGOR-23-F4",
+          "code": "KOTABOGO-4",
+          "plateNumber": "F 3272 ANG",
+          "corridorCode": "KOTA-BOGOR-23",
+          "fleetSlotIndex": 3,
+          "initialOffsetM": 11703,
+          "phaseFrac": 0.4686,
+          "speedMps": 9.1,
+          "dwellSec": 52
+        },
+        {
+          "id": "KOTA-BOGOR-23-F5",
+          "code": "KOTABOGO-5",
+          "plateNumber": "F 3491 ANG",
+          "corridorCode": "KOTA-BOGOR-23",
+          "fleetSlotIndex": 4,
+          "initialOffsetM": 2783,
+          "phaseFrac": 0.6114,
+          "speedMps": 7.1,
+          "dwellSec": 36
+        },
+        {
+          "id": "KOTA-BOGOR-23-F6",
+          "code": "KOTABOGO-6",
+          "plateNumber": "F 3710 ANG",
+          "corridorCode": "KOTA-BOGOR-23",
+          "fleetSlotIndex": 5,
+          "initialOffsetM": 6351,
+          "phaseFrac": 0.7543,
+          "speedMps": 6.4,
+          "dwellSec": 20
+        },
+        {
+          "id": "KOTA-BOGOR-23-F7",
+          "code": "KOTABOGO-7",
+          "plateNumber": "F 3929 ANG",
+          "corridorCode": "KOTA-BOGOR-23",
+          "fleetSlotIndex": 6,
+          "initialOffsetM": 9919,
+          "phaseFrac": 0.8971,
+          "speedMps": 9.9,
+          "dwellSec": 44
         }
       ]
     },

@@ -33,6 +33,7 @@ export function buildSearahReplanOptions(params: {
   simClockSec: number;
   wibMinutes?: number;
   consecutiveMissedCount: number;
+  excludeVehicleId?: string;
 }): SearahReplanResult {
   const {
     passengerPos,
@@ -73,7 +74,7 @@ export function buildSearahReplanOptions(params: {
         simClockSec,
         wibMin,
         minEta
-      );
+      ).filter((u) => u.vehicle.id !== params.excludeVehicleId);
       const isForward = snapOrigin.distanceAlongRouteM + 120 < activeLeg.alightingDistanceAlongM;
       const isCloser =
         haversineLatLng(activeLeg.alightingPoint, destination) <
@@ -115,10 +116,20 @@ export function buildSearahReplanOptions(params: {
     config,
     includeTransfersWhenDirectExists: true,
     searahOnly: true,
+    simClockSec,
   });
 
   const usedKeys = new Set(options.map((o) => o.legs.map((l) => l.routeId).join(">")));
-  for (const item of alt) {
+  const altSorted = alt
+    .map((item) => {
+      const l0 = item.legs[0];
+      if (l0 && l0.nearestVehicle?.vehicle.id === params.excludeVehicleId) {
+        return { ...item, legs: [{ ...l0, nearestVehicle: null }, ...item.legs.slice(1)] };
+      }
+      return item;
+    })
+    .sort((a, b) => (a.legs[0]?.nearestVehicle ? 0 : 1) - (b.legs[0]?.nearestVehicle ? 0 : 1));
+  for (const item of altSorted) {
     const key = item.legs.map((l) => l.routeId).join(">");
     if (usedKeys.has(key)) continue;
     usedKeys.add(key);

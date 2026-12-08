@@ -12,7 +12,7 @@ export function HowItWorksSection() {
         <div className="grid gap-4 md:grid-cols-3">
           {HOW_IT_WORKS_STEPS.map((item) => (
             <Card key={item.step} className="space-y-3 p-6">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-pill bg-primary text-sm font-bold text-surface tabular-nums">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-sm bg-primary text-sm font-bold text-surface tabular-nums">
                 {item.step}
               </span>
               <h3 className="text-h3 font-bold text-ink">{item.title}</h3>

@@ -13,7 +13,7 @@ import { haversineLatLng } from "./geoDistance";
 import { getWibMinutesOfDay } from "./operatingHours";
 import { angularDiffDeg, buildTimingComparison, createInitialPickupSession, ingestPassengerGps } from "./pickupHelpers";
 import { buildSearahReplanOptions } from "./pickupReplan";
-import { slicePolyline } from "./polylineSample";
+import { slicePolyline, samplePointAlongPolyline } from "./polylineSample";
 import { snapPointToPolyline } from "./polylineSnap";
 
 export { applyManualBoarding, createInitialPickupSession } from "./pickupHelpers";
@@ -44,14 +44,44 @@ function stepAboardPhase(
   const passengerPos: LatLng = { lat: smoothed.lat, lng: smoothed.lng };
   const notifications: PickupNotification[] = [];
 
-  const boardedVeh = vehicles.find((v) => v.id === session.trackedVehicleId) ?? session.trackedVehicle;
-  const speedMps = Math.max(4.5, boardedVeh?.speedMps ?? 5.6);
-  const distToPickupM = Math.round(haversineLatLng(passengerPos, leg.boardingPoint));
-  const distToAlightM = Math.round(haversineLatLng(passengerPos, leg.alightingPoint));
-  const remainAlongM = boardedVeh && boardedVeh.routeId === leg.routeId
-    ? Math.max(0, leg.alightingDistanceAlongM - boardedVeh.distanceAlongM)
-    : distToAlightM;
-  const effectiveDistM = Math.min(distToAlightM, Math.round(remainAlongM));
+  const isManualRide = session.trackedVehicleId?.startsWith("manual-ride-");
+  const realVeh = !isManualRide ? vehicles.find((v) => v.id === session.trackedVehicleId) : null;
+  const route = routes.find((r) => r.id === leg.routeId);
+  const speedMps = Math.max(4.8, (realVeh ?? session.trackedVehicle)?.speedMps ?? 6.2);
+  let trackedVeh = realVeh ?? session.trackedVehicle;
+  let remainAlongM: number;
+
+  if (isManualRide && trackedVeh && route) {
+    const nextDistAlong = Math.min(leg.alightingDistanceAlongM, trackedVeh.distanceAlongM + speedMps * input.dtSec);
+    const pt = samplePointAlongPolyline(route.polyline, nextDistAlong);
+    remainAlongM = Math.max(0, leg.alightingDistanceAlongM - nextDistAlong);
+    trackedVeh = {
+      ...trackedVeh,
+      lat: Number(pt.lat.toFixed(6)),
+      lng: Number(pt.lng.toFixed(6)),
+      heading: Number(pt.bearing.toFixed(1)),
+      distanceAlongM: Math.round(nextDistAlong),
+      speedMps,
+      recordedAt: new Date(simClockSec * 1000).toISOString(),
+    };
+  } else if (realVeh && realVeh.routeId === leg.routeId) {
+    remainAlongM = Math.max(0, leg.alightingDistanceAlongM - realVeh.distanceAlongM);
+  } else if (
+    realVeh &&
+    realVeh.routeId !== leg.routeId &&
+    (session.distanceToAlightM <= 250 ||
+      haversineLatLng({ lat: realVeh.lat, lng: realVeh.lng }, leg.alightingPoint) <= 150)
+  ) {
+    remainAlongM = 0;
+  } else {
+    remainAlongM = Math.max(0, session.distanceToAlightM - speedMps * input.dtSec);
+  }
+
+  const distToPickupM = trackedVeh
+    ? Math.round(haversineLatLng({ lat: trackedVeh.lat, lng: trackedVeh.lng }, leg.boardingPoint))
+    : Math.round(haversineLatLng(passengerPos, leg.boardingPoint));
+  const boardedVeh = trackedVeh;
+  const effectiveDistM = Math.round(remainAlongM);
   const etaAlightSec = Math.round(effectiveDistM / speedMps);
 
   if (effectiveDistM <= PICKUP_CONFIG.ALIGHT_HERE_RADIUS_M) {
@@ -82,8 +112,27 @@ function stepAboardPhase(
         ? `Lanjut jalan kaki ${session.itinerary.walkFromAlightDistanceM} m ke tujuan — Sampai!`
         : "Sampai di tujuan Anda.",
     });
+    const arrivedVeh = boardedVeh
+      ? {
+          ...boardedVeh,
+          lat: leg.alightingPoint.lat,
+          lng: leg.alightingPoint.lng,
+          speedMps: 0,
+          distanceAlongM: leg.alightingDistanceAlongM,
+        }
+      : null;
     return {
-      session: { ...session, status: "SELESAI", distanceToAlightM: 0, etaToAlightSeconds: 0, notifications },
+      session: {
+        ...session,
+        status: "SELESAI",
+        trackedVehicle: arrivedVeh,
+        etaSeconds: 0,
+        distanceToVehicleM: 0,
+        distanceToAlightM: 0,
+        etaToAlightSeconds: 0,
+        approachGeometry: [],
+        notifications,
+      },
       smoothedBuffer: nextBuffer,
     };
   }
@@ -138,7 +187,7 @@ export function stepPickupSession(input: SessionEngineInput): {
   if (session.status === "TERTINGGAL") {
     if (session.awaitingManualChoiceAfterMiss) return { session, smoothedBuffer: nextBuffer };
     const nextMissCount = session.consecutiveMissedCount + 1;
-    const replan = buildSearahReplanOptions({ passengerPos, destination, currentItinerary: session.itinerary, activeLegIndex: session.activeLegIndex, routes, pairs, vehicles, config: getAngGoConfig(), simClockSec, wibMinutes: wibMin, consecutiveMissedCount: nextMissCount });
+    const replan = buildSearahReplanOptions({ passengerPos, destination, currentItinerary: session.itinerary, activeLegIndex: session.activeLegIndex, routes, pairs, vehicles, config: getAngGoConfig(), simClockSec, wibMinutes: wibMin, consecutiveMissedCount: nextMissCount, excludeVehicleId: session.trackedVehicleId ?? undefined });
     return {
       session: {
         ...session,
@@ -154,7 +203,7 @@ export function stepPickupSession(input: SessionEngineInput): {
 
   if (session.status === "CARI_ULANG") {
     if (!session.awaitingManualChoiceAfterMiss && session.replanOptions[0]) {
-      const restarted = createInitialPickupSession({ itinerary: session.replanOptions[0], activeLegIndex: 0, passengerPos, routes, pairs, simClockSec, wibMinutes: wibMin, consecutiveMissedCount: session.consecutiveMissedCount });
+      const restarted = createInitialPickupSession({ itinerary: session.replanOptions[0], activeLegIndex: 0, passengerPos, routes, pairs, simClockSec, wibMinutes: wibMin, consecutiveMissedCount: session.consecutiveMissedCount, excludeVehicleId: session.trackedVehicleId ?? undefined });
       restarted.replanOptions = session.replanOptions;
       return { session: restarted, smoothedBuffer: nextBuffer };
     }
@@ -170,15 +219,16 @@ export function stepPickupSession(input: SessionEngineInput): {
   const onRoute = corridorDistM <= PICKUP_CONFIG.RADIUS_DI_JALUR;
   const walkSec = onRoute ? 0 : Math.round(distToPickupM / PLANNER_CONFIG.DEFAULT_WALK_MPS);
 
-  const trackedSeed = pair?.vehicles.find((s) => s.id === session.trackedVehicleId) ?? pair?.vehicles[0];
+  const trackedSeed = session.trackedVehicleId ? pair?.vehicles.find((s) => s.id === session.trackedVehicleId) : undefined;
   const trackedVeh = vehicles.find((v) => v.id === session.trackedVehicleId) ?? null;
   let etaSec: number | null = null;
   if (trackedSeed && pair && (trackedVeh?.operationalAlpha ?? 1) > 0.05) {
-    const justPassed = Boolean(trackedVeh && trackedVeh.routeId === leg.routeId && trackedVeh.distanceAlongM > leg.boardingDistanceAlongM && trackedVeh.distanceAlongM - leg.boardingDistanceAlongM <= 450);
+    const justPassed = Boolean(trackedVeh && trackedVeh.routeId === leg.routeId && trackedVeh.distanceAlongM > leg.boardingDistanceAlongM);
     etaSec = justPassed ? 0 : predictVehicleArrivalSec(trackedSeed, pair, leg.routeId, leg.boardingDistanceAlongM, simClockSec, wibMin);
   }
 
-  const nextApproaching = pair ? findApproachingFromSimulator(pair, leg.routeId, leg.boardingDistanceAlongM, simClockSec, wibMin, (etaSec ?? 0) + 15) : [];
+  const nextApproaching = (pair ? findApproachingFromSimulator(pair, leg.routeId, leg.boardingDistanceAlongM, simClockSec, wibMin, (etaSec ?? 0) + 15) : [])
+    .filter((a) => a.vehicle.id !== session.trackedVehicleId);
   const deltaPassedM = trackedVeh && trackedVeh.routeId === leg.routeId ? trackedVeh.distanceAlongM - leg.boardingDistanceAlongM : -1;
 
   const passengerKmh = smoothed.speedMps * 3.6;
@@ -192,6 +242,14 @@ export function stepPickupSession(input: SessionEngineInput): {
   };
 
   const matchingOnPlan = vehicles.find((v) => v.routeId === leg.routeId && (v.operationalAlpha ?? 1) > 0.05 && isMovingWith(v));
+  const flippedOpposite = Boolean(
+    trackedVeh &&
+    route &&
+    trackedVeh.routeId !== leg.routeId &&
+    leg.boardingDistanceAlongM >= route.totalLengthM - 400 &&
+    trackedVeh.distanceAlongM <= 400 &&
+    !matchingOnPlan
+  );
   const nextOverlap = accepted && matchingOnPlan ? session.boardingOverlapSec + dtSec : 0;
   if (matchingOnPlan && nextOverlap >= PICKUP_CONFIG.DURASI_BERSAMA) {
     notifications.push({
@@ -226,12 +284,12 @@ export function stepPickupSession(input: SessionEngineInput): {
 
   let atStopDwellSec = session.atStopDwellSec;
   let missedGraceSec = session.missedGraceSec;
-  const arrivedOrPassing = trackedVeh !== null && ((etaSec !== null && etaSec <= 1) || (deltaPassedM >= 0 && deltaPassedM <= 450));
+  const arrivedOrPassing = trackedVeh !== null && ((etaSec !== null && etaSec <= 1) || deltaPassedM >= 0 || flippedOpposite);
   if (arrivedOrPassing && distToPickupM > PICKUP_CONFIG.RADIUS_NAIK && (passengerKmh < 2 || distToPickupM >= session.distancePassengerToPickupM - 0.5)) {
     atStopDwellSec += dtSec;
   } else if (!arrivedOrPassing) atStopDwellSec = 0;
 
-  if (atStopDwellSec >= PICKUP_CONFIG.DURASI_DIAM || (deltaPassedM > PICKUP_CONFIG.JARAK_LEWAT && deltaPassedM <= 450 && !matchingOnPlan)) {
+  if (atStopDwellSec >= PICKUP_CONFIG.DURASI_DIAM || ((deltaPassedM > PICKUP_CONFIG.JARAK_LEWAT || flippedOpposite) && !matchingOnPlan)) {
     missedGraceSec += dtSec;
   } else if (deltaPassedM < 0 && (etaSec ?? 99) > 2) missedGraceSec = 0;
 

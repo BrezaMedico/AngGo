@@ -41,7 +41,7 @@ export function RegionFilterChips({
           onClick={() => onChangeRegion("ALL")}
           aria-pressed={regionFilter === "ALL"}
           className={[
-            "inline-flex min-h-touch shrink-0 cursor-pointer items-center rounded-pill border px-3 text-xs font-bold transition-colors",
+            "inline-flex min-h-touch shrink-0 cursor-pointer items-center rounded-sm border px-3 text-xs font-bold transition-colors",
             regionFilter === "ALL"
               ? "border-primary bg-primary text-surface"
               : "border-accent bg-surface text-ink hover:bg-accent/25",
@@ -59,7 +59,7 @@ export function RegionFilterChips({
               onClick={() => onChangeRegion(reg.slug)}
               aria-pressed={active}
               className={[
-                "inline-flex min-h-touch shrink-0 cursor-pointer items-center gap-1 rounded-pill border px-3 text-xs font-bold transition-colors",
+                "inline-flex min-h-touch shrink-0 cursor-pointer items-center gap-1 rounded-sm border px-3 text-xs font-bold transition-colors",
                 active
                   ? "border-primary bg-primary text-surface"
                   : "border-accent bg-surface text-ink hover:bg-accent/25",

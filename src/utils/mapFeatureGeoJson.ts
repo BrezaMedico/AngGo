@@ -35,6 +35,50 @@ export function buildStopsGeoJson(
     ? pickupSession.itinerary.legs[pickupSession.activeLegIndex]
     : itinerary?.legs[0];
 
+  if (pickupSession) {
+    if (pickupSession.status === "SELESAI") {
+      const arrivedPt = destination ?? leg?.alightingPoint;
+      if (arrivedPt) {
+        features.push({
+          type: "Feature",
+          properties: {
+            kind: "destination",
+            label: `Sampai: ${destination?.label ?? leg?.alightingStopName ?? "Tujuan"}`,
+          },
+          geometry: { type: "Point", coordinates: [arrivedPt.lng, arrivedPt.lat] },
+        });
+      }
+      return { type: "FeatureCollection", features };
+    }
+    const isRiding = pickupSession.status === "SUDAH_NAIK" || pickupSession.status === "DI_PERJALANAN";
+    if (!isRiding && leg) {
+      features.push({
+        type: "Feature",
+        properties: {
+          kind: "boarding",
+          label: `Jemput ${leg.routeCode} (dari ${pickupSession.comingFromCompass})`,
+        },
+        geometry: { type: "Point", coordinates: [leg.boardingPoint.lng, leg.boardingPoint.lat] },
+      });
+      return { type: "FeatureCollection", features };
+    }
+    if (destination) {
+      features.push({
+        type: "Feature",
+        properties: { kind: "destination", label: destination.label ?? "Tujuan" },
+        geometry: { type: "Point", coordinates: [destination.lng, destination.lat] },
+      });
+    }
+    for (const t of itinerary?.transfers ?? (itinerary?.transfer ? [itinerary.transfer] : [])) {
+      features.push({
+        type: "Feature",
+        properties: { kind: "transfer", label: `Transit: ${t.name}` },
+        geometry: { type: "Point", coordinates: [t.lng, t.lat] },
+      });
+    }
+    return { type: "FeatureCollection", features };
+  }
+
   if (origin) {
     features.push({
       type: "Feature",
@@ -54,9 +98,7 @@ export function buildStopsGeoJson(
       type: "Feature",
       properties: {
         kind: "boarding",
-        label: pickupSession
-          ? `Jemput ${leg.routeCode} (dari ${pickupSession.comingFromCompass})`
-          : `Titik Jemput ${leg.routeCode}`,
+        label: `Titik Jemput ${leg.routeCode}`,
       },
       geometry: { type: "Point", coordinates: [leg.boardingPoint.lng, leg.boardingPoint.lat] },
     });

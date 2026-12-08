@@ -26,4 +26,7 @@ export const MAP_COLORS = {
   legPrimary: "#395B64",
   legSecondary: "#2C3333",
   walkLine: "#395B64",
+  routePassed: "#93C5FD",
+  routeRemaining: "#38BDF8",
+  routePickup: "#0EA5E9",
 } as const;

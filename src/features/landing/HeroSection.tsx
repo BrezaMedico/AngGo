@@ -34,7 +34,7 @@ export function HeroSection() {
           <Card className="space-y-4 p-6 shadow-md">
             <div className="flex items-center justify-between gap-2">
               <Badge tone="primary">{LANDING_HERO.previewRouteCode}</Badge>
-              <Badge tone="accent" live>
+              <Badge tone="accent">
                 {LANDING_HERO.previewEta}
               </Badge>
             </div>

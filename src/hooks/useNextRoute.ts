@@ -1,5 +1,6 @@
 "use client";
 
+import type React from "react";
 import { useCallback, useMemo, useState } from "react";
 import type { DemoPreset } from "@/constants/landmarks";
 import { routeService } from "@/services/routeService";
@@ -13,7 +14,8 @@ export function useNextRoute(
   routes: readonly RouteData[],
   vehicles: readonly VehicleSnapshot[],
   userGpsPos: LatLng | null,
-  is3DNav: boolean
+  is3DNav: boolean,
+  simClockRef?: React.RefObject<number>
 ) {
   const [originText, setOriginText] = useState("");
   const [destText, setDestText] = useState("");
@@ -27,26 +29,29 @@ export function useNextRoute(
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [alertRadiusM, setAlertRadiusM] = useState(300);
 
-  const runMatch = useCallback(async (orig: LatLng, dest: LatLng) => {
+  const runMatch = useCallback(async (orig: LatLng, dest: LatLng): Promise<MatchedItinerary | null> => {
     setMatching(true);
     setMatchError(null);
     setHasSearched(true);
     try {
+      const clockSec = simClockRef?.current || Math.floor(Date.now() / 1000);
       const { itineraries: found, nearestBoardingSuggestion, transitAlertRadiusM } =
-        await routeService.matchRoute(orig, dest);
+        await routeService.matchRoute(orig, dest, { simClockSec: clockSec });
       setItineraries(found);
       setNearestSuggestion(nearestBoardingSuggestion);
       setSelectedId(found[0]?.id ?? null);
       setAlertRadiusM(transitAlertRadiusM);
+      return found[0] ?? null;
     } catch (err) {
       setMatchError(err instanceof Error ? err.message : "Tidak dapat terhubung ke server AngGo.");
       setItineraries([]);
       setNearestSuggestion(null);
       setSelectedId(null);
+      return null;
     } finally {
       setMatching(false);
     }
-  }, []);
+  }, [simClockRef]);
 
   const pairs = useMemo(() => buildCorridorPairs(routes), [routes]);
 
@@ -89,20 +94,21 @@ export function useNextRoute(
     return probePos ? checkTransitProximity(probePos, liveSelectedItinerary, alertRadiusM) : null;
   }, [is3DNav, liveSelectedItinerary, vehicles, focusVehicleId, userGpsPos, alertRadiusM]);
 
-  const selectPreset = useCallback((preset: DemoPreset) => {
+  const selectPreset = useCallback((preset: DemoPreset): Promise<MatchedItinerary | null> => {
     setOrigin(preset.origin);
     setOriginText(preset.origin.label);
     setDestination(preset.destination);
     setDestText(preset.destination.label);
-    void runMatch(preset.origin, preset.destination);
+    return runMatch(preset.origin, preset.destination);
   }, [runMatch]);
 
-  const swapEndpoints = useCallback(() => {
+  const swapEndpoints = useCallback((): Promise<MatchedItinerary | null> => {
     setOrigin(destination);
     setDestination(origin);
     setOriginText(destText);
     setDestText(originText);
-    if (destination && origin) void runMatch(destination, origin);
+    if (destination && origin) return runMatch(destination, origin);
+    return Promise.resolve(null);
   }, [origin, destination, originText, destText, runMatch]);
 
   const clearSelection = useCallback(() => {

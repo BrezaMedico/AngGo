@@ -53,22 +53,21 @@ export function NearbyAngkotList({
   }
 
   if (itineraries.length === 0) return null;
+  const best = itineraries[0]!;
 
   return (
     <div className="space-y-2.5">
       <div className="flex items-center justify-between">
-        <h2 className="text-sm font-bold text-ink">Pilihan Rute ({itineraries.length})</h2>
-        <span className="text-xs font-medium text-primary">Urut waktu tercepat</span>
+        <h2 className="text-sm font-bold text-ink">Rute Terbaik</h2>
+        <span className="text-xs font-medium text-primary">Paling cepat &amp; efisien</span>
       </div>
 
-      {itineraries.map((item) => (
-        <AngkotCard
-          key={item.id}
-          itinerary={item}
-          selected={item.id === selectedId}
-          onSelect={() => onSelect(item.id)}
-        />
-      ))}
+      <AngkotCard
+        key={best.id}
+        itinerary={best}
+        selected={best.id === selectedId}
+        onSelect={() => onSelect(best.id)}
+      />
     </div>
   );
 }

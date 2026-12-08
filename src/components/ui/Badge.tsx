@@ -3,7 +3,6 @@ import React from "react";
 interface BadgeProps {
   children: React.ReactNode;
   tone?: "primary" | "ink" | "accent";
-  live?: boolean;
   className?: string;
 }
 
@@ -16,28 +15,18 @@ const TONE_MAP = {
 export function Badge({
   children,
   tone = "primary",
-  live = false,
   className = "",
 }: BadgeProps) {
   return (
     <span
       className={[
-        "inline-flex items-center gap-1.5 rounded-pill px-2.5 py-1 text-xs font-bold tabular-nums",
+        "inline-flex items-center gap-1.5 rounded-sm px-2 py-0.5 text-xs font-bold tracking-tight tabular-nums",
         TONE_MAP[tone],
         className,
       ]
         .filter(Boolean)
         .join(" ")}
     >
-      {live && (
-        <span
-          aria-hidden="true"
-          className={[
-            "h-2 w-2 rounded-pill animate-pulse",
-            tone === "accent" ? "bg-primary" : "bg-surface",
-          ].join(" ")}
-        />
-      )}
       {children}
     </span>
   );

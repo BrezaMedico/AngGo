@@ -2,7 +2,7 @@
 
 import { type GeoJSONSource, LngLatBounds, type Map as MapLibreMap } from "maplibre-gl";
 import { useEffect, useRef } from "react";
-import { PALETTE } from "@/constants/palette";
+import { MAP_COLORS } from "@/constants/palette";
 import { getRegionMeta } from "@/constants/regions";
 import { PLANNER_CONFIG } from "@/constants/transitConfig";
 import type { LatLng, MatchedItinerary, PickupSessionState, RouteData } from "@/types/transit";
@@ -10,10 +10,13 @@ import { buildAccuracyPolygonGeoJson, buildStopsGeoJson } from "@/utils/mapFeatu
 import {
   buildApproachTrackGeoJson,
   buildFullCorridorGeoJson,
+  buildLivePickupApproachCoords,
   buildNetworkGeoJson,
   buildPickupArcGeoJson,
   buildSelectedLegsGeoJson,
+  buildSplitRideGeoJson,
   buildWalkGeoJson,
+  emptyCollection,
 } from "@/utils/mapGeoJson";
 import { getZoomTier } from "@/utils/polylineSimplify";
 
@@ -55,26 +58,58 @@ export function useMapLayers(props: UseMapLayersProps) {
     target3DRef.current = v ? { lat: v.lat, lng: v.lng } : origin ? { lat: origin.lat, lng: origin.lng } : null;
   }, [pickupSession?.trackedVehicle, origin]);
 
-  // Sync vector network + route layers cleanly on data/zoom/highlight change
+  // Sync vector network + route layers cleanly on data/zoom/highlight/session change
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !styleLoaded) return;
     const activeItin = pickupSession?.itinerary ?? selectedItinerary;
     const activeCode = highlightedRouteCode;
     (map.getSource("anggo-network") as GeoJSONSource | undefined)?.setData(buildNetworkGeoJson(routes, zoomLevel, activeCode));
-    (map.getSource("anggo-full-corridor") as GeoJSONSource | undefined)?.setData(buildFullCorridorGeoJson(activeItin));
-    (map.getSource("anggo-selected-legs") as GeoJSONSource | undefined)?.setData(buildSelectedLegsGeoJson(activeItin));
-    (map.getSource("anggo-walk") as GeoJSONSource | undefined)?.setData(buildWalkGeoJson(activeItin, origin));
     (map.getSource("anggo-pickup-arc") as GeoJSONSource | undefined)?.setData(
-      pickupSession ? buildWalkGeoJson(null, origin) : buildPickupArcGeoJson(origin, nearestPickupPoint, nearestPickupDistanceM, PLANNER_CONFIG.AMBANG_JEMPUT_M)
+      pickupSession ? emptyCollection() : buildPickupArcGeoJson(origin, nearestPickupPoint, nearestPickupDistanceM, PLANNER_CONFIG.AMBANG_JEMPUT_M)
     );
     (map.getSource("anggo-user-accuracy") as GeoJSONSource | undefined)?.setData(buildAccuracyPolygonGeoJson(origin, userAccuracyM));
     (map.getSource("anggo-stops") as GeoJSONSource | undefined)?.setData(buildStopsGeoJson(origin, destination, activeItin, pickupSession));
 
-    const legColor = activeItin?.legs[pickupSession?.activeLegIndex ?? 0]?.routeColor ?? PALETTE.primary;
-    (map.getSource("anggo-track-approach") as GeoJSONSource | undefined)?.setData(
-      buildApproachTrackGeoJson(pickupSession?.approachGeometry ?? [], legColor)
-    );
+    if (pickupSession) {
+      const leg = pickupSession.itinerary.legs[pickupSession.activeLegIndex];
+      const isRiding = pickupSession.status === "SUDAH_NAIK" || pickupSession.status === "DI_PERJALANAN";
+      const isArrived = pickupSession.status === "SELESAI";
+      (map.getSource("anggo-full-corridor") as GeoJSONSource | undefined)?.setData(emptyCollection());
+      (map.getSource("anggo-walk") as GeoJSONSource | undefined)?.setData(emptyCollection());
+
+      if (isArrived) {
+        const completed = buildSplitRideGeoJson(pickupSession.itinerary, pickupSession.itinerary.legs.length, [], 0);
+        (map.getSource("anggo-leg-passed") as GeoJSONSource | undefined)?.setData(completed.passed);
+        (map.getSource("anggo-selected-legs") as GeoJSONSource | undefined)?.setData(emptyCollection());
+        (map.getSource("anggo-track-approach") as GeoJSONSource | undefined)?.setData(emptyCollection());
+      } else if (isRiding && leg) {
+        const tv = pickupSession.trackedVehicle;
+        const splitDistM =
+          tv && tv.routeId === leg.routeId
+            ? Math.max(leg.boardingDistanceAlongM, Math.min(leg.alightingDistanceAlongM, tv.distanceAlongM))
+            : Math.max(leg.boardingDistanceAlongM, leg.alightingDistanceAlongM - pickupSession.distanceToAlightM);
+        const legRoute = routes.find((r) => r.id === leg.routeId);
+        const split = buildSplitRideGeoJson(pickupSession.itinerary, pickupSession.activeLegIndex, legRoute?.polyline ?? [], splitDistM);
+        (map.getSource("anggo-leg-passed") as GeoJSONSource | undefined)?.setData(split.passed);
+        (map.getSource("anggo-selected-legs") as GeoJSONSource | undefined)?.setData(split.remaining);
+        (map.getSource("anggo-track-approach") as GeoJSONSource | undefined)?.setData(emptyCollection());
+      } else {
+        const approachCoords = buildLivePickupApproachCoords(routes, leg, pickupSession.trackedVehicle, pickupSession.approachGeometry);
+        (map.getSource("anggo-leg-passed") as GeoJSONSource | undefined)?.setData(emptyCollection());
+        (map.getSource("anggo-selected-legs") as GeoJSONSource | undefined)?.setData(emptyCollection());
+        (map.getSource("anggo-track-approach") as GeoJSONSource | undefined)?.setData(
+          buildApproachTrackGeoJson(approachCoords, MAP_COLORS.routePickup)
+        );
+      }
+      return;
+    }
+
+    (map.getSource("anggo-full-corridor") as GeoJSONSource | undefined)?.setData(buildFullCorridorGeoJson(activeItin));
+    (map.getSource("anggo-leg-passed") as GeoJSONSource | undefined)?.setData(emptyCollection());
+    (map.getSource("anggo-selected-legs") as GeoJSONSource | undefined)?.setData(buildSelectedLegsGeoJson(activeItin));
+    (map.getSource("anggo-walk") as GeoJSONSource | undefined)?.setData(buildWalkGeoJson(activeItin, origin));
+    (map.getSource("anggo-track-approach") as GeoJSONSource | undefined)?.setData(emptyCollection());
   }, [mapRef, styleLoaded, routes, origin, userAccuracyM, destination, selectedItinerary, pickupSession, nearestPickupPoint, nearestPickupDistanceM, highlightedRouteCode, zoomTier, zoomLevel]);
 
   // Fit bounds when itinerary or endpoints change in 2D mode

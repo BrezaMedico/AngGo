@@ -55,7 +55,7 @@ export function MapPanelSheet({
       aria-label={title}
       className={[
         "fixed inset-x-0 bottom-0 z-20 flex flex-col rounded-t-lg border-t border-accent bg-surface shadow-md transition-[height] duration-200 ease-out",
-        "lg:top-20 lg:right-auto lg:bottom-5 lg:left-5 lg:h-auto lg:max-h-[calc(100dvh-6.25rem)] lg:w-panel lg:rounded-lg lg:border",
+        "lg:top-20 lg:right-auto lg:bottom-auto lg:left-5 lg:h-auto lg:max-h-[calc(100dvh-6.25rem)] lg:w-panel lg:rounded-lg lg:border",
         MOBILE_HEIGHT_CLASS[snap],
       ].join(" ")}
     >

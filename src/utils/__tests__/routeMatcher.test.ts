@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import type { AngGoConfig } from "@/constants/routes";
 import type { Coordinate, RouteData, VehicleSnapshot } from "@/types/transit";
+import { buildCorridorPairs, evaluateFleetAtTime } from "../fleetSimulator";
 import { polylineLengthMeters } from "../geoDistance";
+import { createInitialPickupSession } from "../pickupHelpers";
 import { matchItineraries } from "../routeMatcher";
 
 const CONFIG: AngGoConfig = {
@@ -97,6 +99,101 @@ describe("route matching & walking threshold", () => {
     expect(best.transfer).not.toBeNull();
     expect(best.transfer!.distanceBetweenRoutesM).toBeLessThanOrEqual(300);
     expect(best.steps.some((s) => s.includes("lanjut angkot JAK.48A"))).toBe(true);
+  });
+
+  it("prefers a corridor with a real approaching searah angkot over an empty corridor", () => {
+    const emptyNearRoute = makeRoute("R-EMPTY", "JAK.01", "OUTBOUND", [[106.8, -6.24], [106.8, -6.22], [106.8, -6.2]]);
+    const activeRoute = makeRoute("R-ACTIVE", "JAK.02", "OUTBOUND", [[106.8015, -6.24], [106.8015, -6.22], [106.8015, -6.2]]);
+    const activeFleet: VehicleSnapshot[] = [
+      {
+        id: "v-act", routeId: "R-ACTIVE", routeCode: "JAK.02", directionLabel: "A -> B",
+        code: "JAK02-1", plateNumber: "B 2002 ANG", lat: -6.237, lng: 106.8015,
+        heading: 0, speedMps: 6, distanceAlongM: 330, source: "SIMULATION",
+        recordedAt: new Date().toISOString(),
+      },
+    ];
+    const matches = matchItineraries({
+      origin: { lat: -6.235, lng: 106.8 },
+      destination: { lat: -6.205, lng: 106.8 },
+      routes: [emptyNearRoute, activeRoute],
+      vehicles: activeFleet,
+      config: CONFIG,
+    });
+    expect(matches.length).toBeGreaterThanOrEqual(2);
+    expect(matches[0]!.legs[0]!.routeCode).toBe("JAK.02");
+  });
+
+  it("keeps the genuinely close approaching angkot instead of skipping to a distant (>3km) unit", () => {
+    const out = makeRoute("J99-OUT", "JAK.99", "OUTBOUND", [[106.8, -6.26], [106.8, -6.22], [106.8, -6.18]]);
+    const inb = makeRoute("J99-IN", "JAK.99", "INBOUND", [[106.8, -6.18], [106.8, -6.22], [106.8, -6.26]]);
+    out.vehicles = [
+      { id: "V-CLOSE", code: "V1", plateNumber: "B 1 ANG", corridorCode: "JAK.99", fleetSlotIndex: 0, initialOffsetM: 0, phaseFrac: 0.14, speedMps: 6, dwellSec: 20 },
+      { id: "V-FAR", code: "V2", plateNumber: "B 2 ANG", corridorCode: "JAK.99", fleetSlotIndex: 1, initialOffsetM: 0, phaseFrac: 0.01, speedMps: 6, dwellSec: 20 },
+    ];
+    const pairs = buildCorridorPairs([out, inb]);
+    const wibMin = 10 * 60;
+    const fleet = evaluateFleetAtTime(pairs, 0, wibMin);
+    const passengerOrigin = { lat: -6.225, lng: 106.8027 }; // ~300m walk -> walkSec = 240s, close bus ~1.1km away (eta ~180s), far bus ~3.7km away
+    const itin = matchItineraries({
+      origin: passengerOrigin,
+      destination: { lat: -6.185, lng: 106.8 },
+      routes: [out, inb],
+      vehicles: fleet,
+      config: CONFIG,
+      simClockSec: 0,
+    })[0]!;
+
+    const session = createInitialPickupSession({
+      itinerary: itin,
+      passengerPos: passengerOrigin,
+      routes: [out, inb],
+      pairs,
+      simClockSec: 0,
+      wibMinutes: wibMin,
+    });
+    expect(session.trackedVehicleId).toBe("V-CLOSE");
+    expect(session.distanceToVehicleM ?? 9999).toBeLessThan(2000);
+  });
+
+  it("prefers a nearby direct route over a >1.5km walk alternative and rejects degenerate 150m transfer hops", () => {
+    const closeDirect = makeRoute("D-CLOSE", "JAK.13", "OUTBOUND", [[106.8, -6.24], [106.8, -6.22], [106.8, -6.20]]);
+    const farRoute = makeRoute("D-FAR", "JAK.54", "OUTBOUND", [[106.814, -6.24], [106.814, -6.22], [106.814, -6.20]]);
+    const shortHop = makeRoute("T-HOP", "JAK.12", "OUTBOUND", [[106.8, -6.241], [106.8, -6.2395]]);
+    const farDestOnly = makeRoute("D-DEST", "JAK.99", "OUTBOUND", [[106.8015, -6.2395], [106.8015, -6.20]]);
+    const fleet: VehicleSnapshot[] = [
+      {
+        id: "v-far-close", routeId: "D-FAR", routeCode: "JAK.54", directionLabel: "A -> B",
+        code: "J54-1", plateNumber: "B 5401 ANG", lat: -6.236, lng: 106.814,
+        heading: 0, speedMps: 6, distanceAlongM: 440, source: "SIMULATION",
+        recordedAt: new Date().toISOString(),
+      },
+      {
+        id: "v-hop", routeId: "T-HOP", routeCode: "JAK.12", directionLabel: "A -> B",
+        code: "J12-1", plateNumber: "B 1201 ANG", lat: -6.2408, lng: 106.8,
+        heading: 0, speedMps: 6, distanceAlongM: 22, source: "SIMULATION",
+        recordedAt: new Date().toISOString(),
+      },
+    ];
+    const farConfig = { ...CONFIG, maxWalkToCorridorM: 1800 };
+    const matches = matchItineraries({
+      origin: { lat: -6.235, lng: 106.8 },
+      destination: { lat: -6.205, lng: 106.8 },
+      routes: [closeDirect, farRoute],
+      vehicles: fleet,
+      config: farConfig,
+    });
+    expect(matches[0]!.legs[0]!.routeCode).toBe("JAK.13");
+    expect(matches[0]!.walkToBoardDistanceM).toBeLessThan(50);
+
+    // Ensure 166m transfer hop (< MIN_TRANSFER_LEG_RIDE_M 450m) is rejected
+    const hopCheck = matchItineraries({
+      origin: { lat: -6.241, lng: 106.8 },
+      destination: { lat: -6.205, lng: 106.8015 },
+      routes: [shortHop, farDestOnly],
+      vehicles: fleet,
+      config: { ...CONFIG, maxWalkToCorridorM: 120 },
+    });
+    expect(hopCheck.some((m) => m.kind === "TRANSFER" && m.legs[0]!.routeCode === "JAK.12")).toBe(false);
   });
 });
 

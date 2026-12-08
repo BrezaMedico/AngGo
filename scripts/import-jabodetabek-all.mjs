@@ -183,16 +183,49 @@ function synthesizeWaypoints(routeId, coords, originName, destName) {
   });
 }
 
-function buildFleetSeeds(corridorKey, count, totalRoundTripM, outLenM, seedNum) {
+const SPEED_TIERS_MPS = [3.6, 5.0, 6.4, 7.8, 9.1, 9.9, 4.3, 7.1];
+
+function resolveIdentity(regionSlug, code, isGovDepok) {
+  if (regionSlug === "dki-jakarta") {
+    if (code.startsWith("JAK.")) {
+      return { color: "#0EA5E9", fleetColorName: "Biru Muda – Putih (Mikrotrans JakLingko)", operator: "PT Transportasi Jakarta (Mikrotrans)" };
+    }
+    return { color: "#B91C1C", fleetColorName: "Merah (KWK Jakarta)", operator: "Koperasi Wahana Kalpika (KWK)" };
+  }
+  if (regionSlug === "kota-bogor") return { color: "#15803D", fleetColorName: "Hijau (Angkot Kota Bogor)" };
+  if (regionSlug === "kab-bogor") return { color: "#0284C7", fleetColorName: "Biru (Angkot Kab. Bogor)" };
+  if (regionSlug === "kota-depok") {
+    return isGovDepok || code === "D10A"
+      ? { color: "#0284C7", fleetColorName: "Biru – Putih (Mikro Trans Depok)" }
+      : { color: "#0EA5E9", fleetColorName: "Biru Muda (Angkot Depok)" };
+  }
+  if (regionSlug === "kota-tangerang") {
+    if (code === "A02") return { color: "#B91C1C", fleetColorName: "Merah (Angkot Tangerang)" };
+    if (code === "B01" || code === "B02") return { color: "#0284C7", fleetColorName: "Biru – Putih (Angkot Tangerang)" };
+    return { color: "#15803D", fleetColorName: "Hijau – Biru (Angkot Tangerang)" };
+  }
+  if (regionSlug === "kab-tangerang") {
+    if (code === "A03" || code === "A04" || code === "F03") return { color: "#0284C7", fleetColorName: "Biru – Putih (Angkot Kab. Tangerang)" };
+    return { color: "#CA8A04", fleetColorName: "Kuning – Hijau (Angkot Kab. Tangerang)" };
+  }
+  if (regionSlug === "kota-tangerang-selatan") {
+    if (code === "C05" || code === "C09") return { color: "#B91C1C", fleetColorName: "Merah (KWK / Ciledug–Tangsel)" };
+    if (code === "D16A") return { color: "#B91C1C", fleetColorName: "Merah – Putih (Angkot Tangsel)" };
+    return { color: "#0369A1", fleetColorName: "Putih Strip Biru (Angkot Tangsel)" };
+  }
+  return { color: "#EA580C", fleetColorName: "Oranye – Merah Bata (KOASI Bekasi)", operator: "KOASI Bekasi" };
+}
+
+function buildFleetSeeds(corridorKey, count, totalRoundTripM, outLenM, seedNum, platePrefix = "B") {
   return Array.from({ length: count }, (_, slotIdx) => {
-    const num = seedNum + slotIdx;
+    const num = seedNum + slotIdx * 3;
     const frac = slotIdx / count + 0.04;
-    const speedMps = Number((4.5 + ((num % 7) * 0.42)).toFixed(2));
-    const dwellSec = 24 + ((num % 4) * 9);
+    const speedMps = SPEED_TIERS_MPS[(seedNum + slotIdx * 3) % SPEED_TIERS_MPS.length];
+    const dwellSec = 20 + ((num % 5) * 8);
     return {
       id: `${corridorKey}-F${slotIdx + 1}`,
       code: `${corridorKey.replace(/[^A-Z0-9]/gi, "").slice(0, 8)}-${slotIdx + 1}`,
-      plateNumber: `B ${1040 + (num % 8900)} ANG`,
+      plateNumber: `${platePrefix} ${1040 + ((num * 73) % 8900)} ANG`,
       corridorCode: corridorKey,
       fleetSlotIndex: slotIdx,
       initialOffsetM: Math.round((totalRoundTripM * frac) % Math.max(1, outLenM)),
@@ -280,7 +313,10 @@ function makeDirectionalPair(params, seedBase) {
   const idPrefix = params.code.startsWith("JAK.")
     ? params.code
     : `${cls.regionSlug}-${params.code.replace(/[^a-zA-Z0-9.]/g, "")}`.toUpperCase();
-  const fleet = buildFleetSeeds(idPrefix, params.vehicleCount ?? 3, outLen + inLen, outLen, seedBase);
+  const platePrefix = cls.regionSlug === "kota-bogor" || cls.regionSlug === "kab-bogor" ? "F" : "B";
+  const defaultCount = cls.regionSlug.startsWith("kab-") ? 5 : 7;
+  const identity = resolveIdentity(cls.regionSlug, params.code, params.fleetCategory === "PEMERINTAH");
+  const fleet = buildFleetSeeds(idPrefix, params.vehicleCount ?? defaultCount, outLen + inLen, outLen, seedBase, platePrefix);
 
   const buildOne = (dir, coords, lenM, orig, dest, dirLabel, wps) => {
     const rid = `${idPrefix}-${dir}`;
@@ -295,9 +331,9 @@ function makeDirectionalPair(params, seedBase) {
       secondaryRegions: cls.secondaryRegions,
       isCrossBorder: cls.isCrossBorder,
       fleetCategory: params.fleetCategory,
-      operator: params.operator,
-      fleetColorName: params.fleetColorName,
-      color: params.color,
+      operator: identity.operator ?? params.operator,
+      fleetColorName: identity.fleetColorName,
+      color: identity.color,
       direction: dir,
       pairRouteId: pairId,
       isLoop: Boolean(params.isLoop),
@@ -413,7 +449,7 @@ async function importTransjakartaGtfs(fetchedAt) {
           sourceUrl: GTFS_TJ_URL,
           fetchedAt,
           license: "Data Terbuka GTFS PT Transportasi Jakarta",
-          vehicleCount: idx <= 16 ? 4 : 3,
+          vehicleCount: 8,
         },
         100 + idx * 10
       )
@@ -574,7 +610,7 @@ out body;>;out skel qt;`;
           sourceUrl: `https://www.openstreetmap.org/relation/${first.rel.id}`,
           fetchedAt,
           license: "ODbL (© OpenStreetMap contributors)",
-          vehicleCount: 3,
+          vehicleCount: first.netGroup.startsWith("kab-") ? 5 : 7,
         },
         seed
       )
@@ -630,7 +666,7 @@ async function importBogorKabOfficial(fetchedAt, existingCodes) {
             sourceUrl: "https://geoportal.bogorkab.go.id/server/rest/services/Kabisa_Latest/tematik_sektoral_03092026/MapServer/22",
             fetchedAt,
             license: "Data Terbuka Geoportal Pemerintah Kabupaten Bogor",
-            vehicleCount: 2,
+            vehicleCount: 5,
           },
           seed
         )
@@ -688,7 +724,7 @@ async function importBogorCityGtfsSupplement(fetchedAt, existingKotaBogorCodes) 
             sourceUrl: "https://github.com/michielbdejong/bogor-angkot-gtfs",
             fetchedAt,
             license: "CC-BY-SA 3.0",
-            vehicleCount: 2,
+            vehicleCount: 7,
           },
           seed
         )
